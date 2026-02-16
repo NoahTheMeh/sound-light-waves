@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 7: How We See Color | Sound & Light Waves</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    /* ---- Slide 1: Hook ---- */
+    .hook-big-text {
+      font-size: 3.4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffd740, #ffab40, #ff80ab);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .hook-subtitle {
+      font-size: 1.5rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+
+    .hook-reveal-card {
+      background: var(--bg-card);
+      border: 2px solid rgba(255, 215, 64, 0.25);
+      border-radius: var(--border-radius);
+      padding: 28px 36px;
+      max-width: 750px;
+      margin: 0 auto 28px;
+      cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .hook-reveal-card:hover {
+      border-color: rgba(255, 215, 64, 0.5);
+      background: var(--bg-card-hover);
+    }
+
+    .hook-reveal-card .reveal-label {
+      font-size: 1.15rem;
+      color: var(--accent-yellow);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hook-reveal-card .reveal-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, padding-top 0.3s ease;
+    }
+
+    .hook-reveal-card .reveal-answer.open {
+      max-height: 300px;
+      padding-top: 12px;
+    }
+
+    .hook-reveal-card .reveal-answer p {
+      font-size: 1.4rem;
+      color: var(--text-primary);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .hook-reveal-card .reveal-answer .answer-highlight {
+      color: var(--accent-green);
+      font-weight: 700;
+    }
+
+    /* ---- Slide 2: Vision Process ---- */
+    .vision-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 900px;
+      margin: 0 auto 24px;
+    }
+
+    .vision-step {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 24px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 12px;
+      border-left: 4px solid transparent;
+      transition: all 0.4s ease;
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+
+    .vision-step.revealed {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .vision-step-controls {
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .next-step-btn {
+      padding: 12px 32px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      background: var(--accent-cyan);
+      color: #0a0f1e;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .next-step-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 229, 255, 0.4);
+    }
+
+    .next-step-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .vision-step:nth-child(1) { border-left-color: var(--accent-yellow); }
+    .vision-step:nth-child(2) { border-left-color: var(--accent-cyan); }
+    .vision-step:nth-child(3) { border-left-color: var(--accent-orange); }
+    .vision-step:nth-child(4) { border-left-color: var(--accent-blue); }
+    .vision-step:nth-child(5) { border-left-color: var(--accent-green); }
+
+    .vision-step-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .vision-step:nth-child(1) .vision-step-number {
+      background: rgba(255, 215, 64, 0.2);
+      color: var(--accent-yellow);
+    }
+    .vision-step:nth-child(2) .vision-step-number {
+      background: rgba(0, 229, 255, 0.2);
+      color: var(--accent-cyan);
+    }
+    .vision-step:nth-child(3) .vision-step-number {
+      background: rgba(255, 171, 64, 0.2);
+      color: var(--accent-orange);
+    }
+    .vision-step:nth-child(4) .vision-step-number {
+      background: rgba(79, 195, 247, 0.2);
+      color: var(--accent-blue);
+    }
+    .vision-step:nth-child(5) .vision-step-number {
+      background: rgba(105, 240, 174, 0.2);
+      color: var(--accent-green);
+    }
+
+    .vision-step-arrow {
+      text-align: center;
+      font-size: 1.4rem;
+      color: rgba(255, 255, 255, 0.2);
+      padding-left: 22px;
+    }
+
+    .vision-step-text {
+      font-size: 1.35rem;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .vision-step-text .step-keyword {
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .vision-insight-box {
+      background: linear-gradient(135deg, rgba(105, 240, 174, 0.10), rgba(0, 229, 255, 0.08));
+      border: 2px solid var(--accent-green);
+      border-radius: var(--border-radius);
+      padding: 18px 28px;
+      max-width: 900px;
+      margin: 0 auto 12px;
+      text-align: center;
+    }
+
+    .vision-insight-box .insight-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent-green);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .vision-insight-box p {
+      font-size: 1.3rem;
+      margin: 0;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    /* ---- Slide 3: White Light ---- */
+    .prism-demo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      max-width: 900px;
+      margin: 0 auto 24px;
+      flex-wrap: wrap;
+    }
+
+    .prism-svg-wrapper {
+      flex: 1;
+      min-width: 350px;
+      max-width: 550px;
+    }
+
+    .prism-svg-wrapper svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .rainbow-swatches {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin: 16px 0;
+    }
+
+    .rainbow-swatch {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .rainbow-swatch:hover {
+      transform: scale(1.15);
+    }
+
+    .rainbow-label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .rainbow-swatch-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ---- Slide 4: Object Color ---- */
+    .inline-widget {
+      background: var(--bg-card);
+      border: 2px solid rgba(0, 229, 255, 0.2);
+      border-radius: var(--border-radius);
+      padding: 24px;
+      max-width: 850px;
+      margin: 0 auto 28px;
+    }
+
+    .widget-title {
+      font-size: 1.4rem;
+      color: var(--accent-cyan);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .widget-controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .widget-choice-btn {
+      padding: 10px 24px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: var(--transition);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+    }
+
+    .widget-choice-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .widget-choice-btn.active {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.3);
+      background: rgba(0, 229, 255, 0.1);
+    }
+
+    .widget-display {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      padding: 20px;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .widget-result {
+      font-size: 1.25rem;
+      color: var(--text-primary);
+      text-align: center;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .widget-explanation {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      text-align: center;
+      font-style: italic;
+    }
+
+    .apple-diagram {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      max-width: 950px;
+      margin: 0 auto 20px;
+    }
+
+    .apple-diagram-svg {
+      flex: 1;
+      min-width: 400px;
+      max-width: 650px;
+    }
+
+    .apple-diagram-svg svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .color-rule-box {
+      background: linear-gradient(135deg, rgba(255, 82, 82, 0.10), rgba(255, 171, 64, 0.08));
+      border: 2px solid #ff5252;
+      border-radius: var(--border-radius);
+      padding: 20px 30px;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .color-rule-box .rule-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #ff5252;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .color-rule-box p {
+      font-size: 1.4rem;
+      margin: 0;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .absorb-reflect-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1rem;
+      padding: 6px 0;
+    }
+
+    .absorb-reflect-row .action-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      min-width: 80px;
+      text-align: center;
+    }
+
+    .action-tag.reflects {
+      background: rgba(105, 240, 174, 0.2);
+      color: var(--accent-green);
+    }
+
+    .action-tag.absorbs {
+      background: rgba(255, 82, 82, 0.2);
+      color: var(--accent-red);
+    }
+
+    /* ---- Slide 5: Color Lab Simulation ---- */
+    .color-challenge-quiz {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto 28px;
+    }
+
+    .challenge-card {
+      background: var(--bg-card);
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--border-radius);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .challenge-scenario {
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .challenge-light {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      margin: 0 2px;
+    }
+
+    .challenge-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .challenge-option-btn {
+      padding: 10px 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: var(--transition);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+    }
+
+    .challenge-option-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .challenge-option-btn.correct {
+      border-color: var(--accent-green);
+      background: rgba(105, 240, 174, 0.15);
+      color: var(--accent-green);
+    }
+
+    .challenge-option-btn.incorrect {
+      border-color: var(--accent-red);
+      background: rgba(255, 82, 82, 0.15);
+      color: var(--accent-red);
+    }
+
+    .challenge-feedback {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cv-sim-container {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: var(--border-radius);
+      border: 2px solid rgba(0, 229, 255, 0.15);
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 300px;
+    }
+
+    .cv-canvas-wrapper {
+      flex: 1;
+      position: relative;
+      min-height: 260px;
+    }
+
+    .cv-canvas-wrapper canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+    }
+
+    .cv-controls {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 14px;
+    }
+
+    .cv-control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cv-control-group label {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .cv-btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cv-btn {
+      padding: 10px 20px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: var(--transition);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      min-width: 70px;
+      text-align: center;
+    }
+
+    .cv-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .cv-btn.active {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.3);
+    }
+
+    .cv-btn-red { color: #ff5252; }
+    .cv-btn-red.active { border-color: #ff5252; box-shadow: 0 0 12px rgba(255, 82, 82, 0.3); }
+
+    .cv-btn-green { color: #69f0ae; }
+    .cv-btn-green.active { border-color: #69f0ae; box-shadow: 0 0 12px rgba(105, 240, 174, 0.3); }
+
+    .cv-btn-blue { color: #4fc3f7; }
+    .cv-btn-blue.active { border-color: #4fc3f7; box-shadow: 0 0 12px rgba(79, 195, 247, 0.3); }
+
+    .cv-btn-white { color: #f0f4ff; }
+    .cv-btn-white.active { border-color: #f0f4ff; box-shadow: 0 0 12px rgba(240, 244, 255, 0.3); }
+
+    .cv-btn-black { color: #888; }
+    .cv-btn-black.active { border-color: #888; box-shadow: 0 0 12px rgba(136, 136, 136, 0.3); }
+
+    .cv-lights-off-btn {
+      padding: 10px 24px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: 2px solid rgba(255, 215, 64, 0.3);
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: var(--transition);
+      background: rgba(255, 215, 64, 0.08);
+      color: var(--accent-yellow);
+    }
+
+    .cv-lights-off-btn:hover {
+      background: rgba(255, 215, 64, 0.15);
+      transform: translateY(-1px);
+    }
+
+    .cv-lights-off-btn.off {
+      background: rgba(255, 82, 82, 0.15);
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+    }
+
+    .cv-eye-sees {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-align: center;
+      padding: 8px 0 0;
+      font-family: var(--font-mono);
+    }
+
+    .cv-eye-sees .sees-color {
+      padding: 2px 14px;
+      border-radius: 6px;
+      margin-left: 6px;
+    }
+
+    /* ---- Slide 6: Color Mixing ---- */
+    .colorblind-simulator {
+      max-width: 950px;
+      margin: 0 auto;
+    }
+
+    .colorblind-controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .colorblind-btn {
+      padding: 10px 24px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: var(--transition);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+    }
+
+    .colorblind-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .colorblind-btn.active {
+      border-color: var(--accent-purple);
+      box-shadow: 0 0 12px rgba(179, 136, 255, 0.3);
+      background: rgba(179, 136, 255, 0.15);
+    }
+
+    .colorblind-display {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 24px;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .color-sample {
+      text-align: center;
+    }
+
+    .color-swatch {
+      width: 100%;
+      height: 100px;
+      border-radius: 8px;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      margin-bottom: 8px;
+      transition: filter 0.3s ease;
+    }
+
+    .color-label {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .colorblind-explanation {
+      background: linear-gradient(135deg, rgba(179, 136, 255, 0.10), rgba(255, 171, 64, 0.08));
+      border: 2px solid var(--accent-purple);
+      border-radius: var(--border-radius);
+      padding: 18px 28px;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .colorblind-explanation p {
+      font-size: 1.1rem;
+      margin: 0;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .color-mix-layout {
+      display: flex;
+      gap: 32px;
+      max-width: 1050px;
+      margin: 0 auto;
+      align-items: flex-start;
+      flex: 1;
+    }
+
+    .color-mix-canvas-wrap {
+      flex: 1;
+      min-width: 350px;
+      min-height: 320px;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: var(--border-radius);
+      border: 2px solid rgba(79, 195, 247, 0.15);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .color-mix-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+    }
+
+    .color-mix-sidebar {
+      width: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .mix-toggle-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 20px;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: var(--font-body);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .mix-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .mix-toggle-btn.active {
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.15);
+    }
+
+    .mix-toggle-btn .toggle-indicator {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .mix-toggle-btn.active .toggle-indicator {
+      border-color: transparent;
+      box-shadow: 0 0 10px;
+    }
+
+    .mix-result-box {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 16px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mix-result-box .result-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-secondary);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .mix-result-item {
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      padding: 4px 0;
+      line-height: 1.5;
+    }
+
+    .mix-result-item span {
+      font-weight: 700;
+    }
+
+    /* ---- Slide 7: Optical Illusions ---- */
+    .illusion-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .illusion-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 24px 28px;
+      border: 2px solid rgba(255, 255, 255, 0.06);
+      text-align: center;
+    }
+
+    .illusion-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .afterimage-area {
+      position: relative;
+      width: 260px;
+      height: 200px;
+      margin: 12px auto;
+      background: #1a2340;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .afterimage-dot {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      transition: background 0.3s ease;
+    }
+
+    .afterimage-cross {
+      position: absolute;
+      font-size: 1.4rem;
+      color: rgba(255, 255, 255, 0.6);
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .afterimage-instructions {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-top: 8px;
+    }
+
+    .illusion-timer {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+      margin-top: 6px;
+    }
+
+    .color-constancy-demo {
+      position: relative;
+      width: 260px;
+      height: 200px;
+      margin: 12px auto;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* ---- Slide 8: Hands-On ---- */
+    .activity-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .activity-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 24px 28px;
+      border: 2px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .activity-card h3 {
+      margin-bottom: 12px;
+    }
+
+    .activity-card .activity-step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 8px 0;
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .activity-card .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .materials-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .material-tag {
+      background: rgba(105, 240, 174, 0.12);
+      border: 1px solid rgba(105, 240, 174, 0.3);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 1rem;
+      color: var(--accent-green);
+      font-weight: 600;
+    }
+
+    /* ---- Slide 9: Knowledge Check ---- */
+    .quiz-section {
+      margin-bottom: 28px;
+    }
+
+    .quiz-section-number {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+      <div class="nav-left">
+        <a href="../index.html" class="nav-brand">Sound &amp; Light Waves</a>
+        <span class="nav-day-title">Day 7: How We See Color</span>
+      </div>
+      <div class="nav-center">
+        <span class="nav-section-indicator"></span>
+        <div class="nav-section-dots"></div>
+      </div>
+      <div class="nav-right">
+        <span class="nav-slide-title"></span>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="slides-container">
+
+        <!-- ==================== SLIDE 1: HOOK ==================== -->
+        <div class="slide slide-centered" data-title="Hook">
+          <div class="hook-big-text animate-on-enter">Can you see in complete darkness?</div>
+          <p class="hook-subtitle animate-on-enter">Imagine a room with absolutely NO light. Not a single photon.</p>
+
+          <div class="hook-reveal-card animate-on-enter" onclick="this.querySelector('.reveal-answer').classList.toggle('open')">
+            <div class="reveal-label">Click to reveal the answer</div>
+            <div class="reveal-answer">
+              <p><span class="answer-highlight">No!</span> Without light, there is <strong style="-webkit-text-fill-color: #ff5252;">NOTHING</strong> to see. Objects don't glow on their own &mdash; they need a <strong style="-webkit-text-fill-color: var(--accent-yellow);">light SOURCE</strong>.</p>
+            </div>
+          </div>
+
+          <div class="discussion-prompt animate-on-enter" style="max-width: 650px; padding: 24px 32px;">
+            <div class="discussion-icon">&#128161;</div>
+            <div class="discussion-question" style="font-size: 1.5rem;">What light sources can you think of?</div>
+            <div class="discussion-hint" style="font-size: 1.05rem; color: var(--text-secondary);">
+              <span class="reveal-trigger" onclick="this.classList.toggle('open'); this.nextElementSibling.classList.toggle('open');">Click to reveal examples</span>
+              <div class="reveal-content">
+                <div style="padding: 12px 0; text-align: left; font-size: 1.1rem; color: var(--text-secondary);">The Sun, light bulbs, fire/candles, phone &amp; computer screens, lightning, stars, flashlights, glow sticks, fireflies...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 2: HOW VISION WORKS ==================== -->
+        <div class="slide slide-top" data-title="How Vision Works">
+          <h2>How Do We See Objects?</h2>
+
+          <div class="vision-flow" id="vision-flow">
+            <div class="vision-step" id="vision-step-1">
+              <div class="vision-step-number">1</div>
+              <div class="vision-step-text">A <span class="step-keyword">LIGHT SOURCE</span> emits light (sun, lamp, screen)</div>
+            </div>
+            <div class="vision-step-arrow" id="vision-arrow-1" style="opacity: 0;">&#11107;</div>
+            <div class="vision-step" id="vision-step-2">
+              <div class="vision-step-number">2</div>
+              <div class="vision-step-text">Light travels in <span class="step-keyword">straight lines</span> outward from the source</div>
+            </div>
+            <div class="vision-step-arrow" id="vision-arrow-2" style="opacity: 0;">&#11107;</div>
+            <div class="vision-step" id="vision-step-3">
+              <div class="vision-step-number">3</div>
+              <div class="vision-step-text">Light hits an object and <span class="step-keyword">REFLECTS</span> off its surface</div>
+            </div>
+            <div class="vision-step-arrow" id="vision-arrow-3" style="opacity: 0;">&#11107;</div>
+            <div class="vision-step" id="vision-step-4">
+              <div class="vision-step-number">4</div>
+              <div class="vision-step-text">Reflected light enters your <span class="step-keyword">EYES</span></div>
+            </div>
+            <div class="vision-step-arrow" id="vision-arrow-4" style="opacity: 0;">&#11107;</div>
+            <div class="vision-step" id="vision-step-5">
+              <div class="vision-step-number">5</div>
+              <div class="vision-step-text">Your <span class="step-keyword">BRAIN</span> interprets the signal &mdash; you <span style="color: var(--accent-green); font-weight: 700;">SEE!</span></div>
+            </div>
+          </div>
+
+          <div class="vision-step-controls">
+            <button class="next-step-btn" id="next-vision-step" onclick="revealNextVisionStep()">Next Step</button>
+          </div>
+
+          <div class="vision-insight-box" id="vision-insight" style="opacity: 0; transition: opacity 0.5s ease;">
+            <div class="insight-label">Key Insight</div>
+            <p>You see the <strong style="-webkit-text-fill-color: var(--accent-cyan);">LIGHT that bounces off objects</strong> &mdash; not the objects themselves!</p>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 3: WHITE LIGHT ==================== -->
+        <div class="slide slide-top" data-title="White Light">
+          <h2 style="text-align: center;">White Light = ALL Colors</h2>
+
+          <div class="prism-demo animate-on-enter">
+            <div class="prism-svg-wrapper">
+              <svg viewBox="0 0 520 240" xmlns="http://www.w3.org/2000/svg">
+                <!-- Background glow behind prism -->
+                <defs>
+                  <linearGradient id="white-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ffd740" stop-opacity="0.9"/>
+                    <stop offset="100%" stop-color="#f0f4ff" stop-opacity="0.95"/>
+                  </linearGradient>
+                  <linearGradient id="prism-face" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(79,195,247,0.25)"/>
+                    <stop offset="100%" stop-color="rgba(179,136,255,0.15)"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- White light beam entering prism -->
+                <line x1="10" y1="120" x2="200" y2="120" stroke="url(#white-beam)" stroke-width="8" stroke-linecap="round"/>
+                <text x="60" y="108" fill="#ffd740" font-size="13" font-weight="700" font-family="Segoe UI, sans-serif">WHITE LIGHT</text>
+
+                <!-- Prism triangle -->
+                <polygon points="200,60 200,180 280,120" fill="url(#prism-face)" stroke="rgba(79,195,247,0.5)" stroke-width="2.5"/>
+                <text x="222" y="126" fill="rgba(79,195,247,0.7)" font-size="12" font-weight="600" font-family="Segoe UI, sans-serif">PRISM</text>
+
+                <!-- Rainbow rays exiting prism -->
+                <line x1="280" y1="120" x2="500" y2="40" stroke="#ff3333" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+                <line x1="280" y1="120" x2="505" y2="60" stroke="#ff9900" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+                <line x1="280" y1="120" x2="508" y2="80" stroke="#ffdd00" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+                <line x1="280" y1="120" x2="510" y2="100" stroke="#33cc33" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+                <line x1="280" y1="120" x2="510" y2="120" stroke="#00ccff" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+                <line x1="280" y1="120" x2="508" y2="140" stroke="#3366ff" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+                <line x1="280" y1="120" x2="500" y2="160" stroke="#9933ff" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+
+                <!-- Labels on rays -->
+                <text x="480" y="35" fill="#ff3333" font-size="11" font-weight="600" font-family="Segoe UI, sans-serif">Red</text>
+                <text x="482" y="55" fill="#ff9900" font-size="11" font-weight="600" font-family="Segoe UI, sans-serif">Orange</text>
+                <text x="484" y="75" fill="#ffdd00" font-size="11" font-weight="600" font-family="Segoe UI, sans-serif">Yellow</text>
+                <text x="485" y="96" fill="#33cc33" font-size="11" font-weight="600" font-family="Segoe UI, sans-serif">Green</text>
+                <text x="485" y="117" fill="#00ccff" font-size="11" font-weight="600" font-family="Segoe UI, sans-serif">Blue</text>
+                <text x="484" y="137" fill="#3366ff" font-size="11" font-weight="600" font-family="Segoe UI, sans-serif">Indigo</text>
+                <text x="480" y="157" fill="#9933ff" font-size="11" font-weight="600" font-family="Segoe UI, sans-serif">Violet</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Rainbow swatches -->
+          <div class="animate-on-enter" style="text-align: center;">
+            <div class="rainbow-swatches">
+              <div class="rainbow-swatch-col">
+                <div class="rainbow-swatch" style="background: #ff3333;"></div>
+                <div class="rainbow-label">Red</div>
+              </div>
+              <div class="rainbow-swatch-col">
+                <div class="rainbow-swatch" style="background: #ff9900;"></div>
+                <div class="rainbow-label">Orange</div>
+              </div>
+              <div class="rainbow-swatch-col">
+                <div class="rainbow-swatch" style="background: #ffdd00;"></div>
+                <div class="rainbow-label">Yellow</div>
+              </div>
+              <div class="rainbow-swatch-col">
+                <div class="rainbow-swatch" style="background: #33cc33;"></div>
+                <div class="rainbow-label">Green</div>
+              </div>
+              <div class="rainbow-swatch-col">
+                <div class="rainbow-swatch" style="background: #3399ff;"></div>
+                <div class="rainbow-label">Blue</div>
+              </div>
+              <div class="rainbow-swatch-col">
+                <div class="rainbow-swatch" style="background: #6633cc;"></div>
+                <div class="rainbow-label">Indigo</div>
+              </div>
+              <div class="rainbow-swatch-col">
+                <div class="rainbow-swatch" style="background: #9933ff;"></div>
+                <div class="rainbow-label">Violet</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="vision-insight-box animate-on-enter" style="margin-top: 16px;">
+            <div class="insight-label">Big Idea</div>
+            <p><strong style="-webkit-text-fill-color: var(--accent-yellow);">White light</strong> contains <strong style="-webkit-text-fill-color: var(--accent-cyan);">ALL colors</strong> mixed together! A prism separates them so we can see each one.</p>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 4: OBJECT COLOR ==================== -->
+        <div class="slide slide-top" data-title="Object Color">
+          <h2 style="text-align: center;">Why Is a Red Apple Red?</h2>
+
+          <div class="inline-widget animate-on-enter">
+            <h4 class="widget-title">Why Do Objects Have Color?</h4>
+            <div class="widget-controls">
+              <button class="widget-choice-btn active" onclick="showColorObject('apple')">Red Apple</button>
+              <button class="widget-choice-btn" onclick="showColorObject('leaf')">Green Leaf</button>
+              <button class="widget-choice-btn" onclick="showColorObject('banana')">Yellow Banana</button>
+              <button class="widget-choice-btn" onclick="showColorObject('blueberry')">Blue Blueberry</button>
+            </div>
+            <div class="widget-display">
+              <p class="widget-result" id="color-object-result">The apple <strong style="color: #ff5252;">REFLECTS RED</strong> light and <strong style="color: var(--accent-red);">absorbs</strong> other colors (blue, green, yellow, etc.).</p>
+            </div>
+            <div class="widget-explanation">
+              Objects have color because they reflect certain wavelengths and absorb others!
+            </div>
+          </div>
+
+          <div class="apple-diagram animate-on-enter">
+            <div class="apple-diagram-svg">
+              <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
+                <!-- White light from left -->
+                <line x1="10" y1="130" x2="170" y2="130" stroke="#f0f4ff" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+                <!-- Multi-color rays entering apple -->
+                <line x1="80" y1="130" x2="170" y2="118" stroke="#ff3333" stroke-width="2" opacity="0.7"/>
+                <line x1="80" y1="130" x2="170" y2="124" stroke="#ff9900" stroke-width="2" opacity="0.7"/>
+                <line x1="80" y1="130" x2="170" y2="130" stroke="#ffdd00" stroke-width="2" opacity="0.7"/>
+                <line x1="80" y1="130" x2="170" y2="136" stroke="#33cc33" stroke-width="2" opacity="0.7"/>
+                <line x1="80" y1="130" x2="170" y2="142" stroke="#3399ff" stroke-width="2" opacity="0.7"/>
+
+                <text x="30" y="116" fill="#ffd740" font-size="13" font-weight="700" font-family="Segoe UI, sans-serif">WHITE</text>
+                <text x="30" y="132" fill="#ffd740" font-size="13" font-weight="700" font-family="Segoe UI, sans-serif">LIGHT</text>
+
+                <!-- Red Apple (circle with gradient) -->
+                <defs>
+                  <radialGradient id="apple-grad" cx="40%" cy="35%">
+                    <stop offset="0%" stop-color="#ff6666"/>
+                    <stop offset="100%" stop-color="#cc0000"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="240" cy="130" r="65" fill="url(#apple-grad)" stroke="#ff4444" stroke-width="2"/>
+                <!-- Apple stem -->
+                <path d="M 240 65 Q 245 50, 255 48" fill="none" stroke="#6b4" stroke-width="3" stroke-linecap="round"/>
+                <!-- Apple highlight -->
+                <ellipse cx="218" cy="105" rx="12" ry="16" fill="rgba(255,255,255,0.2)"/>
+
+                <!-- Absorbed rays (X marks inside apple) -->
+                <g opacity="0.7">
+                  <line x1="195" y1="104" x2="205" y2="114" stroke="#ffdd00" stroke-width="2"/>
+                  <line x1="205" y1="104" x2="195" y2="114" stroke="#ffdd00" stroke-width="2"/>
+
+                  <line x1="210" y1="145" x2="220" y2="155" stroke="#3399ff" stroke-width="2"/>
+                  <line x1="220" y1="145" x2="210" y2="155" stroke="#3399ff" stroke-width="2"/>
+
+                  <line x1="195" y1="135" x2="205" y2="145" stroke="#33cc33" stroke-width="2"/>
+                  <line x1="205" y1="135" x2="195" y2="145" stroke="#33cc33" stroke-width="2"/>
+                </g>
+                <text x="190" y="178" fill="rgba(255,82,82,0.7)" font-size="10" font-weight="700" font-family="Segoe UI, sans-serif">ABSORBS other colors</text>
+
+                <!-- Reflected RED ray going right toward eye -->
+                <line x1="305" y1="130" x2="420" y2="130" stroke="#ff3333" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+                <!-- Arrowhead -->
+                <polygon points="420,130 410,124 410,136" fill="#ff3333" opacity="0.9"/>
+
+                <text x="330" y="118" fill="#69f0ae" font-size="12" font-weight="700" font-family="Segoe UI, sans-serif">REFLECTS RED</text>
+
+                <!-- Eye shape -->
+                <path d="M 440,130 Q 470,105 500,130 Q 470,155 440,130 Z" fill="#f0f4ff" stroke="#a0b0d0" stroke-width="2"/>
+                <!-- Iris -->
+                <circle cx="472" cy="130" r="12" fill="#334466"/>
+                <!-- Iris tint (red) -->
+                <circle cx="472" cy="130" r="12" fill="rgba(255,50,50,0.25)"/>
+                <!-- Pupil -->
+                <circle cx="472" cy="130" r="5" fill="#0a0f1e"/>
+                <!-- Eye glint -->
+                <circle cx="475" cy="126" r="2.5" fill="rgba(255,255,255,0.7)"/>
+
+                <text x="448" y="165" fill="#69f0ae" font-size="13" font-weight="700" font-family="Segoe UI, sans-serif">YOUR EYE</text>
+                <text x="445" y="180" fill="#ff5252" font-size="12" font-weight="600" font-family="Segoe UI, sans-serif">Sees: RED!</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Explanation cards -->
+          <div class="card-grid card-grid-2 animate-on-enter" style="max-width: 850px; margin: 0 auto 20px;">
+            <div class="card" style="border-top: 4px solid #ff5252; padding: 18px 24px;">
+              <h3 style="color: #ff5252; font-size: 1.3rem;">Red Apple</h3>
+              <div class="absorb-reflect-row">
+                <span class="action-tag absorbs">Absorbs</span>
+                <span style="color: var(--text-secondary);">blue, green, yellow, orange, violet</span>
+              </div>
+              <div class="absorb-reflect-row">
+                <span class="action-tag reflects">Reflects</span>
+                <span style="color: #ff5252; font-weight: 700;">RED light only</span>
+              </div>
+            </div>
+            <div class="card" style="border-top: 4px solid var(--accent-blue); padding: 18px 24px;">
+              <h3 style="color: var(--accent-blue); font-size: 1.3rem;">White &amp; Black</h3>
+              <div class="absorb-reflect-row">
+                <span style="font-size: 1.3rem;">&#9898;</span>
+                <span style="color: var(--text-primary);"><strong style="-webkit-text-fill-color: #f0f4ff;">White</strong> reflects ALL &rarr; see white</span>
+              </div>
+              <div class="absorb-reflect-row">
+                <span style="font-size: 1.3rem;">&#9899;</span>
+                <span style="color: var(--text-primary);"><strong style="-webkit-text-fill-color: #aaa;">Black</strong> absorbs ALL &rarr; see black</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="color-rule-box animate-on-enter">
+            <div class="rule-label">The Rule</div>
+            <p>An object's color = the color of light it <strong style="-webkit-text-fill-color: var(--accent-green);">REFLECTS</strong>!</p>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 5: COLOR VISION LAB ==================== -->
+        <div class="slide slide-top" data-title="Color Lab">
+          <h2>Color &amp; Vision Lab</h2>
+
+          <div class="color-challenge-quiz animate-on-enter">
+            <div class="challenge-card">
+              <div class="challenge-scenario">
+                <span class="challenge-light" style="background: rgba(255, 82, 82, 0.2); color: #ff5252;">Red Light</span> shines on a
+                <span class="challenge-light" style="background: rgba(105, 240, 174, 0.2); color: #69f0ae;">Green Leaf</span>
+                <br>What color will you see?
+              </div>
+              <div class="challenge-options">
+                <button class="challenge-option-btn" onclick="checkChallenge(1, 'green', this)">Green</button>
+                <button class="challenge-option-btn" onclick="checkChallenge(1, 'red', this)">Red</button>
+                <button class="challenge-option-btn" onclick="checkChallenge(1, 'dark', this)">Dark/Black</button>
+                <button class="challenge-option-btn" onclick="checkChallenge(1, 'yellow', this)">Yellow</button>
+              </div>
+              <div class="challenge-feedback" id="challenge-1-feedback"></div>
+            </div>
+
+            <div class="challenge-card">
+              <div class="challenge-scenario">
+                <span class="challenge-light" style="background: rgba(79, 195, 247, 0.2); color: #4fc3f7;">Blue Light</span> shines on a
+                <span class="challenge-light" style="background: rgba(255, 82, 82, 0.2); color: #ff5252;">Red Apple</span>
+                <br>What color will you see?
+              </div>
+              <div class="challenge-options">
+                <button class="challenge-option-btn" onclick="checkChallenge(2, 'red', this)">Red</button>
+                <button class="challenge-option-btn" onclick="checkChallenge(2, 'blue', this)">Blue</button>
+                <button class="challenge-option-btn" onclick="checkChallenge(2, 'purple', this)">Purple</button>
+                <button class="challenge-option-btn" onclick="checkChallenge(2, 'dark', this)">Dark/Black</button>
+              </div>
+              <div class="challenge-feedback" id="challenge-2-feedback"></div>
+            </div>
+
+            <div class="challenge-card">
+              <div class="challenge-scenario">
+                <span class="challenge-light" style="background: rgba(240, 244, 255, 0.2); color: #f0f4ff;">White Light</span> shines on a
+                <span class="challenge-light" style="background: rgba(255, 215, 64, 0.2); color: #ffd740;">Yellow Banana</span>
+                <br>What color will you see?
+              </div>
+              <div class="challenge-options">
+                <button class="challenge-option-btn" onclick="checkChallenge(3, 'white', this)">White</button>
+                <button class="challenge-option-btn" onclick="checkChallenge(3, 'yellow', this)">Yellow</button>
+                <button class="challenge-option-btn" onclick="checkChallenge(3, 'green', this)">Green</button>
+                <button class="challenge-option-btn" onclick="checkChallenge(3, 'orange', this)">Orange</button>
+              </div>
+              <div class="challenge-feedback" id="challenge-3-feedback"></div>
+            </div>
+
+            <div class="challenge-card">
+              <div class="challenge-scenario">
+                <span class="challenge-light" style="background: rgba(105, 240, 174, 0.2); color: #69f0ae;">Green Light</span> shines on a
+                <span class="challenge-light" style="background: rgba(240, 244, 255, 0.2); color: #f0f4ff;">White Paper</span>
+                <br>What color will you see?
+              </div>
+              <div class="challenge-options">
+                <button class="challenge-option-btn" onclick="checkChallenge(4, 'white', this)">White</button>
+                <button class="challenge-option-btn" onclick="checkChallenge(4, 'green', this)">Green</button>
+                <button class="challenge-option-btn" onclick="checkChallenge(4, 'light-green', this)">Light Green</button>
+                <button class="challenge-option-btn" onclick="checkChallenge(4, 'yellow', this)">Yellow</button>
+              </div>
+              <div class="challenge-feedback" id="challenge-4-feedback"></div>
+            </div>
+          </div>
+
+          <p style="font-size: 1.05rem; color: var(--text-secondary); text-align: center; margin-bottom: 10px;">Now experiment with the interactive lab below!</p>
+
+          <div class="cv-sim-container">
+            <div class="cv-canvas-wrapper">
+              <canvas id="color-vision-canvas"></canvas>
+            </div>
+            <div class="cv-controls">
+              <div class="cv-control-group">
+                <label>Light Source</label>
+                <div class="cv-btn-row" id="light-btns">
+                  <button class="cv-btn cv-btn-white active" data-light="white" onclick="cvSetLight('white', this)">White</button>
+                  <button class="cv-btn cv-btn-red" data-light="red" onclick="cvSetLight('red', this)">Red</button>
+                  <button class="cv-btn cv-btn-green" data-light="green" onclick="cvSetLight('green', this)">Green</button>
+                  <button class="cv-btn cv-btn-blue" data-light="blue" onclick="cvSetLight('blue', this)">Blue</button>
+                </div>
+              </div>
+              <div class="cv-control-group">
+                <label>Object Color</label>
+                <div class="cv-btn-row" id="object-btns">
+                  <button class="cv-btn cv-btn-red active" data-obj="red" onclick="cvSetObject('red', this)">Red</button>
+                  <button class="cv-btn cv-btn-green" data-obj="green" onclick="cvSetObject('green', this)">Green</button>
+                  <button class="cv-btn cv-btn-blue" data-obj="blue" onclick="cvSetObject('blue', this)">Blue</button>
+                  <button class="cv-btn cv-btn-white" data-obj="white" onclick="cvSetObject('white', this)">White</button>
+                  <button class="cv-btn cv-btn-black" data-obj="black" onclick="cvSetObject('black', this)">Black</button>
+                </div>
+              </div>
+              <div class="cv-control-group">
+                <label>&nbsp;</label>
+                <button class="cv-lights-off-btn" id="lights-off-btn" onclick="cvToggleLights()">Lights Off</button>
+              </div>
+            </div>
+            <div class="cv-eye-sees" id="eye-sees-display">The eye sees: <span class="sees-color" style="background: rgba(255,82,82,0.25); color: #ff5252;">RED</span></div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 6: COLOR MIXING ==================== -->
+        <div class="slide slide-top" data-title="Color Mixing">
+          <h2 style="text-align: center;">Color Blindness Simulator</h2>
+          <p style="font-size: 1.05rem; color: var(--text-secondary); text-align: center; margin-bottom: 12px;">See how people with different types of color blindness perceive the world!</p>
+
+          <div class="colorblind-simulator animate-on-enter">
+            <div class="colorblind-controls">
+              <button class="colorblind-btn active" onclick="setColorblindMode('normal')">Normal Vision</button>
+              <button class="colorblind-btn" onclick="setColorblindMode('protanopia')">Protanopia (No Red)</button>
+              <button class="colorblind-btn" onclick="setColorblindMode('deuteranopia')">Deuteranopia (No Green)</button>
+              <button class="colorblind-btn" onclick="setColorblindMode('tritanopia')">Tritanopia (No Blue)</button>
+            </div>
+
+            <div class="colorblind-display">
+              <div class="color-sample">
+                <div class="color-swatch" style="background: #ff3333;" data-color="red"></div>
+                <div class="color-label">Red Apple</div>
+              </div>
+              <div class="color-sample">
+                <div class="color-swatch" style="background: #33cc33;" data-color="green"></div>
+                <div class="color-label">Green Leaf</div>
+              </div>
+              <div class="color-sample">
+                <div class="color-swatch" style="background: #3399ff;" data-color="blue"></div>
+                <div class="color-label">Blue Sky</div>
+              </div>
+              <div class="color-sample">
+                <div class="color-swatch" style="background: #ffdd00;" data-color="yellow"></div>
+                <div class="color-label">Yellow Banana</div>
+              </div>
+              <div class="color-sample">
+                <div class="color-swatch" style="background: #ff9900;" data-color="orange"></div>
+                <div class="color-label">Orange</div>
+              </div>
+              <div class="color-sample">
+                <div class="color-swatch" style="background: #9933ff;" data-color="purple"></div>
+                <div class="color-label">Purple Flower</div>
+              </div>
+            </div>
+
+            <div class="colorblind-explanation">
+              <p id="colorblind-explanation-text">
+                <strong style="color: var(--accent-green);">Normal Vision:</strong> Most people have three types of color receptors (cones) that detect red, green, and blue light.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 7: ADDITIVE COLOR MIXING ==================== -->
+        <div class="slide slide-top" data-title="Additive Mixing">
+          <h2 style="text-align: center;">Additive Color Mixing</h2>
+          <p style="font-size: 1.05rem; color: var(--text-secondary); text-align: center; margin-bottom: 12px;">Toggle each light ON or OFF to see how colored lights mix together!</p>
+
+          <div class="color-mix-layout">
+            <div class="color-mix-canvas-wrap">
+              <canvas id="color-mixing-canvas" width="500" height="400"></canvas>
+            </div>
+            <div class="color-mix-sidebar">
+              <button class="mix-toggle-btn active" id="mix-red-btn" onclick="toggleMixColor('red')" style="border-color: rgba(255,82,82,0.5);">
+                <div class="toggle-indicator" style="background: #ff3333; box-shadow: 0 0 10px #ff3333;"></div>
+                Red Light
+              </button>
+              <button class="mix-toggle-btn active" id="mix-green-btn" onclick="toggleMixColor('green')" style="border-color: rgba(105,240,174,0.5);">
+                <div class="toggle-indicator" style="background: #33cc33; box-shadow: 0 0 10px #33cc33;"></div>
+                Green Light
+              </button>
+              <button class="mix-toggle-btn active" id="mix-blue-btn" onclick="toggleMixColor('blue')" style="border-color: rgba(79,195,247,0.5);">
+                <div class="toggle-indicator" style="background: #3399ff; box-shadow: 0 0 10px #3399ff;"></div>
+                Blue Light
+              </button>
+
+              <div class="mix-result-box">
+                <div class="result-label">Mixing Rules</div>
+                <div class="mix-result-item"><span style="color: #ff5252;">Red</span> + <span style="color: #69f0ae;">Green</span> = <span style="color: #ffdd00;">Yellow</span></div>
+                <div class="mix-result-item"><span style="color: #ff5252;">Red</span> + <span style="color: #4fc3f7;">Blue</span> = <span style="color: #ff55ff;">Magenta</span></div>
+                <div class="mix-result-item"><span style="color: #69f0ae;">Green</span> + <span style="color: #4fc3f7;">Blue</span> = <span style="color: #00e5ff;">Cyan</span></div>
+                <div class="mix-result-item"><span style="color: #ff5252;">R</span> + <span style="color: #69f0ae;">G</span> + <span style="color: #4fc3f7;">B</span> = <span style="color: #f0f4ff;">WHITE!</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 8: OPTICAL ILLUSIONS ==================== -->
+        <div class="slide slide-top" data-title="Optical Illusions">
+          <h2 style="text-align: center;">Your Brain Can Be Tricked!</h2>
+
+          <div class="illusion-layout">
+            <!-- Afterimage demo -->
+            <div class="illusion-card animate-on-enter" style="border-top: 4px solid var(--accent-cyan);">
+              <h3 style="color: var(--accent-cyan);">Afterimage Illusion</h3>
+              <div class="afterimage-area" id="afterimage-area" onclick="startAfterimage()">
+                <div class="afterimage-dot" id="afterimage-dot" style="background: #00cc66;"></div>
+                <div class="afterimage-cross" id="afterimage-cross">+</div>
+              </div>
+              <div class="illusion-timer" id="afterimage-timer"></div>
+              <div class="afterimage-instructions" id="afterimage-instructions">
+                Click to start! Stare at the center for 15 seconds, then look at the white area.
+              </div>
+            </div>
+
+            <!-- Color constancy -->
+            <div class="illusion-card animate-on-enter" style="border-top: 4px solid var(--accent-purple);">
+              <h3 style="color: var(--accent-purple);">Color Constancy</h3>
+              <div class="color-constancy-demo" id="constancy-demo">
+                <canvas id="constancy-canvas" width="260" height="200"></canvas>
+              </div>
+              <p style="font-size: 1.05rem; color: var(--text-secondary); line-height: 1.5; margin-top: 10px;">
+                Your brain adjusts colors based on surroundings. Two identical gray squares can look <strong style="-webkit-text-fill-color: var(--accent-purple);">different</strong> depending on what is around them!
+              </p>
+              <div style="margin-top: 8px;">
+                <button class="cv-btn" onclick="toggleConstancyReveal()" id="constancy-reveal-btn" style="font-size: 1rem;">Reveal the Truth</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="vision-insight-box animate-on-enter" style="margin-top: 20px;">
+            <div class="insight-label">Key Takeaway</div>
+            <p>Your <strong style="-webkit-text-fill-color: var(--accent-purple);">BRAIN interprets</strong> color &mdash; it doesn't just record it. That's why optical illusions work!</p>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 9: HANDS-ON ACTIVITY ==================== -->
+        <div class="slide slide-top" data-title="Hands-On">
+          <h2 style="text-align: center;">Hands-On Activity: Color Filters</h2>
+
+          <div class="activity-grid">
+            <!-- Activity 1: Color filters -->
+            <div class="activity-card animate-on-enter" style="border-top: 4px solid var(--accent-yellow);">
+              <h3 style="color: var(--accent-yellow);">Colored Filter Exploration</h3>
+              <div class="activity-step">
+                <div class="step-num" style="background: rgba(255,215,64,0.2); color: var(--accent-yellow);">1</div>
+                <div>Shine a white flashlight through <strong style="-webkit-text-fill-color: #ff5252;">red cellophane</strong> onto white paper. What color do you see?</div>
+              </div>
+              <div class="activity-step">
+                <div class="step-num" style="background: rgba(255,215,64,0.2); color: var(--accent-yellow);">2</div>
+                <div>Now shine it onto <strong style="-webkit-text-fill-color: #4fc3f7;">blue paper</strong>. What happens? Why?</div>
+              </div>
+              <div class="activity-step">
+                <div class="step-num" style="background: rgba(255,215,64,0.2); color: var(--accent-yellow);">3</div>
+                <div>Try different filter + paper combos. Record which ones look bright vs. dark.</div>
+              </div>
+              <div class="activity-step">
+                <div class="step-num" style="background: rgba(255,215,64,0.2); color: var(--accent-yellow);">4</div>
+                <div>Stack two filters together (e.g. red + blue). What do you predict?</div>
+              </div>
+            </div>
+
+            <!-- Activity 2: Dark box demo -->
+            <div class="activity-card animate-on-enter" style="border-top: 4px solid var(--accent-purple);">
+              <h3 style="color: var(--accent-purple);">Dark Box Demo</h3>
+              <div class="activity-step">
+                <div class="step-num" style="background: rgba(179,136,255,0.2); color: var(--accent-purple);">1</div>
+                <div>Look through the peephole of the sealed box. Can you see anything inside?</div>
+              </div>
+              <div class="activity-step">
+                <div class="step-num" style="background: rgba(179,136,255,0.2); color: var(--accent-purple);">2</div>
+                <div>Now shine a flashlight through the second hole. What do you see now?</div>
+              </div>
+              <div class="activity-step">
+                <div class="step-num" style="background: rgba(179,136,255,0.2); color: var(--accent-purple);">3</div>
+                <div>This proves: without a <strong style="-webkit-text-fill-color: var(--accent-yellow);">light source</strong>, your eyes have nothing to detect!</div>
+              </div>
+
+              <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08);">
+                <div style="font-size: 0.95rem; color: var(--accent-green); font-weight: 600; margin-bottom: 6px;">Materials Needed</div>
+                <div class="materials-list">
+                  <span class="material-tag">Flashlight</span>
+                  <span class="material-tag">Colored cellophane</span>
+                  <span class="material-tag">White &amp; colored paper</span>
+                  <span class="material-tag">Sealed box</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 10: KNOWLEDGE CHECK ==================== -->
+        <div class="slide slide-top" data-title="Knowledge Check">
+          <h2>Knowledge Check</h2>
+
+          <div style="max-width: 900px; margin: 0 auto;">
+            <div class="quiz-section">
+              <div class="quiz-section-number">Question 1</div>
+              <div id="quiz-1"></div>
+            </div>
+
+            <div class="quiz-section">
+              <div class="quiz-section-number">Question 2</div>
+              <div id="quiz-2"></div>
+            </div>
+
+            <div class="quiz-section">
+              <div class="quiz-section-number">Discussion</div>
+              <div id="quiz-3"></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /slides-container -->
+    </div><!-- /main-content -->
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+      <div class="bottom-nav-section left">
+        <button class="btn btn-secondary btn-nav" id="prev-btn">&larr; Previous</button>
+      </div>
+      <div class="bottom-nav-section center">Day 7 of 10</div>
+      <div class="bottom-nav-section right">
+        <button class="btn btn-primary btn-nav" id="next-btn">Next &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Teacher Notes Toggle -->
+    <button class="teacher-notes-toggle">T</button>
+    <div class="teacher-notes-panel">
+      <h3>Teacher Notes &mdash; Day 7</h3>
+
+      <div class="note-item">
+        <div class="note-timing">Timing</div>
+        Hook: ~3 min | Vision Steps (interactive): ~7 min | White Light: ~5 min | Object Color Explorer: ~6 min | Color Challenge Quiz: ~8 min | Color Blindness: ~6 min | Color Mixing: ~5 min | Optical Illusions: ~5 min | Hands-On: ~10 min | Quiz: ~5 min
+      </div>
+
+      <div class="note-item">
+        <div class="note-materials">Materials Needed</div>
+        Flashlight, colored cellophane/filters (red, blue, green), various colored objects, white and colored paper, small box with two holes (dark box demo), optional prism
+      </div>
+
+      <div class="note-item">
+        <div style="color: #ffd740; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Demo Idea &mdash; Dark Box</div>
+        Cut two holes in a closed box. Students look in one hole &mdash; can't see anything inside. Shine flashlight through the other hole &mdash; now they can see objects inside! Proves light is needed for vision.
+      </div>
+
+      <div class="note-item">
+        <div style="color: #4fc3f7; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Engagement Tip</div>
+        The "blue light on red apple" concept is mind-blowing for students. If you have colored cellophane, demonstrate this live! Wrap cellophane around a flashlight and shine it on colored construction paper.
+      </div>
+
+      <div class="note-item">
+        <div style="color: #69f0ae; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Color Mixing Note</div>
+        Additive mixing (light) is different from subtractive mixing (paint). Red+Green light = Yellow, but red+green paint = brown. This is a great discussion point if students are confused.
+      </div>
+
+      <div class="note-item">
+        <div style="color: #b388ff; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Standards Alignment</div>
+        <strong>MASTERY: 4-PS4-2</strong> &mdash; Develop a model to describe that light reflecting from objects and entering the eye allows objects to be seen.<br>
+        <strong>HIGH-LEVEL PREVIEW: MS-PS4-2</strong> &mdash; The color blindness simulator introduces MS-level concepts about how human eyes have variations in color perception.
+      </div>
+
+      <div class="note-item">
+        <div style="color: #00e5ff; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Interactive Widgets Guide</div>
+        <strong>Slide 2:</strong> Progressive reveal of vision steps - click "Next Step" to build understanding sequentially.<br>
+        <strong>Slide 4:</strong> Object color explorer - switch between apple, leaf, banana, blueberry to see reflection/absorption patterns.<br>
+        <strong>Slide 5:</strong> Color challenge quiz - 4 scenarios testing light/object color combinations. Students must predict outcomes.<br>
+        <strong>Slide 6:</strong> Color blindness simulator - shows how protanopia, deuteranopia, and tritanopia affect perception (MS preview).
+      </div>
+    </div>
+
+  </div><!-- /app-container -->
+
+  <script src="../js/main.js"></script>
+  <script src="../js/simulations/color-vision.js"></script>
+  <script>
+    // ============ Color Vision Lab (Slide 5) ============
+    let cvSim = null;
+
+    document.addEventListener('slidechanged', function(e) {
+      if (e.detail.title === 'Color Lab' && !cvSim) {
+        cvSim = new ColorVisionSim('color-vision-canvas');
+        updateEyeDisplay();
+      }
+    });
+
+    function cvSetLight(color, btn) {
+      if (cvSim) cvSim.setLightColor(color);
+      document.querySelectorAll('#light-btns .cv-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      updateEyeDisplay();
+    }
+
+    function cvSetObject(color, btn) {
+      if (cvSim) cvSim.setObjectColor(color);
+      document.querySelectorAll('#object-btns .cv-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      updateEyeDisplay();
+    }
+
+    function cvToggleLights() {
+      if (!cvSim) return;
+      cvSim.setLightsOff(!cvSim.lightsOff);
+      var btn = document.getElementById('lights-off-btn');
+      if (cvSim.lightsOff) {
+        btn.textContent = 'Lights On';
+        btn.classList.add('off');
+      } else {
+        btn.textContent = 'Lights Off';
+        btn.classList.remove('off');
+      }
+      updateEyeDisplay();
+    }
+
+    function updateEyeDisplay() {
+      if (!cvSim) return;
+      var display = document.getElementById('eye-sees-display');
+      var result = cvSim.getPerceivedColor();
+
+      if (cvSim.lightsOff) {
+        display.innerHTML = 'The eye sees: <span class="sees-color" style="background: rgba(255,255,255,0.08); color: #888;">Nothing! (No light = can\'t see)</span>';
+      } else if (result.name === 'DARK') {
+        display.innerHTML = 'The eye sees: <span class="sees-color" style="background: rgba(255,255,255,0.08); color: #888;">DARK (light absorbed!)</span>';
+      } else {
+        var bg = result.css.replace(')', ', 0.25)').replace('rgb(', 'rgba(');
+        display.innerHTML = 'The eye sees: <span class="sees-color" style="background: ' + bg + '; color: ' + result.css + ';">' + result.name + '</span>';
+      }
+    }
+
+    // ============ Color Mixing (Slide 6) ============
+    var mixState = { red: true, green: true, blue: true };
+    var mixCanvas = null;
+    var mixCtx = null;
+
+    function initColorMixing() {
+      mixCanvas = document.getElementById('color-mixing-canvas');
+      if (!mixCanvas) return;
+      var parent = mixCanvas.parentElement;
+      var rect = parent.getBoundingClientRect();
+      var dpr = window.devicePixelRatio || 1;
+      mixCanvas.width = rect.width * dpr;
+      mixCanvas.height = rect.height * dpr;
+      mixCanvas.style.width = rect.width + 'px';
+      mixCanvas.style.height = rect.height + 'px';
+      mixCtx = mixCanvas.getContext('2d');
+      mixCtx.scale(dpr, dpr);
+      drawColorMixing(rect.width, rect.height);
+    }
+
+    function toggleMixColor(color) {
+      mixState[color] = !mixState[color];
+      var btn = document.getElementById('mix-' + color + '-btn');
+      var indicator = btn.querySelector('.toggle-indicator');
+      if (mixState[color]) {
+        btn.classList.add('active');
+        var colors = { red: '#ff3333', green: '#33cc33', blue: '#3399ff' };
+        indicator.style.background = colors[color];
+        indicator.style.boxShadow = '0 0 10px ' + colors[color];
+      } else {
+        btn.classList.remove('active');
+        indicator.style.background = '#333';
+        indicator.style.boxShadow = 'none';
+      }
+      if (mixCanvas) {
+        var rect = mixCanvas.parentElement.getBoundingClientRect();
+        drawColorMixing(rect.width, rect.height);
+      }
+    }
+
+    function drawColorMixing(w, h) {
+      if (!mixCtx) return;
+      var ctx = mixCtx;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#0a0f1e';
+      ctx.fillRect(0, 0, w, h);
+
+      var cx = w / 2;
+      var cy = h / 2;
+      var r = Math.min(w, h) * 0.28;
+      var offset = r * 0.55;
+
+      ctx.globalCompositeOperation = 'screen';
+
+      // Red circle (top-left)
+      if (mixState.red) {
+        var grad = ctx.createRadialGradient(cx - offset * 0.6, cy - offset * 0.5, 0, cx - offset * 0.6, cy - offset * 0.5, r);
+        grad.addColorStop(0, 'rgba(255, 50, 50, 0.95)');
+        grad.addColorStop(0.7, 'rgba(255, 30, 30, 0.6)');
+        grad.addColorStop(1, 'rgba(255, 0, 0, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx - offset * 0.6, cy - offset * 0.5, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Green circle (top-right)
+      if (mixState.green) {
+        var grad2 = ctx.createRadialGradient(cx + offset * 0.6, cy - offset * 0.5, 0, cx + offset * 0.6, cy - offset * 0.5, r);
+        grad2.addColorStop(0, 'rgba(50, 220, 50, 0.95)');
+        grad2.addColorStop(0.7, 'rgba(30, 200, 30, 0.6)');
+        grad2.addColorStop(1, 'rgba(0, 200, 0, 0)');
+        ctx.fillStyle = grad2;
+        ctx.beginPath();
+        ctx.arc(cx + offset * 0.6, cy - offset * 0.5, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Blue circle (bottom-center)
+      if (mixState.blue) {
+        var grad3 = ctx.createRadialGradient(cx, cy + offset * 0.7, 0, cx, cy + offset * 0.7, r);
+        grad3.addColorStop(0, 'rgba(50, 100, 255, 0.95)');
+        grad3.addColorStop(0.7, 'rgba(30, 80, 255, 0.6)');
+        grad3.addColorStop(1, 'rgba(0, 50, 255, 0)');
+        ctx.fillStyle = grad3;
+        ctx.beginPath();
+        ctx.arc(cx, cy + offset * 0.7, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.globalCompositeOperation = 'source-over';
+
+      // Labels
+      ctx.font = 'bold 14px "Segoe UI", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+
+      if (mixState.red) {
+        ctx.fillStyle = 'rgba(255,100,100,0.9)';
+        ctx.fillText('RED', cx - offset * 0.6, cy - offset * 0.5 - r - 8);
+      }
+      if (mixState.green) {
+        ctx.fillStyle = 'rgba(100,255,100,0.9)';
+        ctx.fillText('GREEN', cx + offset * 0.6, cy - offset * 0.5 - r - 8);
+      }
+      if (mixState.blue) {
+        ctx.fillStyle = 'rgba(100,150,255,0.9)';
+        ctx.fillText('BLUE', cx, cy + offset * 0.7 + r + 18);
+      }
+
+      // Overlap labels
+      ctx.font = 'bold 12px "Segoe UI", system-ui, sans-serif';
+      if (mixState.red && mixState.green) {
+        ctx.fillStyle = 'rgba(255,220,0,0.9)';
+        ctx.fillText('YELLOW', cx, cy - offset * 0.8);
+      }
+      if (mixState.red && mixState.blue) {
+        ctx.fillStyle = 'rgba(255,100,255,0.9)';
+        ctx.fillText('MAGENTA', cx - offset * 0.9, cy + offset * 0.4);
+      }
+      if (mixState.green && mixState.blue) {
+        ctx.fillStyle = 'rgba(0,230,255,0.9)';
+        ctx.fillText('CYAN', cx + offset * 0.9, cy + offset * 0.4);
+      }
+      if (mixState.red && mixState.green && mixState.blue) {
+        ctx.fillStyle = 'rgba(255,255,255,0.95)';
+        ctx.font = 'bold 14px "Segoe UI", system-ui, sans-serif';
+        ctx.fillText('WHITE', cx, cy + 5);
+      }
+    }
+
+    // Init color mixing when its slide is shown
+    document.addEventListener('slidechanged', function(e) {
+      if (e.detail.title === 'Color Mixing') {
+        setTimeout(initColorMixing, 80);
+      }
+    });
+
+    // ============ Afterimage Illusion (Slide 7) ============
+    var afterimageRunning = false;
+    var afterimageTimer = null;
+    var afterimageCountdown = 15;
+
+    function startAfterimage() {
+      if (afterimageRunning) return;
+      afterimageRunning = true;
+      afterimageCountdown = 15;
+
+      var dot = document.getElementById('afterimage-dot');
+      var cross = document.getElementById('afterimage-cross');
+      var timerEl = document.getElementById('afterimage-timer');
+      var instructions = document.getElementById('afterimage-instructions');
+      var area = document.getElementById('afterimage-area');
+
+      // Show colored dot with cross
+      dot.style.background = '#00cc66';
+      cross.style.display = 'block';
+      instructions.textContent = 'Stare at the + in the center...';
+      timerEl.textContent = afterimageCountdown;
+
+      afterimageTimer = setInterval(function() {
+        afterimageCountdown--;
+        timerEl.textContent = afterimageCountdown;
+
+        if (afterimageCountdown <= 0) {
+          clearInterval(afterimageTimer);
+          // Switch to white
+          dot.style.background = '#f0f4ff';
+          area.style.background = '#f0f4ff';
+          cross.style.color = 'rgba(0,0,0,0.3)';
+          timerEl.textContent = '';
+          instructions.textContent = 'Look at the white area! Do you see a MAGENTA / PINK afterimage? Click to reset.';
+          afterimageRunning = false;
+
+          // Allow reset on next click
+          area.onclick = function() {
+            dot.style.background = '#00cc66';
+            area.style.background = '#1a2340';
+            cross.style.color = 'rgba(255,255,255,0.6)';
+            instructions.textContent = 'Click to start! Stare at the center for 15 seconds, then look at the white area.';
+            timerEl.textContent = '';
+            area.onclick = startAfterimage;
+          };
+        }
+      }, 1000);
+    }
+
+    // ============ Color Constancy Demo (Slide 7) ============
+    var constancyRevealed = false;
+
+    function drawConstancyDemo(revealed) {
+      var canvas = document.getElementById('constancy-canvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var w = 260;
+      var h = 200;
+
+      ctx.clearRect(0, 0, w, h);
+
+      if (!revealed) {
+        // Left side: dark background with gray square
+        ctx.fillStyle = '#1a1a2a';
+        ctx.fillRect(0, 0, w / 2, h);
+
+        // Right side: light background with same gray square
+        ctx.fillStyle = '#ddd';
+        ctx.fillRect(w / 2, 0, w / 2, h);
+
+        // Both squares are identical gray
+        var squareSize = 45;
+
+        // Left square (appears lighter against dark bg)
+        ctx.fillStyle = '#808080';
+        ctx.fillRect(w / 4 - squareSize / 2, h / 2 - squareSize / 2, squareSize, squareSize);
+        ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(w / 4 - squareSize / 2, h / 2 - squareSize / 2, squareSize, squareSize);
+
+        // Right square (appears darker against light bg)
+        ctx.fillStyle = '#808080';
+        ctx.fillRect(3 * w / 4 - squareSize / 2, h / 2 - squareSize / 2, squareSize, squareSize);
+        ctx.strokeStyle = 'rgba(0,0,0,0.15)';
+        ctx.strokeRect(3 * w / 4 - squareSize / 2, h / 2 - squareSize / 2, squareSize, squareSize);
+
+        // Labels
+        ctx.font = 'bold 12px "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(255,255,255,0.7)';
+        ctx.fillText('Square A', w / 4, h - 16);
+        ctx.fillStyle = 'rgba(0,0,0,0.6)';
+        ctx.fillText('Square B', 3 * w / 4, h - 16);
+
+        // Question
+        ctx.fillStyle = 'rgba(255,255,255,0.5)';
+        ctx.font = '11px "Segoe UI", sans-serif';
+        ctx.fillText('Same or different?', w / 2, 18);
+      } else {
+        // Reveal: uniform mid-gray background with both squares
+        ctx.fillStyle = '#555';
+        ctx.fillRect(0, 0, w, h);
+
+        var squareSize = 45;
+
+        // Connecting bar between squares to show they are the same
+        ctx.fillStyle = '#808080';
+        ctx.fillRect(w / 4 - squareSize / 2, h / 2 - 5, w / 2 + squareSize, 10);
+
+        // Left square
+        ctx.fillStyle = '#808080';
+        ctx.fillRect(w / 4 - squareSize / 2, h / 2 - squareSize / 2, squareSize, squareSize);
+        ctx.strokeStyle = 'rgba(0,229,255,0.6)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(w / 4 - squareSize / 2, h / 2 - squareSize / 2, squareSize, squareSize);
+
+        // Right square
+        ctx.fillRect(3 * w / 4 - squareSize / 2, h / 2 - squareSize / 2, squareSize, squareSize);
+        ctx.strokeRect(3 * w / 4 - squareSize / 2, h / 2 - squareSize / 2, squareSize, squareSize);
+
+        ctx.font = 'bold 14px "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#00e5ff';
+        ctx.fillText('THEY ARE THE SAME!', w / 2, 28);
+
+        ctx.font = '11px "Segoe UI", sans-serif';
+        ctx.fillStyle = 'rgba(255,255,255,0.6)';
+        ctx.fillText('Both squares are identical #808080 gray', w / 2, h - 14);
+      }
+    }
+
+    function toggleConstancyReveal() {
+      constancyRevealed = !constancyRevealed;
+      var btn = document.getElementById('constancy-reveal-btn');
+      btn.textContent = constancyRevealed ? 'Hide the Truth' : 'Reveal the Truth';
+      drawConstancyDemo(constancyRevealed);
+    }
+
+    // Init constancy demo when slide is shown
+    document.addEventListener('slidechanged', function(e) {
+      if (e.detail.title === 'Optical Illusions') {
+        setTimeout(function() { drawConstancyDemo(constancyRevealed); }, 80);
+      }
+    });
+
+    // ============ Vision Steps Widget (Slide 2) ============
+    var currentVisionStep = 0;
+    var visionStepsRevealed = false;
+
+    function revealNextVisionStep() {
+      if (visionStepsRevealed) return;
+
+      currentVisionStep++;
+
+      // Reveal step
+      var step = document.getElementById('vision-step-' + currentVisionStep);
+      if (step) {
+        step.classList.add('revealed');
+      }
+
+      // Reveal arrow after step
+      if (currentVisionStep < 5) {
+        setTimeout(function() {
+          var arrow = document.getElementById('vision-arrow-' + currentVisionStep);
+          if (arrow) {
+            arrow.style.opacity = '1';
+            arrow.style.transition = 'opacity 0.3s ease';
+          }
+        }, 200);
+      }
+
+      // If all steps revealed, show insight and disable button
+      if (currentVisionStep >= 5) {
+        setTimeout(function() {
+          document.getElementById('vision-insight').style.opacity = '1';
+          document.getElementById('next-vision-step').disabled = true;
+          document.getElementById('next-vision-step').textContent = 'Complete!';
+          visionStepsRevealed = true;
+        }, 400);
+      }
+    }
+
+    // Reset vision steps when slide is shown
+    document.addEventListener('slidechanged', function(e) {
+      if (e.detail.title === 'How Vision Works') {
+        currentVisionStep = 0;
+        visionStepsRevealed = false;
+
+        // Hide all steps and arrows
+        for (var i = 1; i <= 5; i++) {
+          var step = document.getElementById('vision-step-' + i);
+          if (step) step.classList.remove('revealed');
+
+          if (i < 5) {
+            var arrow = document.getElementById('vision-arrow-' + i);
+            if (arrow) arrow.style.opacity = '0';
+          }
+        }
+
+        // Hide insight
+        var insight = document.getElementById('vision-insight');
+        if (insight) insight.style.opacity = '0';
+
+        // Reset button
+        var btn = document.getElementById('next-vision-step');
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Next Step';
+        }
+      }
+    });
+
+    // ============ Object Color Explorer Widget (Slide 4) ============
+    var colorObjectData = {
+      apple: {
+        reflects: 'RED',
+        reflectsColor: '#ff5252',
+        absorbs: 'blue, green, yellow, orange, violet',
+        text: 'The apple <strong style="color: #ff5252;">REFLECTS RED</strong> light and <strong style="color: var(--accent-red);">absorbs</strong> other colors (blue, green, yellow, etc.).'
+      },
+      leaf: {
+        reflects: 'GREEN',
+        reflectsColor: '#69f0ae',
+        absorbs: 'red, blue, yellow, orange, violet',
+        text: 'The leaf <strong style="color: #69f0ae;">REFLECTS GREEN</strong> light and <strong style="color: var(--accent-red);">absorbs</strong> other colors (red, blue, yellow, etc.).'
+      },
+      banana: {
+        reflects: 'YELLOW',
+        reflectsColor: '#ffd740',
+        absorbs: 'red, blue, green, violet',
+        text: 'The banana <strong style="color: #ffd740;">REFLECTS YELLOW</strong> light and <strong style="color: var(--accent-red);">absorbs</strong> other colors (red, blue, green, violet).'
+      },
+      blueberry: {
+        reflects: 'BLUE',
+        reflectsColor: '#4fc3f7',
+        absorbs: 'red, green, yellow, orange',
+        text: 'The blueberry <strong style="color: #4fc3f7;">REFLECTS BLUE</strong> light and <strong style="color: var(--accent-red);">absorbs</strong> other colors (red, green, yellow, orange).'
+      }
+    };
+
+    function showColorObject(objectName) {
+      var data = colorObjectData[objectName];
+      if (!data) return;
+
+      // Update result text
+      document.getElementById('color-object-result').innerHTML = data.text;
+
+      // Update active button
+      var buttons = document.querySelectorAll('.widget-choice-btn');
+      buttons.forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+    }
+
+    // ============ Color Challenge Quiz (Slide 5) ============
+    var challengeAnswers = {
+      1: 'dark',
+      2: 'dark',
+      3: 'yellow',
+      4: 'green'
+    };
+
+    var challengeExplanations = {
+      1: 'The leaf only reflects green light. Red light has no green in it, so the leaf absorbs it all and looks DARK!',
+      2: 'The apple only reflects red light. Blue light has no red in it, so the apple absorbs it all and looks DARK!',
+      3: 'White light contains all colors including yellow. The banana reflects yellow light, so you see YELLOW!',
+      4: 'White paper reflects all colors. When only green light shines on it, it reflects back the GREEN light!'
+    };
+
+    var challengeAttempted = {1: false, 2: false, 3: false, 4: false};
+
+    function checkChallenge(challengeNum, answer, btn) {
+      if (challengeAttempted[challengeNum]) return;
+
+      var correct = challengeAnswers[challengeNum] === answer;
+      var feedback = document.getElementById('challenge-' + challengeNum + '-feedback');
+      var buttons = btn.parentElement.querySelectorAll('.challenge-option-btn');
+
+      // Disable all buttons in this challenge
+      buttons.forEach(function(b) { b.style.pointerEvents = 'none'; });
+
+      if (correct) {
+        btn.classList.add('correct');
+        feedback.innerHTML = '<strong style="color: var(--accent-green);">Correct!</strong> ' + challengeExplanations[challengeNum];
+        feedback.style.color = 'var(--accent-green)';
+      } else {
+        btn.classList.add('incorrect');
+        feedback.innerHTML = '<strong style="color: var(--accent-red);">Not quite.</strong> ' + challengeExplanations[challengeNum];
+        feedback.style.color = 'var(--accent-red)';
+
+        // Show correct answer after 1 second
+        setTimeout(function() {
+          buttons.forEach(function(b) {
+            var btnAnswer = b.textContent.toLowerCase().replace('/', '');
+            if (btnAnswer.includes(challengeAnswers[challengeNum]) || challengeAnswers[challengeNum].includes(btnAnswer.replace(' ', '-'))) {
+              b.classList.add('correct');
+            }
+          });
+        }, 1000);
+      }
+
+      challengeAttempted[challengeNum] = true;
+    }
+
+    // Reset challenges when slide is shown
+    document.addEventListener('slidechanged', function(e) {
+      if (e.detail.title === 'Color Lab') {
+        for (var i = 1; i <= 4; i++) {
+          challengeAttempted[i] = false;
+          var feedback = document.getElementById('challenge-' + i + '-feedback');
+          if (feedback) feedback.innerHTML = '';
+
+          var buttons = document.querySelectorAll('#challenge-' + i + '-feedback').parentElement;
+          if (buttons) {
+            var btns = document.querySelectorAll('.challenge-option-btn');
+            btns.forEach(function(b) {
+              b.classList.remove('correct', 'incorrect');
+              b.style.pointerEvents = 'auto';
+            });
+          }
+        }
+      }
+    });
+
+    // ============ Color Blindness Simulator (Slide 6) ============
+    var currentColorblindMode = 'normal';
+
+    var colorblindFilters = {
+      normal: 'none',
+      protanopia: 'grayscale(0.3) sepia(0.4) hue-rotate(-10deg) saturate(0.8)',
+      deuteranopia: 'grayscale(0.3) sepia(0.4) hue-rotate(10deg) saturate(0.7)',
+      tritanopia: 'grayscale(0.2) sepia(0.5) hue-rotate(-50deg) saturate(0.6)'
+    };
+
+    var colorblindExplanations = {
+      normal: '<strong style="color: var(--accent-green);">Normal Vision:</strong> Most people have three types of color receptors (cones) that detect red, green, and blue light.',
+      protanopia: '<strong style="color: var(--accent-red);">Protanopia:</strong> Missing red cones. People with protanopia have difficulty distinguishing between red and green colors. Reds appear darker and more brownish.',
+      deuteranopia: '<strong style="color: var(--accent-green);">Deuteranopia:</strong> Missing green cones. Similar to protanopia, people confuse red and green. This is the most common form of color blindness.',
+      tritanopia: '<strong style="color: var(--accent-blue);">Tritanopia:</strong> Missing blue cones. People with tritanopia have trouble distinguishing blue from yellow and see the world in reds and greens.'
+    };
+
+    function setColorblindMode(mode) {
+      currentColorblindMode = mode;
+
+      // Update button states
+      var buttons = document.querySelectorAll('.colorblind-btn');
+      buttons.forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+
+      // Apply filter to all color swatches
+      var swatches = document.querySelectorAll('.color-swatch');
+      swatches.forEach(function(swatch) {
+        swatch.style.filter = colorblindFilters[mode];
+      });
+
+      // Update explanation
+      document.getElementById('colorblind-explanation-text').innerHTML = colorblindExplanations[mode];
+    }
+
+    // ============ Knowledge Check (Slide 10) ============
+    document.addEventListener('DOMContentLoaded', function() {
+      QuizManager.createPoll(
+        'quiz-1',
+        'You can see a book on a desk because:',
+        ['The book makes its own light', 'Light reflects off the book into your eyes', 'Your eyes shoot light at the book', 'The book absorbs all light'],
+        1,
+        'Objects don\'t make their own light. A light source illuminates the book, light reflects off it, and enters your eyes.'
+      );
+
+      QuizManager.createPoll(
+        'quiz-2',
+        'A green leaf absorbs all colors EXCEPT:',
+        ['Red', 'Blue', 'Green', 'Yellow'],
+        2,
+        'The leaf reflects green light and absorbs all other colors. That reflected green light is what your eyes detect!'
+      );
+
+      QuizManager.createDiscussion(
+        'quiz-3',
+        'What happens if you shine ONLY blue light on a red apple? Why?',
+        'The apple looks nearly BLACK! A red apple only reflects red light. Since there is no red light hitting it (only blue), it absorbs the blue light and reflects almost nothing back to your eyes.'
+      );
+    });
+  </script>
+</body>
+</html>

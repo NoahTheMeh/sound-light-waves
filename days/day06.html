@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 6: Light Interactions | Sound & Light Waves</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    /* ---- Slide 2-4: Interaction diagrams ---- */
+    .interaction-svg-wrap {
+      width: 100%;
+      max-width: 700px;
+      margin: 12px auto;
+    }
+
+    .interaction-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .interaction-rule {
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 14px 24px;
+      border-radius: var(--border-radius);
+      margin: 12px auto 0;
+      max-width: 600px;
+    }
+
+    .interaction-examples-row {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .interaction-example-card {
+      background: rgba(255,255,255,0.04);
+      border-radius: 10px;
+      padding: 14px 22px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.08);
+      min-width: 180px;
+    }
+
+    .interaction-example-card .example-label {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .interaction-example-card .example-desc {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    /* ---- Slide 4: Absorption comparison ---- */
+    .absorb-compare {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .absorb-compare-item {
+      text-align: center;
+      padding: 16px 28px;
+      border-radius: var(--border-radius);
+      min-width: 200px;
+    }
+
+    .absorb-compare-item .compare-label {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .absorb-compare-item .compare-detail {
+      font-size: 1.05rem;
+    }
+
+    /* ---- Slide 5: Material cards ---- */
+    .material-card {
+      text-align: center;
+      padding: 22px 20px;
+      position: relative;
+    }
+
+    .material-card .material-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .material-card .material-desc {
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .material-card .material-examples {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* ---- Slide 6: Simulation controls ---- */
+    .material-btn {
+      padding: 10px 20px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: 2px solid rgba(255,255,255,0.15);
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: var(--transition);
+      background: rgba(255,255,255,0.06);
+      color: var(--text-primary);
+    }
+
+    .material-btn:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: var(--accent-blue);
+    }
+
+    .material-btn.active {
+      background: rgba(79, 195, 247, 0.2);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
+    }
+
+    /* ---- Slide 7: Everyday Examples flip cards ---- */
+    .example-flip-card {
+      background: var(--bg-card);
+      border: 2px solid rgba(255,255,255,0.08);
+      border-radius: var(--border-radius);
+      padding: 20px 24px;
+      cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .example-flip-card:hover {
+      border-color: rgba(255,215,64,0.4);
+      background: var(--bg-card-hover);
+    }
+
+    .example-flip-card .flip-question {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .example-flip-card .flip-hint {
+      font-size: 0.95rem;
+      color: var(--accent-yellow);
+      font-weight: 600;
+    }
+
+    .example-flip-card .flip-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, padding-top 0.3s ease;
+    }
+
+    .example-flip-card .flip-answer.open {
+      max-height: 200px;
+      padding-top: 10px;
+    }
+
+    .example-flip-card .flip-answer p {
+      font-size: 1.1rem;
+      color: var(--accent-green);
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .example-flip-card .flip-answer .answer-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-right: 8px;
+    }
+
+    /* ---- Slide 8: Prism rainbow ---- */
+    .prism-svg-wrap {
+      width: 100%;
+      max-width: 800px;
+      margin: 16px auto;
+    }
+
+    .prism-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .prism-insight {
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 16px 28px;
+      border-radius: var(--border-radius);
+      max-width: 700px;
+      margin: 16px auto 0;
+      background: rgba(255,215,64,0.08);
+      border: 2px solid rgba(255,215,64,0.25);
+      color: var(--accent-yellow);
+    }
+
+    /* ---- Slide 9: Activity steps ---- */
+    .activity-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 20px 24px;
+      border: 2px solid rgba(255,255,255,0.06);
+    }
+
+    .activity-card .activity-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .activity-card ol {
+      list-style: decimal;
+      padding-left: 24px;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--text-primary);
+    }
+
+    .activity-card .activity-tip {
+      font-size: 1rem;
+      color: var(--accent-yellow);
+      font-weight: 600;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* ---- Slide 10: Multi-quiz layout ---- */
+    .quiz-multi-layout {
+      display: flex;
+      gap: 24px;
+      flex: 1;
+      max-height: calc(100% - 60px);
+      overflow-y: auto;
+    }
+
+    .quiz-multi-layout .quiz-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- ===== TOP NAV ===== -->
+    <nav class="top-nav">
+      <div class="nav-left">
+        <a href="../index.html" class="nav-brand">Sound &amp; Light Waves</a>
+        <span class="nav-day-title">Day 6: Light Interactions</span>
+      </div>
+      <div class="nav-center">
+        <span class="nav-section-indicator"></span>
+        <div class="nav-section-dots"></div>
+      </div>
+      <div class="nav-right"><span class="nav-slide-title"></span></div>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-content">
+      <div class="slides-container">
+
+        <!-- ==================== SLIDE 1: QUICK REVIEW ==================== -->
+        <div class="slide slide-top" data-title="Quick Review">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 16px;">Quick Review</h2>
+
+          <div class="card card-highlight animate-on-enter" style="max-width: 800px; margin: 0 auto 24px; text-align: center; cursor: pointer;" onclick="this.querySelector('.reveal-content').classList.toggle('open'); this.querySelector('.reveal-trigger').classList.toggle('open');">
+            <p style="font-size: 1.6rem; margin-bottom: 8px;">Light is an <strong>___</strong> wave that can travel through <strong>___</strong></p>
+            <span class="reveal-trigger">Click to reveal the answer</span>
+            <div class="reveal-content">
+              <p style="padding-top: 12px; font-size: 1.4rem;">Light is an <strong style="color: var(--accent-yellow);">electromagnetic</strong> wave that can travel through <strong style="color: var(--accent-cyan);">empty space (a vacuum)</strong>.</p>
+            </div>
+          </div>
+
+          <h3 class="animate-on-enter" style="text-align: center; margin-bottom: 12px;">Pop Quiz</h3>
+          <div id="review-poll" class="animate-on-enter" style="max-width: 800px; margin: 0 auto;"></div>
+        </div>
+
+        <!-- ==================== SLIDE 2: REFLECTION ==================== -->
+        <div class="slide slide-top" data-title="Reflection">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 8px;">Reflection</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 8px;">Light <strong style="color: #4fc3f7;">BOUNCES</strong> off a smooth surface.</p>
+
+          <!-- ANGLE PREDICTOR WIDGET -->
+          <div class="inline-widget widget-compact animate-on-enter" style="max-width: 500px; margin: 0 auto 12px;">
+            <h4 class="widget-title">Test the Reflection Rule</h4>
+            <p style="text-align:center; margin-bottom: 10px; font-size: 1.1rem;">If light hits a mirror at 30&deg;, it reflects at:</p>
+            <div class="widget-controls" style="gap: 8px;">
+              <input type="number" id="angle-guess" placeholder="?°" min="0" max="90" style="width: 80px; text-align: center; font-size: 1.1rem;">
+              <button onclick="checkReflectionAngle()">Check</button>
+            </div>
+            <div class="widget-feedback" id="reflection-feedback"></div>
+            <div class="widget-explanation" style="display:none; margin-top: 8px; padding: 8px; background: rgba(79,195,247,0.1); border-radius: 6px;" id="reflection-explain">
+              <strong style="color: #4fc3f7;">The Law of Reflection:</strong> angle in = angle out. Always!
+            </div>
+          </div>
+
+          <div class="interaction-svg-wrap animate-on-enter">
+            <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
+              <!-- Mirror surface -->
+              <rect x="150" y="210" width="400" height="18" rx="4" fill="rgba(79,195,247,0.15)" stroke="#7aa4cc" stroke-width="2"/>
+              <!-- Hatching lines for mirror -->
+              <line x1="160" y1="228" x2="172" y2="216" stroke="rgba(79,195,247,0.25)" stroke-width="1.5"/>
+              <line x1="180" y1="228" x2="192" y2="216" stroke="rgba(79,195,247,0.25)" stroke-width="1.5"/>
+              <line x1="200" y1="228" x2="212" y2="216" stroke="rgba(79,195,247,0.25)" stroke-width="1.5"/>
+              <line x1="220" y1="228" x2="232" y2="216" stroke="rgba(79,195,247,0.25)" stroke-width="1.5"/>
+              <line x1="240" y1="228" x2="252" y2="216" stroke="rgba(79,195,247,0.25)" stroke-width="1.5"/>
+              <line x1="260" y1="228" x2="272" y2="216" stroke="rgba(79,195,247,0.25)" stroke-width="1.5"/>
+              <line x1="280" y1="228" x2="292" y2="216" stroke="rgba(79,195,247,0.25)" stroke-width="1.5"/>
+              <line x1="300" y1="228" x2="312" y2="216" stroke="rgba(79,195,247,0.25)" stroke-width="1.5"/>
+              <line x1="320" y1="228" x2="332" y2="216" stroke="rgba(79,195,247,0.25)" stroke-width="1.5"/>
+              <line x1="340" y1="228" x2="352" y2="216" stroke="rgba(79,195,247,0.25)" stroke-width="1.5"/>
+              <line x1="360" y1="228" x2="372" y2="216" stroke="rgba(79,195,247,0.25)" stroke-width="1.5"/>
+              <line x1="380" y1="228" x2="392" y2="216" stroke="rgba(79,195,247,0.25)" stroke-width="1.5"/>
+              <line x1="400" y1="228" x2="412" y2="216" stroke="rgba(79,195,247,0.25)" stroke-width="1.5"/>
+              <line x1="420" y1="228" x2="432" y2="216" stroke="rgba(79,195,247,0.25)" stroke-width="1.5"/>
+              <line x1="440" y1="228" x2="452" y2="216" stroke="rgba(79,195,247,0.25)" stroke-width="1.5"/>
+              <line x1="460" y1="228" x2="472" y2="216" stroke="rgba(79,195,247,0.25)" stroke-width="1.5"/>
+              <line x1="480" y1="228" x2="492" y2="216" stroke="rgba(79,195,247,0.25)" stroke-width="1.5"/>
+              <line x1="500" y1="228" x2="512" y2="216" stroke="rgba(79,195,247,0.25)" stroke-width="1.5"/>
+              <line x1="520" y1="228" x2="532" y2="216" stroke="rgba(79,195,247,0.25)" stroke-width="1.5"/>
+              <!-- Mirror label -->
+              <text x="350" y="250" fill="#4fc3f7" font-size="16" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">MIRROR</text>
+              <!-- Normal line (dashed) -->
+              <line x1="350" y1="40" x2="350" y2="210" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-dasharray="8,6"/>
+              <text x="358" y="55" fill="rgba(255,255,255,0.4)" font-size="13" font-weight="600" font-family="Segoe UI, sans-serif">Normal</text>
+              <!-- Incoming ray -->
+              <line x1="130" y1="40" x2="350" y2="210" stroke="#ffd740" stroke-width="3.5"/>
+              <polygon points="210,98 220,112 206,110" fill="#ffd740"/>
+              <!-- Reflected ray -->
+              <line x1="350" y1="210" x2="570" y2="40" stroke="#4fc3f7" stroke-width="3.5"/>
+              <polygon points="490,108 494,94 504,104" fill="#4fc3f7"/>
+              <!-- Angle arcs -->
+              <path d="M 350 155 A 55 55 0 0 0 316 185" fill="none" stroke="#ffd740" stroke-width="2.5"/>
+              <path d="M 350 155 A 55 55 0 0 1 384 185" fill="none" stroke="#4fc3f7" stroke-width="2.5"/>
+              <!-- Angle labels -->
+              <text x="290" y="165" fill="#ffd740" font-size="18" font-weight="700" font-family="Segoe UI, sans-serif">45&deg;</text>
+              <text x="392" y="165" fill="#4fc3f7" font-size="18" font-weight="700" font-family="Segoe UI, sans-serif">45&deg;</text>
+              <!-- Ray labels -->
+              <text x="190" y="80" fill="#ffd740" font-size="14" font-weight="600" font-family="Segoe UI, sans-serif">Incoming ray</text>
+              <text x="468" y="80" fill="#4fc3f7" font-size="14" font-weight="600" font-family="Segoe UI, sans-serif">Reflected ray</text>
+            </svg>
+          </div>
+
+          <div class="interaction-rule animate-on-enter" style="background: rgba(79,195,247,0.1); border: 2px solid rgba(79,195,247,0.3); color: #4fc3f7;">
+            Angle In = Angle Out!
+          </div>
+
+          <div class="interaction-examples-row animate-on-enter">
+            <div class="interaction-example-card" style="border-top: 3px solid #4fc3f7;">
+              <div class="example-label">Mirror</div>
+              <div class="example-desc">Smooth surface reflects clearly</div>
+            </div>
+            <div class="interaction-example-card" style="border-top: 3px solid #4fc3f7;">
+              <div class="example-label">Calm Lake</div>
+              <div class="example-desc">Water acts like a mirror</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 3: REFRACTION ==================== -->
+        <div class="slide slide-top" data-title="Refraction">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 8px;">Refraction</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 8px;">Light <strong style="color: #b388ff;">BENDS</strong> when entering a new material.</p>
+
+          <div class="interaction-svg-wrap animate-on-enter">
+            <svg viewBox="0 0 700 310" xmlns="http://www.w3.org/2000/svg">
+              <!-- Air region -->
+              <rect x="0" y="0" width="420" height="310" fill="rgba(255,255,255,0.02)"/>
+              <!-- Water/glass region -->
+              <rect x="420" y="0" width="280" height="310" rx="8" fill="rgba(179,136,255,0.08)" stroke="rgba(179,136,255,0.3)" stroke-width="2"/>
+              <!-- Region labels -->
+              <text x="210" y="30" fill="rgba(255,255,255,0.4)" font-size="16" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">AIR (fast)</text>
+              <text x="560" y="30" fill="rgba(179,136,255,0.5)" font-size="16" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">GLASS / WATER (slow)</text>
+              <!-- Surface line -->
+              <line x1="420" y1="0" x2="420" y2="310" stroke="#a0b0d0" stroke-width="2.5"/>
+              <!-- Normal (horizontal dashed) -->
+              <line x1="300" y1="155" x2="540" y2="155" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-dasharray="8,6"/>
+              <text x="545" y="150" fill="rgba(255,255,255,0.35)" font-size="12" font-weight="600" font-family="Segoe UI, sans-serif">Normal</text>
+              <!-- Incoming ray (from upper-left, hitting boundary) -->
+              <line x1="160" y1="40" x2="420" y2="155" stroke="#ffd740" stroke-width="3.5"/>
+              <polygon points="260,80 266,95 252,92" fill="#ffd740"/>
+              <!-- Refracted ray (bends toward normal, steeper) -->
+              <line x1="420" y1="155" x2="610" y2="280" stroke="#b388ff" stroke-width="3.5"/>
+              <polygon points="540,236 546,222 552,236" fill="#b388ff"/>
+              <!-- Angle arcs -->
+              <path d="M 380 155 A 40 40 0 0 1 400 120" fill="none" stroke="#ffd740" stroke-width="2.5"/>
+              <path d="M 460 155 A 40 40 0 0 0 446 190" fill="none" stroke="#b388ff" stroke-width="2.5"/>
+              <!-- Angle labels -->
+              <text x="360" y="110" fill="#ffd740" font-size="16" font-weight="700" font-family="Segoe UI, sans-serif">Big</text>
+              <text x="462" y="205" fill="#b388ff" font-size="16" font-weight="700" font-family="Segoe UI, sans-serif">Small</text>
+              <!-- Ray labels -->
+              <text x="220" y="55" fill="#ffd740" font-size="14" font-weight="600" font-family="Segoe UI, sans-serif">Incoming ray</text>
+              <text x="535" y="270" fill="#b388ff" font-size="14" font-weight="600" font-family="Segoe UI, sans-serif">Refracted ray</text>
+              <!-- Straw in water visual -->
+              <rect x="60" y="170" width="70" height="120" rx="6" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+              <rect x="60" y="210" width="70" height="80" rx="0" fill="rgba(100,160,255,0.12)"/>
+              <text x="95" y="200" fill="rgba(255,255,255,0.35)" font-size="10" text-anchor="middle" font-family="Segoe UI, sans-serif">AIR</text>
+              <text x="95" y="260" fill="rgba(100,160,255,0.5)" font-size="10" text-anchor="middle" font-family="Segoe UI, sans-serif">WATER</text>
+              <!-- Straw above water -->
+              <line x1="108" y1="165" x2="98" y2="210" stroke="#ff8080" stroke-width="4" stroke-linecap="round"/>
+              <!-- Straw below water (offset) -->
+              <line x1="94" y1="210" x2="82" y2="280" stroke="#ff8080" stroke-width="4" stroke-linecap="round"/>
+              <text x="95" y="305" fill="rgba(255,255,255,0.5)" font-size="11" text-anchor="middle" font-weight="600" font-family="Segoe UI, sans-serif">"Broken" straw</text>
+            </svg>
+          </div>
+
+          <div class="interaction-rule animate-on-enter" style="background: rgba(179,136,255,0.1); border: 2px solid rgba(179,136,255,0.3); color: #b388ff;">
+            Light changes speed, so it bends!
+          </div>
+
+          <div class="key-term-box animate-on-enter" style="max-width: 600px; margin: 12px auto 0;">
+            <div class="term">Refraction</div>
+            <div class="definition">The bending of light when it passes from one material to another because it changes speed.</div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 4: ABSORPTION ==================== -->
+        <div class="slide slide-top" data-title="Absorption">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 8px;">Absorption</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 8px;">The material <strong style="color: #ff5252;">SOAKS UP</strong> light energy and converts it to heat.</p>
+
+          <div class="interaction-svg-wrap animate-on-enter" style="max-width: 650px;">
+            <svg viewBox="0 0 650 260" xmlns="http://www.w3.org/2000/svg">
+              <!-- Dark surface block -->
+              <rect x="220" y="150" width="260" height="40" rx="6" fill="#1a1a2a" stroke="#555" stroke-width="2"/>
+              <text x="350" y="200" fill="rgba(255,255,255,0.3)" font-size="13" font-weight="600" text-anchor="middle" font-family="Segoe UI, sans-serif">DARK SURFACE</text>
+              <!-- Incoming ray -->
+              <line x1="80" y1="30" x2="310" y2="150" stroke="#ffd740" stroke-width="3.5"/>
+              <polygon points="170,72 178,86 164,84" fill="#ffd740"/>
+              <text x="130" y="50" fill="#ffd740" font-size="14" font-weight="600" font-family="Segoe UI, sans-serif">Light energy</text>
+              <!-- Absorption burst at surface -->
+              <circle cx="310" cy="150" r="6" fill="#ff5252" opacity="0.7"/>
+              <circle cx="310" cy="150" r="12" fill="none" stroke="#ff5252" stroke-width="1.5" opacity="0.4"/>
+              <circle cx="310" cy="150" r="18" fill="none" stroke="#ff5252" stroke-width="1" opacity="0.2"/>
+              <!-- Fading absorption line -->
+              <line x1="310" y1="150" x2="340" y2="165" stroke="#ffd740" stroke-width="2" opacity="0.3"/>
+              <line x1="340" y1="165" x2="360" y2="172" stroke="#ffd740" stroke-width="1.5" opacity="0.1"/>
+              <!-- Heat waves rising -->
+              <path d="M 280 142 Q 284 128, 280 114" fill="none" stroke="#ff5252" stroke-width="2.5" opacity="0.8">
+                <animate attributeName="d" values="M 280 142 Q 284 128, 280 114;M 280 142 Q 276 128, 280 114;M 280 142 Q 284 128, 280 114" dur="1.5s" repeatCount="indefinite"/>
+              </path>
+              <path d="M 320 142 Q 324 125, 320 108" fill="none" stroke="#ff5252" stroke-width="2.5" opacity="0.65">
+                <animate attributeName="d" values="M 320 142 Q 324 125, 320 108;M 320 142 Q 316 125, 320 108;M 320 142 Q 324 125, 320 108" dur="1.8s" repeatCount="indefinite"/>
+              </path>
+              <path d="M 360 142 Q 364 128, 360 114" fill="none" stroke="#ff5252" stroke-width="2.5" opacity="0.55">
+                <animate attributeName="d" values="M 360 142 Q 364 128, 360 114;M 360 142 Q 356 128, 360 114;M 360 142 Q 364 128, 360 114" dur="2s" repeatCount="indefinite"/>
+              </path>
+              <path d="M 400 142 Q 404 130, 400 118" fill="none" stroke="#ff5252" stroke-width="2" opacity="0.4">
+                <animate attributeName="d" values="M 400 142 Q 404 130, 400 118;M 400 142 Q 396 130, 400 118;M 400 142 Q 404 130, 400 118" dur="1.6s" repeatCount="indefinite"/>
+              </path>
+              <!-- HEAT label -->
+              <text x="440" y="110" fill="#ff5252" font-size="22" font-weight="800" font-family="Segoe UI, sans-serif">
+                HEAT
+                <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/>
+              </text>
+              <!-- Tiny reflected ray -->
+              <line x1="310" y1="150" x2="360" y2="110" stroke="#4fc3f7" stroke-width="1.5" opacity="0.25"/>
+              <text x="370" y="105" fill="rgba(79,195,247,0.4)" font-size="11" font-family="Segoe UI, sans-serif">Tiny reflection</text>
+            </svg>
+          </div>
+
+          <div class="interaction-rule animate-on-enter" style="background: rgba(255,82,82,0.1); border: 2px solid rgba(255,82,82,0.3); color: #ff5252;">
+            Dark colors absorb more light = warmer!
+          </div>
+
+          <div class="absorb-compare animate-on-enter">
+            <div class="absorb-compare-item" style="background: rgba(30,30,40,0.8); border: 2px solid #555;">
+              <div class="compare-label" style="color: #aaa;">Black Shirt</div>
+              <div class="compare-detail" style="color: #ff5252;">Absorbs MOST light &rarr; Gets HOT</div>
+            </div>
+            <div class="absorb-compare-item" style="background: rgba(240,240,255,0.12); border: 2px solid rgba(255,255,255,0.3);">
+              <div class="compare-label" style="color: #f0f4ff;">White Shirt</div>
+              <div class="compare-detail" style="color: #69f0ae;">Reflects MOST light &rarr; Stays COOL</div>
+            </div>
+          </div>
+
+          <!-- TEMPERATURE COMPARISON WIDGET -->
+          <div class="inline-widget widget-compact animate-on-enter" style="max-width: 600px; margin: 16px auto 0;">
+            <h4 class="widget-title">Temperature Comparison</h4>
+            <p style="text-align:center; margin-bottom: 10px; font-size: 1rem; color: var(--text-secondary);">After 5 minutes in sunlight, which is warmer?</p>
+            <div style="display: flex; gap: 16px; justify-content: center; margin-bottom: 10px;">
+              <div style="text-align: center; flex: 1;">
+                <div style="width: 100%; height: 60px; background: linear-gradient(to bottom, #1a1a1a, #000); border-radius: 8px; border: 2px solid #555; margin-bottom: 6px;"></div>
+                <div style="font-size: 1.5rem; font-weight: 700; color: #ff5252;" id="temp-dark">??°F</div>
+                <div style="font-size: 0.9rem; color: var(--text-secondary);">Dark Surface</div>
+              </div>
+              <div style="text-align: center; flex: 1;">
+                <div style="width: 100%; height: 60px; background: linear-gradient(to bottom, #fff, #e0e0e0); border-radius: 8px; border: 2px solid rgba(255,255,255,0.3); margin-bottom: 6px;"></div>
+                <div style="font-size: 1.5rem; font-weight: 700; color: #69f0ae;" id="temp-light">??°F</div>
+                <div style="font-size: 0.9rem; color: var(--text-secondary);">Light Surface</div>
+              </div>
+            </div>
+            <div class="widget-controls">
+              <button onclick="revealTemperatures()">Reveal Temperatures</button>
+            </div>
+            <div class="widget-feedback" id="temp-feedback"></div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 5: MATERIALS & LIGHT ==================== -->
+        <div class="slide slide-top" data-title="Materials">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 16px;">How Materials Handle Light</h2>
+
+          <div class="card-grid card-grid-3 stagger-children" style="max-width: 1100px; margin: 0 auto;">
+
+            <!-- TRANSPARENT -->
+            <div class="card material-card animate-on-enter" style="border-top: 4px solid #69f0ae;">
+              <div class="material-title" style="color: #69f0ae;">TRANSPARENT</div>
+              <div class="material-desc">Light passes through <strong style="color: #69f0ae;">clearly</strong>. You can see through it.</div>
+              <div style="margin: 10px 0;">
+                <svg viewBox="0 0 200 70" style="width: 100%; max-width: 200px;" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="5" y="22" width="40" height="26" rx="5" fill="#666" stroke="#888" stroke-width="1"/>
+                  <rect x="40" y="18" width="15" height="34" rx="3" fill="#888" stroke="#aaa" stroke-width="1"/>
+                  <rect x="80" y="12" width="40" height="46" rx="4" fill="rgba(105,240,174,0.12)" stroke="#69f0ae" stroke-width="1.5"/>
+                  <line x1="55" y1="30" x2="80" y2="30" stroke="#ffd740" stroke-width="2.5" opacity="0.9"/>
+                  <line x1="80" y1="30" x2="120" y2="30" stroke="#ffd740" stroke-width="2.5" opacity="0.85"/>
+                  <line x1="120" y1="30" x2="185" y2="30" stroke="#ffd740" stroke-width="2.5" opacity="0.8"/>
+                  <line x1="55" y1="40" x2="80" y2="40" stroke="#ffd740" stroke-width="2" opacity="0.7"/>
+                  <line x1="80" y1="40" x2="120" y2="40" stroke="#ffd740" stroke-width="2" opacity="0.65"/>
+                  <line x1="120" y1="40" x2="185" y2="40" stroke="#ffd740" stroke-width="2" opacity="0.6"/>
+                </svg>
+              </div>
+              <div class="material-examples">Examples: clear glass, clean water, air</div>
+            </div>
+
+            <!-- TRANSLUCENT -->
+            <div class="card material-card animate-on-enter" style="border-top: 4px solid #ffab40;">
+              <div class="material-title" style="color: #ffab40;">TRANSLUCENT</div>
+              <div class="material-desc">Some light passes through, but it is <strong style="color: #ffab40;">scattered</strong>. You see light but not clear images.</div>
+              <div style="margin: 10px 0;">
+                <svg viewBox="0 0 200 70" style="width: 100%; max-width: 200px;" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="5" y="22" width="40" height="26" rx="5" fill="#666" stroke="#888" stroke-width="1"/>
+                  <rect x="40" y="18" width="15" height="34" rx="3" fill="#888" stroke="#aaa" stroke-width="1"/>
+                  <rect x="80" y="12" width="40" height="46" rx="4" fill="rgba(255,171,64,0.15)" stroke="#ffab40" stroke-width="1.5"/>
+                  <circle cx="90" cy="25" r="2" fill="rgba(255,255,255,0.3)"/>
+                  <circle cx="105" cy="35" r="1.5" fill="rgba(255,255,255,0.25)"/>
+                  <circle cx="95" cy="45" r="2" fill="rgba(255,255,255,0.3)"/>
+                  <circle cx="110" cy="22" r="1.5" fill="rgba(255,255,255,0.2)"/>
+                  <line x1="55" y1="35" x2="80" y2="35" stroke="#ffd740" stroke-width="2.5" opacity="0.9"/>
+                  <line x1="120" y1="28" x2="175" y2="20" stroke="#ffd740" stroke-width="1.5" opacity="0.35"/>
+                  <line x1="120" y1="35" x2="180" y2="38" stroke="#ffd740" stroke-width="1.5" opacity="0.4"/>
+                  <line x1="120" y1="42" x2="175" y2="52" stroke="#ffd740" stroke-width="1.5" opacity="0.3"/>
+                </svg>
+              </div>
+              <div class="material-examples">Examples: frosted glass, wax paper, thin fabric</div>
+            </div>
+
+            <!-- OPAQUE -->
+            <div class="card material-card animate-on-enter" style="border-top: 4px solid #ff5252;">
+              <div class="material-title" style="color: #ff5252;">OPAQUE</div>
+              <div class="material-desc"><strong style="color: #ff5252;">No light</strong> passes through. Creates a shadow behind it.</div>
+              <div style="margin: 10px 0;">
+                <svg viewBox="0 0 200 70" style="width: 100%; max-width: 200px;" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="5" y="22" width="40" height="26" rx="5" fill="#666" stroke="#888" stroke-width="1"/>
+                  <rect x="40" y="18" width="15" height="34" rx="3" fill="#888" stroke="#aaa" stroke-width="1"/>
+                  <rect x="80" y="12" width="40" height="46" rx="4" fill="#3a2020" stroke="#ff5252" stroke-width="1.5"/>
+                  <line x1="55" y1="30" x2="80" y2="30" stroke="#ffd740" stroke-width="2.5" opacity="0.9"/>
+                  <line x1="55" y1="40" x2="80" y2="40" stroke="#ffd740" stroke-width="2" opacity="0.7"/>
+                  <line x1="76" y1="26" x2="84" y2="34" stroke="#ff5252" stroke-width="2"/>
+                  <line x1="84" y1="26" x2="76" y2="34" stroke="#ff5252" stroke-width="2"/>
+                  <rect x="120" y="12" width="60" height="46" rx="4" fill="rgba(0,0,0,0.3)"/>
+                  <text x="150" y="39" fill="rgba(255,255,255,0.3)" font-size="10" text-anchor="middle" font-family="Segoe UI, sans-serif">SHADOW</text>
+                </svg>
+              </div>
+              <div class="material-examples">Examples: wood, metal, brick, your hand</div>
+            </div>
+          </div>
+
+          <div class="card animate-on-enter" style="margin-top: 16px; text-align: center; border: 2px solid var(--accent-yellow); background: rgba(255,215,64,0.06); max-width: 900px; margin-left: auto; margin-right: auto; padding: 16px 24px;">
+            <p style="font-size: 1.3rem; margin: 0; color: var(--text-primary);">
+              <strong style="color: #69f0ae;">Transparent</strong> = see through clearly &nbsp;&nbsp;|&nbsp;&nbsp;
+              <strong style="color: #ffab40;">Translucent</strong> = light but blurry &nbsp;&nbsp;|&nbsp;&nbsp;
+              <strong style="color: #ff5252;">Opaque</strong> = blocked completely
+            </p>
+          </div>
+
+          <!-- MATERIAL TRANSPARENCY TEST WIDGET -->
+          <div class="inline-widget widget-compact animate-on-enter" style="max-width: 550px; margin: 16px auto 0;">
+            <h4 class="widget-title">Material Transparency Test</h4>
+            <p style="text-align:center; margin-bottom: 10px; font-size: 1rem; color: var(--text-secondary);">How much light passes through each material?</p>
+            <div class="widget-controls" style="flex-direction: column; gap: 8px;">
+              <label style="font-size: 1rem; color: var(--text-primary);">Select a material:</label>
+              <select id="material-selector" style="padding: 8px 12px; font-size: 1rem; border-radius: 6px; background: var(--bg-card); color: var(--text-primary); border: 2px solid rgba(255,255,255,0.15);">
+                <option value="">-- Choose --</option>
+                <option value="clear-glass">Clear Glass</option>
+                <option value="wax-paper">Wax Paper</option>
+                <option value="wood">Wood</option>
+                <option value="frosted-glass">Frosted Glass</option>
+                <option value="water">Clean Water</option>
+                <option value="cardboard">Cardboard</option>
+              </select>
+            </div>
+            <div class="widget-feedback" id="material-feedback" style="min-height: 60px;"></div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 6: SIMULATION ==================== -->
+        <div class="slide slide-top" data-title="Light Ray Lab">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 6px;">Light Ray Lab</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 12px;">Select a material and adjust the angle to see how light interacts with different surfaces</p>
+
+          <div class="sim-container animate-on-enter" style="flex: 1;">
+            <div class="sim-canvas-wrapper">
+              <canvas id="light-rays-canvas"></canvas>
+            </div>
+
+            <div class="sim-controls">
+              <!-- Material selector buttons -->
+              <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <span style="font-size: 1rem; color: var(--text-secondary); font-weight: 600; margin-right: 4px;">Material:</span>
+                <button class="material-btn active" data-material="mirror">Mirror</button>
+                <button class="material-btn" data-material="glass">Glass Block</button>
+                <button class="material-btn" data-material="water">Water Surface</button>
+                <button class="material-btn" data-material="dark">Dark Surface</button>
+                <button class="material-btn" data-material="prism">Prism</button>
+              </div>
+
+              <!-- Angle slider -->
+              <div class="sim-control-group" style="min-width: 260px;">
+                <label>Incoming Angle: <span class="value-display" id="angle-value">45</span>&deg;</label>
+                <input type="range" id="angle-slider" min="15" max="75" value="45" step="1">
+              </div>
+
+              <!-- Legend -->
+              <div style="display: flex; gap: 16px; align-items: center; margin-left: auto; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <div style="width: 20px; height: 4px; border-radius: 2px; background: #ffd740;"></div>
+                  <span style="font-size: 0.9rem; color: var(--text-secondary);">Incoming</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <div style="width: 20px; height: 4px; border-radius: 2px; background: #4fc3f7;"></div>
+                  <span style="font-size: 0.9rem; color: var(--text-secondary);">Reflected</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <div style="width: 20px; height: 4px; border-radius: 2px; background: #b388ff;"></div>
+                  <span style="font-size: 0.9rem; color: var(--text-secondary);">Refracted</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 7: EVERYDAY EXAMPLES ==================== -->
+        <div class="slide slide-top" data-title="Everyday Examples">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 16px;">Everyday Light Interactions</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 16px;">Click each card to reveal the science behind it!</p>
+
+          <div class="card-grid card-grid-2 stagger-children" style="max-width: 1100px; margin: 0 auto;">
+
+            <div class="example-flip-card animate-on-enter" style="border-left: 4px solid #4fc3f7;" onclick="this.querySelector('.flip-answer').classList.toggle('open')">
+              <div class="flip-question">Why can you see yourself in a spoon?</div>
+              <div class="flip-hint">Click to reveal</div>
+              <div class="flip-answer">
+                <p>
+                  <span class="answer-tag" style="background: rgba(79,195,247,0.2); color: #4fc3f7;">Reflection</span>
+                  The shiny metal surface reflects light. Because a spoon is curved, your reflection appears distorted &mdash; stretched or upside-down!
+                </p>
+              </div>
+            </div>
+
+            <div class="example-flip-card animate-on-enter" style="border-left: 4px solid #b388ff;" onclick="this.querySelector('.flip-answer').classList.toggle('open')">
+              <div class="flip-question">Why do pools look shallower than they really are?</div>
+              <div class="flip-hint">Click to reveal</div>
+              <div class="flip-answer">
+                <p>
+                  <span class="answer-tag" style="background: rgba(179,136,255,0.2); color: #b388ff;">Refraction</span>
+                  Light bends when it moves from water to air. This makes the pool bottom appear closer to the surface than it actually is.
+                </p>
+              </div>
+            </div>
+
+            <div class="example-flip-card animate-on-enter" style="border-left: 4px solid #ff5252;" onclick="this.querySelector('.flip-answer').classList.toggle('open')">
+              <div class="flip-question">Why do black cars get hotter in the sun?</div>
+              <div class="flip-hint">Click to reveal</div>
+              <div class="flip-answer">
+                <p>
+                  <span class="answer-tag" style="background: rgba(255,82,82,0.2); color: #ff5252;">Absorption</span>
+                  Dark colors absorb most of the light energy and convert it to heat. White cars reflect more light, so they stay cooler.
+                </p>
+              </div>
+            </div>
+
+            <div class="example-flip-card animate-on-enter" style="border-left: 4px solid #ffd740;" onclick="this.querySelector('.flip-answer').classList.toggle('open')">
+              <div class="flip-question">How do rainbows form?</div>
+              <div class="flip-hint">Click to reveal</div>
+              <div class="flip-answer">
+                <p>
+                  <span class="answer-tag" style="background: rgba(179,136,255,0.2); color: #b388ff;">Refraction</span>
+                  <span class="answer-tag" style="background: rgba(255,215,64,0.2); color: #ffd740;">Dispersion</span>
+                  Sunlight enters raindrops, slows down and separates into colors (each color bends a different amount), then reflects inside the drop and exits as a rainbow!
+                </p>
+              </div>
+            </div>
+
+            <!-- NEW EXAMPLES -->
+            <div class="example-flip-card animate-on-enter" style="border-left: 4px solid #ffffff;" onclick="this.querySelector('.flip-answer').classList.toggle('open')">
+              <div class="flip-question">Why are clouds white?</div>
+              <div class="flip-hint">Click to reveal</div>
+              <div class="flip-answer">
+                <p>
+                  <span class="answer-tag" style="background: rgba(255,255,255,0.2); color: #ffffff;">Scattering</span>
+                  Water droplets in clouds scatter ALL colors of light equally in all directions. When all colors mix together, we see white!
+                </p>
+              </div>
+            </div>
+
+            <div class="example-flip-card animate-on-enter" style="border-left: 4px solid #64b5f6;" onclick="this.querySelector('.flip-answer').classList.toggle('open')">
+              <div class="flip-question">Why is the sky blue?</div>
+              <div class="flip-hint">Click to reveal</div>
+              <div class="flip-answer">
+                <p>
+                  <span class="answer-tag" style="background: rgba(100,181,246,0.2); color: #64b5f6;">Rayleigh Scattering</span>
+                  <span style="display: inline-block; background: rgba(179,136,255,0.15); padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; margin-left: 4px;">MS Preview</span><br>
+                  Tiny air molecules scatter shorter wavelengths (blue/violet) more than longer ones (red/orange). Blue light bounces around the sky, so we see blue everywhere!
+                </p>
+              </div>
+            </div>
+
+            <div class="example-flip-card animate-on-enter" style="border-left: 4px solid #9e9e9e;" onclick="this.querySelector('.flip-answer').classList.toggle('open')">
+              <div class="flip-question">Why do sunglasses help your eyes?</div>
+              <div class="flip-hint">Click to reveal</div>
+              <div class="flip-answer">
+                <p>
+                  <span class="answer-tag" style="background: rgba(158,158,158,0.2); color: #9e9e9e;">Absorption</span>
+                  <span class="answer-tag" style="background: rgba(255,82,82,0.2); color: #ff5252;">UV Protection</span>
+                  Sunglasses absorb harmful UV (ultraviolet) light before it reaches your eyes. They also reduce glare by absorbing or reflecting extra bright light, protecting your vision!
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 8: PRISM RAINBOW ==================== -->
+        <div class="slide slide-top" data-title="Prism Rainbow">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 8px;">Prism Rainbow</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 4px;">White light is actually <strong style="color: var(--accent-yellow);">ALL colors</strong> mixed together!</p>
+
+          <div class="prism-svg-wrap animate-on-enter">
+            <svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg">
+              <!-- Flashlight body -->
+              <rect x="20" y="132" width="60" height="36" rx="7" fill="#555" stroke="#888" stroke-width="1.5"/>
+              <rect x="75" y="126" width="22" height="48" rx="4" fill="#777" stroke="#aaa" stroke-width="1.5"/>
+              <!-- Lens glow -->
+              <circle cx="97" cy="150" r="16" fill="rgba(255,255,255,0.4)"/>
+              <!-- White beam to prism -->
+              <polygon points="97,140 97,160 290,156 290,144" fill="rgba(255,255,255,0.35)"/>
+              <line x1="97" y1="150" x2="290" y2="150" stroke="#ffffff" stroke-width="4" opacity="0.9"/>
+              <text x="180" y="135" fill="rgba(255,255,255,0.6)" font-size="14" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">White Light</text>
+              <!-- Prism (equilateral triangle) -->
+              <polygon points="350,50 260,260 440,260" fill="rgba(180,200,255,0.08)" stroke="rgba(180,200,255,0.5)" stroke-width="3"/>
+              <text x="350" y="200" fill="rgba(180,200,255,0.4)" font-size="16" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">PRISM</text>
+              <!-- Entry point on left face ~middle -->
+              <!-- Rainbow rays exiting right face -->
+              <!-- Red (bends least) -->
+              <line x1="405" y1="156" x2="750" y2="70" stroke="#ff0000" stroke-width="3.5"/>
+              <text x="755" y="70" fill="#ff0000" font-size="14" font-weight="700" font-family="Segoe UI, sans-serif">Red</text>
+              <!-- Orange -->
+              <line x1="405" y1="160" x2="750" y2="108" stroke="#ff7700" stroke-width="3.5"/>
+              <text x="755" y="108" fill="#ff7700" font-size="14" font-weight="700" font-family="Segoe UI, sans-serif">Orange</text>
+              <!-- Yellow -->
+              <line x1="405" y1="164" x2="750" y2="146" stroke="#ffdd00" stroke-width="3.5"/>
+              <text x="755" y="146" fill="#ffdd00" font-size="14" font-weight="700" font-family="Segoe UI, sans-serif">Yellow</text>
+              <!-- Green -->
+              <line x1="405" y1="168" x2="750" y2="184" stroke="#00cc00" stroke-width="3.5"/>
+              <text x="755" y="184" fill="#00cc00" font-size="14" font-weight="700" font-family="Segoe UI, sans-serif">Green</text>
+              <!-- Blue -->
+              <line x1="405" y1="172" x2="750" y2="222" stroke="#0066ff" stroke-width="3.5"/>
+              <text x="755" y="222" fill="#0066ff" font-size="14" font-weight="700" font-family="Segoe UI, sans-serif">Blue</text>
+              <!-- Indigo -->
+              <line x1="405" y1="176" x2="750" y2="260" stroke="#4400cc" stroke-width="3.5"/>
+              <text x="755" y="260" fill="#6644dd" font-size="14" font-weight="700" font-family="Segoe UI, sans-serif">Indigo</text>
+              <!-- Violet (bends most) -->
+              <line x1="405" y1="180" x2="750" y2="298" stroke="#8800aa" stroke-width="3.5"/>
+              <text x="755" y="298" fill="#aa44cc" font-size="14" font-weight="700" font-family="Segoe UI, sans-serif">Violet</text>
+              <!-- Arrow annotations -->
+              <text x="580" y="45" fill="rgba(255,255,255,0.4)" font-size="12" font-weight="600" font-family="Segoe UI, sans-serif">Red bends LEAST</text>
+              <text x="570" y="325" fill="rgba(255,255,255,0.4)" font-size="12" font-weight="600" font-family="Segoe UI, sans-serif">Violet bends MOST</text>
+            </svg>
+          </div>
+
+          <div class="prism-insight animate-on-enter">
+            White light = all colors mixed together! A prism separates them because each color bends a different amount.
+          </div>
+
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.1rem; margin-top: 12px;">
+            Remember from Day 5: each color has a different <strong style="color: var(--accent-cyan);">wavelength</strong>. Red is the longest, violet the shortest.
+          </p>
+
+          <!-- RAINBOW COLOR MIXER WIDGET -->
+          <div class="inline-widget widget-compact animate-on-enter" style="max-width: 700px; margin: 16px auto 0;">
+            <h4 class="widget-title">Rainbow Color Mixer</h4>
+            <p style="text-align:center; margin-bottom: 10px; font-size: 1rem; color: var(--text-secondary);">Select colors to combine them. What happens when you mix all colors?</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 12px;">
+              <label style="display: flex; align-items: center; gap: 8px; padding: 8px; background: rgba(255,0,0,0.1); border-radius: 6px; cursor: pointer;">
+                <input type="checkbox" class="color-checkbox" data-color="red" value="#ff0000">
+                <span style="color: #ff5555; font-weight: 600;">Red</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 8px; padding: 8px; background: rgba(255,119,0,0.1); border-radius: 6px; cursor: pointer;">
+                <input type="checkbox" class="color-checkbox" data-color="orange" value="#ff7700">
+                <span style="color: #ff9955; font-weight: 600;">Orange</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 8px; padding: 8px; background: rgba(255,221,0,0.1); border-radius: 6px; cursor: pointer;">
+                <input type="checkbox" class="color-checkbox" data-color="yellow" value="#ffdd00">
+                <span style="color: #ffee66; font-weight: 600;">Yellow</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 8px; padding: 8px; background: rgba(0,204,0,0.1); border-radius: 6px; cursor: pointer;">
+                <input type="checkbox" class="color-checkbox" data-color="green" value="#00cc00">
+                <span style="color: #66ff66; font-weight: 600;">Green</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 8px; padding: 8px; background: rgba(0,102,255,0.1); border-radius: 6px; cursor: pointer;">
+                <input type="checkbox" class="color-checkbox" data-color="blue" value="#0066ff">
+                <span style="color: #6699ff; font-weight: 600;">Blue</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 8px; padding: 8px; background: rgba(68,0,204,0.1); border-radius: 6px; cursor: pointer;">
+                <input type="checkbox" class="color-checkbox" data-color="indigo" value="#4400cc">
+                <span style="color: #8866dd; font-weight: 600;">Indigo</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 8px; padding: 8px; background: rgba(136,0,170,0.1); border-radius: 6px; cursor: pointer;">
+                <input type="checkbox" class="color-checkbox" data-color="violet" value="#8800aa">
+                <span style="color: #cc66dd; font-weight: 600;">Violet</span>
+              </label>
+            </div>
+            <div style="text-align: center; margin-bottom: 10px;">
+              <div style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 6px;">Mixed Color Result:</div>
+              <div id="color-mixer-result" style="width: 100%; max-width: 300px; height: 80px; margin: 0 auto; border-radius: 8px; border: 2px solid rgba(255,255,255,0.2); background: #1a1a2a; transition: background 0.3s ease;"></div>
+              <div id="color-count" style="margin-top: 8px; font-size: 1rem; color: var(--text-secondary);">0 colors selected</div>
+            </div>
+            <div class="widget-feedback" id="mixer-feedback"></div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 9: HANDS-ON ACTIVITY ==================== -->
+        <div class="slide slide-top" data-title="Hands-On">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 16px;">Hands-On Activities</h2>
+
+          <div class="card-grid card-grid-3 stagger-children" style="max-width: 1100px; margin: 0 auto;">
+
+            <!-- Activity 1: Reflection -->
+            <div class="activity-card animate-on-enter" style="border-top: 4px solid #4fc3f7;">
+              <div class="activity-title" style="color: #4fc3f7;">Mirror Reflection Angles</div>
+              <ol>
+                <li>Hold a small mirror flat on a desk</li>
+                <li>Shine a flashlight at the mirror at an angle</li>
+                <li>Find the reflected beam on the wall or ceiling</li>
+                <li>Change the angle &mdash; does the reflected beam change equally?</li>
+              </ol>
+              <div class="activity-tip">Try to make the angle of incidence match the angle of reflection!</div>
+            </div>
+
+            <!-- Activity 2: Prism -->
+            <div class="activity-card animate-on-enter" style="border-top: 4px solid #b388ff;">
+              <div class="activity-title" style="color: #b388ff;">Prism Rainbow Demo</div>
+              <ol>
+                <li>Darken the room as much as possible</li>
+                <li>Shine a bright flashlight through the prism</li>
+                <li>Aim the rainbow onto white paper or a wall</li>
+                <li>Tilt the prism slowly to spread the rainbow wider</li>
+              </ol>
+              <div class="activity-tip">Look for all 7 colors: Red, Orange, Yellow, Green, Blue, Indigo, Violet!</div>
+            </div>
+
+            <!-- Activity 3: Refraction -->
+            <div class="activity-card animate-on-enter" style="border-top: 4px solid #ffd740;">
+              <div class="activity-title" style="color: #ffd740;">Water Glass Refraction</div>
+              <ol>
+                <li>Fill a clear glass halfway with water</li>
+                <li>Place a pencil or straw into the glass</li>
+                <li>Look at the pencil from the side</li>
+                <li>Does it look "broken" at the water line?</li>
+              </ol>
+              <div class="activity-tip">The straw looks bent because light refracts (bends) at the water's surface!</div>
+            </div>
+
+          </div>
+
+          <div class="card animate-on-enter" style="margin-top: 16px; text-align: center; max-width: 700px; margin-left: auto; margin-right: auto; padding: 14px 24px; border: 2px solid var(--accent-green); background: rgba(105,240,174,0.06);">
+            <p style="font-size: 1.15rem; margin: 0; color: var(--text-primary);">
+              <strong style="color: var(--accent-green);">Safety Reminder:</strong> Never shine a flashlight directly into anyone's eyes!
+            </p>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 10: KNOWLEDGE CHECK ==================== -->
+        <div class="slide slide-top" data-title="Knowledge Check">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 16px;">Knowledge Check</h2>
+
+          <div class="quiz-multi-layout">
+            <div class="quiz-column">
+              <div id="quiz-mirror" class="animate-on-enter"></div>
+              <div id="quiz-straw" class="animate-on-enter"></div>
+              <div id="quiz-black-shirt" class="animate-on-enter"></div>
+            </div>
+            <div class="quiz-column">
+              <div id="discussion-prism" class="animate-on-enter" style="flex: 1;"></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /slides-container -->
+    </div><!-- /main-content -->
+
+    <!-- ===== BOTTOM NAV ===== -->
+    <div class="bottom-nav">
+      <div class="bottom-nav-section left">
+        <button class="btn btn-secondary btn-nav" id="prev-btn">&larr; Previous</button>
+      </div>
+      <div class="bottom-nav-section center">Day 6 of 10</div>
+      <div class="bottom-nav-section right">
+        <button class="btn btn-primary btn-nav" id="next-btn">Next &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ===== TEACHER NOTES ===== -->
+    <button class="teacher-notes-toggle">T</button>
+    <div class="teacher-notes-panel">
+      <h3>Teacher Notes &mdash; Day 6</h3>
+
+      <div class="note-item">
+        <div class="note-timing">Timing</div>
+        Review: ~3 min | Reflection: ~5 min | Refraction: ~5 min | Absorption: ~4 min | Materials: ~4 min | Simulation: ~8 min | Everyday Examples: ~4 min | Prism Rainbow: ~3 min | Activity: ~8 min | Quiz: ~4 min
+      </div>
+
+      <div class="note-item">
+        <div class="note-materials">Materials Needed</div>
+        <ul style="margin: 8px 0 0 16px; font-size: 0.95rem; line-height: 1.6;">
+          <li>Flashlight (bright LED preferred)</li>
+          <li>Small mirror</li>
+          <li>Glass of water + pencil or straw</li>
+          <li>Prism (glass or acrylic)</li>
+          <li>Dark paper and white paper</li>
+          <li>Optional: desk lamp for larger demos</li>
+        </ul>
+      </div>
+
+      <div class="note-item">
+        <div style="color: #ffd740; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Demo Tip</div>
+        The prism rainbow is the best demo of the day. Darken the room, shine a bright flashlight through the prism onto white paper. If you tilt the prism just right, the rainbow will spread across the wall!
+      </div>
+
+      <div class="note-item">
+        <div style="color: #4fc3f7; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Engagement Tip</div>
+        Ask students to predict before each demo: "What will happen when light hits this mirror/water/paper?" This builds hypothesis skills and keeps them engaged.
+      </div>
+
+      <div class="note-item">
+        <div style="color: #ff5252; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Key Misconception</div>
+        Students often think refraction means light "breaks." Emphasize that the light ray is still one continuous beam &mdash; it just changes direction when entering a new material because it changes speed.
+      </div>
+
+      <div class="note-item">
+        <div style="color: #69f0ae; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Standards</div>
+        MS-PS4-2: Develop and use a model to describe that waves are reflected, absorbed, or transmitted through various materials.<br>
+        4-PS4-2: Develop a model to describe that light reflecting from objects and entering the eye allows objects to be seen.
+      </div>
+    </div>
+
+  </div><!-- /app-container -->
+
+  <!-- Scripts -->
+  <script src="../js/main.js"></script>
+  <script src="../js/simulations/light-rays.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+      /* ---- Initialize simulation on slide change ---- */
+      let lightSim = null;
+
+      document.addEventListener('slidechanged', function(e) {
+        if (e.detail.title === 'Light Ray Lab' && !lightSim) {
+          lightSim = new LightRaysSim('light-rays-canvas');
+        }
+      });
+
+      /* ---- Material selector buttons ---- */
+      document.querySelectorAll('.material-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.material-btn').forEach(function(b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          if (lightSim) {
+            lightSim.setMaterial(btn.dataset.material);
+          }
+        });
+      });
+
+      /* ---- Angle slider ---- */
+      var angleSlider = document.getElementById('angle-slider');
+      var angleValue = document.getElementById('angle-value');
+      if (angleSlider) {
+        angleSlider.addEventListener('input', function() {
+          angleValue.textContent = angleSlider.value;
+          if (lightSim) {
+            lightSim.setAngle(parseInt(angleSlider.value, 10));
+          }
+        });
+      }
+
+      /* ---- Review poll (Slide 1) ---- */
+      QuizManager.createPoll(
+        'review-poll',
+        'How fast does light travel?',
+        ['343 m/s', '1,000 m/s', '300,000,000 m/s', '1,000,000 m/s'],
+        2,
+        'Light travels at about 300,000,000 meters per second &mdash; that is roughly 300 million m/s or 186,000 miles per second! It is the fastest thing in the universe.'
+      );
+
+      /* ---- Quiz: Mirror (Slide 10) ---- */
+      QuizManager.createPoll(
+        'quiz-mirror',
+        'A mirror works because of:',
+        ['Refraction', 'Absorption', 'Reflection', 'Transmission'],
+        2,
+        'Mirrors work by reflecting light. The smooth, shiny surface bounces light rays in an orderly way, creating a clear image.'
+      );
+
+      /* ---- Quiz: Straw (Slide 10) ---- */
+      QuizManager.createPoll(
+        'quiz-straw',
+        'A straw looks "broken" in water because of:',
+        ['Reflection', 'Refraction', 'Absorption', 'Transmission'],
+        1,
+        'Light bends (refracts) when it moves from air into water, making the straw appear broken at the surface.'
+      );
+
+      /* ---- Quiz: Black shirt (Slide 10) ---- */
+      QuizManager.createPoll(
+        'quiz-black-shirt',
+        'A black shirt gets hotter in the sun because it ___ more light:',
+        ['Reflects', 'Absorbs', 'Refracts', 'Transmits'],
+        1,
+        'Dark materials absorb more light energy, converting it to heat. That is why black clothes feel hotter in the sun!'
+      );
+
+      /* ---- Discussion: Prism rainbow (Slide 10) ---- */
+      QuizManager.createDiscussion(
+        'discussion-prism',
+        'Why does a prism make a rainbow?',
+        'White light is actually all colors mixed together. Different colors bend (refract) at slightly different angles as they enter the prism, so they spread out into a rainbow! Red bends the least and violet bends the most.'
+      );
+
+      /* ---- Material Transparency Test (Slide 5) ---- */
+      var materialSelector = document.getElementById('material-selector');
+      if (materialSelector) {
+        materialSelector.addEventListener('change', function() {
+          var material = materialSelector.value;
+          var feedback = document.getElementById('material-feedback');
+          if (!material) {
+            feedback.innerHTML = '';
+            return;
+          }
+
+          var info = {
+            'clear-glass': {
+              type: 'Transparent',
+              color: '#69f0ae',
+              amount: '~90-95%',
+              desc: 'Almost all light passes through clearly. You can see through it perfectly!'
+            },
+            'wax-paper': {
+              type: 'Translucent',
+              color: '#ffab40',
+              amount: '~30-50%',
+              desc: 'Some light passes through, but it scatters. You see light but not clear images.'
+            },
+            'wood': {
+              type: 'Opaque',
+              color: '#ff5252',
+              amount: '0%',
+              desc: 'No light passes through. All light is absorbed or reflected, creating a shadow.'
+            },
+            'frosted-glass': {
+              type: 'Translucent',
+              color: '#ffab40',
+              amount: '~60-80%',
+              desc: 'Light passes through but is scattered by the rough surface. Perfect for privacy windows!'
+            },
+            'water': {
+              type: 'Transparent',
+              color: '#69f0ae',
+              amount: '~95-98%',
+              desc: 'Nearly all light passes through. Clean water is one of the most transparent materials!'
+            },
+            'cardboard': {
+              type: 'Opaque',
+              color: '#ff5252',
+              amount: '0%',
+              desc: 'No light passes through. The thick fibers absorb and block all light.'
+            }
+          };
+
+          var data = info[material];
+          feedback.innerHTML = `
+            <div style="padding: 12px; background: rgba(255,255,255,0.04); border-radius: 8px; border-left: 4px solid ${data.color};">
+              <div style="font-size: 1.2rem; font-weight: 700; color: ${data.color}; margin-bottom: 6px;">${data.type}</div>
+              <div style="font-size: 1.4rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px;">Light transmitted: ${data.amount}</div>
+              <div style="font-size: 1rem; color: var(--text-secondary); line-height: 1.5;">${data.desc}</div>
+            </div>
+          `;
+        });
+      }
+
+      /* ---- Rainbow Color Mixer (Slide 8) ---- */
+      var colorCheckboxes = document.querySelectorAll('.color-checkbox');
+      var colorMixerResult = document.getElementById('color-mixer-result');
+      var colorCount = document.getElementById('color-count');
+      var mixerFeedback = document.getElementById('mixer-feedback');
+
+      if (colorCheckboxes.length > 0) {
+        colorCheckboxes.forEach(function(checkbox) {
+          checkbox.addEventListener('change', updateColorMixer);
+        });
+      }
+
+      function updateColorMixer() {
+        var selected = Array.from(colorCheckboxes).filter(function(cb) { return cb.checked; });
+        var count = selected.length;
+
+        colorCount.textContent = count + ' color' + (count !== 1 ? 's' : '') + ' selected';
+
+        if (count === 0) {
+          colorMixerResult.style.background = '#1a1a2a';
+          mixerFeedback.innerHTML = '';
+        } else if (count === 7) {
+          colorMixerResult.style.background = 'linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%)';
+          mixerFeedback.innerHTML = '<div class="widget-success"><strong>Perfect!</strong> When all rainbow colors combine, they make WHITE LIGHT! This proves that white light contains all colors.</div>';
+        } else if (count >= 5) {
+          colorMixerResult.style.background = 'linear-gradient(135deg, #e8e8e8 0%, #d0d0d0 100%)';
+          mixerFeedback.innerHTML = '<div class="widget-info">Almost there! You are getting close to white. Try adding more colors!</div>';
+        } else {
+          // Create a gradient from selected colors
+          var colors = selected.map(function(cb) { return cb.value; });
+          if (colors.length === 1) {
+            colorMixerResult.style.background = colors[0];
+          } else {
+            var gradientStops = colors.map(function(color, idx) {
+              var percent = (idx / (colors.length - 1)) * 100;
+              return color + ' ' + percent + '%';
+            }).join(', ');
+            colorMixerResult.style.background = 'linear-gradient(90deg, ' + gradientStops + ')';
+          }
+          mixerFeedback.innerHTML = '<div class="widget-info">Keep mixing! What happens when you combine ALL seven colors?</div>';
+        }
+      }
+    });
+
+    /* ---- Widget Functions (Global) ---- */
+
+    // Reflection Angle Widget (Slide 2)
+    function checkReflectionAngle() {
+      var guess = document.getElementById('angle-guess').value;
+      var feedback = document.getElementById('reflection-feedback');
+      var explanation = document.getElementById('reflection-explain');
+
+      if (!guess) {
+        feedback.innerHTML = '<div class="widget-error">Please enter an angle!</div>';
+        return;
+      }
+
+      var angle = parseInt(guess);
+      if (angle === 30) {
+        feedback.innerHTML = '<div class="widget-success"><strong>Correct!</strong> The angle of reflection equals the angle of incidence. 30° in = 30° out!</div>';
+        explanation.style.display = 'block';
+      } else {
+        feedback.innerHTML = '<div class="widget-error"><strong>Not quite.</strong> Remember: angle in = angle out. Try again!</div>';
+        explanation.style.display = 'none';
+      }
+    }
+
+    // Temperature Comparison Widget (Slide 4)
+    function revealTemperatures() {
+      var tempDark = document.getElementById('temp-dark');
+      var tempLight = document.getElementById('temp-light');
+      var feedback = document.getElementById('temp-feedback');
+
+      // Animate temperature reveal
+      var darkTemp = 140;
+      var lightTemp = 85;
+
+      var darkCurrent = 70;
+      var lightCurrent = 70;
+
+      var interval = setInterval(function() {
+        if (darkCurrent < darkTemp) {
+          darkCurrent += 2;
+          tempDark.textContent = darkCurrent + '°F';
+        }
+        if (lightCurrent < lightTemp) {
+          lightCurrent += 1;
+          tempLight.textContent = lightCurrent + '°F';
+        }
+
+        if (darkCurrent >= darkTemp && lightCurrent >= lightTemp) {
+          clearInterval(interval);
+          feedback.innerHTML = '<div class="widget-success" style="margin-top: 10px;"><strong>Dark surfaces absorb more light energy!</strong> The dark surface is 55°F warmer because it converts more light into heat. This is why parking in the shade keeps your car cooler!</div>';
+        }
+      }, 30);
+    }
+  </script>
+</body>
+</html>

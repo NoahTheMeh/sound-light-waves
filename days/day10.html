@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 10: Waves & Change | Sound & Light</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    /* ---- Flip Cards for Review ---- */
+    .flip-card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Center last card when there are 25 cards (both slides 1 and 2) */
+    .flip-card-grid .flip-card:nth-child(25):last-child {
+      grid-column: 2 / 3;
+    }
+
+    .flip-card {
+      background: var(--bg-card);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--border-radius);
+      padding: 18px 20px;
+      cursor: pointer;
+      user-select: none;
+      transition: var(--transition);
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .flip-card:hover {
+      background: var(--bg-card-hover);
+      box-shadow: 0 0 20px rgba(79, 195, 247, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .flip-card.revealed {
+      border-color: rgba(105, 240, 174, 0.5);
+      background: linear-gradient(135deg, rgba(105, 240, 174, 0.08), rgba(0, 229, 255, 0.05));
+    }
+
+    .card-number {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .card-question {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .card-tap-hint {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      opacity: 0.6;
+      margin-top: 4px;
+    }
+
+    .card-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, padding-top 0.3s ease;
+      text-align: center;
+    }
+
+    .card-answer.open {
+      max-height: 250px;
+      padding-top: 10px;
+    }
+
+    .card-answer-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent-green);
+      line-height: 1.5;
+    }
+
+    /* Unique accent colors per flip card */
+    .fc-blue { border-color: rgba(79, 195, 247, 0.3); }
+    .fc-blue .card-number { color: var(--accent-blue); }
+    .fc-purple { border-color: rgba(179, 136, 255, 0.3); }
+    .fc-purple .card-number { color: var(--accent-purple); }
+    .fc-orange { border-color: rgba(255, 171, 64, 0.3); }
+    .fc-orange .card-number { color: var(--accent-orange); }
+    .fc-yellow { border-color: rgba(255, 215, 64, 0.3); }
+    .fc-yellow .card-number { color: var(--accent-yellow); }
+    .fc-pink { border-color: rgba(255, 128, 171, 0.3); }
+    .fc-pink .card-number { color: var(--accent-pink); }
+    .fc-green { border-color: rgba(105, 240, 174, 0.3); }
+    .fc-green .card-number { color: var(--accent-green); }
+    .fc-cyan { border-color: rgba(0, 229, 255, 0.3); }
+    .fc-cyan .card-number { color: var(--accent-cyan); }
+    .fc-red { border-color: rgba(255, 82, 82, 0.3); }
+    .fc-red .card-number { color: var(--accent-red); }
+
+    /* ---- Review slide title styling ---- */
+    .review-title {
+      font-size: 2rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .review-title-part1 {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .review-title-part2 {
+      background: linear-gradient(135deg, var(--accent-yellow), var(--accent-orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .review-subtitle {
+      text-align: center;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    /* ---- Jeopardy Board ---- */
+    .jeopardy-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .jeopardy-board {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .jeopardy-category {
+      text-align: center;
+      padding: 10px 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .jcat-waves { background: rgba(79, 195, 247, 0.2); color: var(--accent-blue); }
+    .jcat-sound { background: rgba(179, 136, 255, 0.2); color: var(--accent-purple); }
+    .jcat-light { background: rgba(255, 215, 64, 0.2); color: var(--accent-yellow); }
+    .jcat-interact { background: rgba(255, 82, 82, 0.2); color: var(--accent-red); }
+    .jcat-signals { background: rgba(0, 229, 255, 0.2); color: var(--accent-cyan); }
+
+    .jeopardy-cell {
+      background: var(--bg-card);
+      border: 2px solid rgba(79, 195, 247, 0.15);
+      border-radius: 8px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      height: 80px;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      transition: all 0.4s ease;
+      overflow: hidden;
+    }
+
+    .jeopardy-cell:hover:not(.answered) {
+      border-color: var(--accent-cyan);
+      transform: scale(1.03);
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.15);
+    }
+
+    .jeopardy-cell.show-question {
+      background: rgba(79, 195, 247, 0.08);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      line-height: 1.35;
+    }
+
+    .jeopardy-cell.show-answer {
+      background: rgba(105, 240, 174, 0.08);
+      border-color: var(--accent-green);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-green);
+      cursor: pointer;
+      line-height: 1.35;
+    }
+
+    .jeopardy-cell.answered {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: rgba(255, 255, 255, 0.06);
+      opacity: 0.4;
+      cursor: default;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .jeopardy-scores {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .team-score {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 10px 20px;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .team-score .team-label {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .team-a .team-label { color: var(--accent-orange); }
+    .team-b .team-label { color: var(--accent-cyan); }
+
+    .team-score .team-pts {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      min-width: 50px;
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+
+    .team-score .score-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text-primary);
+      font-size: 1.2rem;
+      font-weight: 700;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .team-score .score-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .jeopardy-reset {
+      background: rgba(255, 82, 82, 0.1);
+      border: 1px solid rgba(255, 82, 82, 0.3);
+      color: var(--accent-red);
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .jeopardy-reset:hover { background: rgba(255, 82, 82, 0.2); }
+
+    /* ---- Mastery Check ---- */
+    .mastery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .mastery-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 18px 22px;
+      border: 2px solid rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mastery-card:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .mastery-card .mastery-standard {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+
+    .mastery-card .mastery-ican {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.4;
+      margin-bottom: 0;
+    }
+
+    .mastery-card .mastery-detail {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s ease, opacity 0.3s ease, margin 0.3s ease;
+      font-size: 1rem;
+      color: var(--accent-green);
+      line-height: 1.5;
+    }
+
+    .mastery-card.revealed .mastery-detail {
+      max-height: 150px;
+      opacity: 1;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mc-blue .mastery-standard { color: var(--accent-blue); }
+    .mc-blue.revealed { border-color: var(--accent-blue); }
+    .mc-purple .mastery-standard { color: var(--accent-purple); }
+    .mc-purple.revealed { border-color: var(--accent-purple); }
+    .mc-cyan .mastery-standard { color: var(--accent-cyan); }
+    .mc-cyan.revealed { border-color: var(--accent-cyan); }
+    .mc-orange .mastery-standard { color: var(--accent-orange); }
+    .mc-orange.revealed { border-color: var(--accent-orange); }
+    .mc-yellow .mastery-standard { color: var(--accent-yellow); }
+    .mc-yellow.revealed { border-color: var(--accent-yellow); }
+    .mc-pink .mastery-standard { color: var(--accent-pink); }
+    .mc-pink.revealed { border-color: var(--accent-pink); }
+
+    .mastery-instruction {
+      text-align: center;
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    /* ---- Concept Map ---- */
+    .concept-map {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .map-center {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+      color: #0a1628;
+      font-size: 2rem;
+      font-weight: 800;
+      padding: 16px 48px;
+      border-radius: 16px;
+      text-align: center;
+      letter-spacing: 2px;
+      box-shadow: 0 0 40px rgba(0, 229, 255, 0.3), 0 0 80px rgba(179, 136, 255, 0.15);
+      position: relative;
+      z-index: 2;
+    }
+
+    .map-branches {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .map-branch {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .map-branch-header {
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-align: center;
+      position: relative;
+    }
+
+    .map-branch-header::before {
+      content: '';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .map-leaf {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      border-left: 3px solid rgba(255, 255, 255, 0.1);
+      line-height: 1.4;
+    }
+
+    .map-leaf strong { font-size: 0.95rem; }
+
+    /* Branch colors */
+    .branch-properties .map-branch-header { background: rgba(79, 195, 247, 0.15); color: var(--accent-blue); border: 1px solid rgba(79, 195, 247, 0.25); }
+    .branch-properties .map-leaf { border-left-color: var(--accent-blue); }
+    .branch-sound .map-branch-header { background: rgba(179, 136, 255, 0.15); color: var(--accent-purple); border: 1px solid rgba(179, 136, 255, 0.25); }
+    .branch-sound .map-leaf { border-left-color: var(--accent-purple); }
+    .branch-light .map-branch-header { background: rgba(255, 215, 64, 0.15); color: var(--accent-yellow); border: 1px solid rgba(255, 215, 64, 0.25); }
+    .branch-light .map-leaf { border-left-color: var(--accent-yellow); }
+    .branch-interactions .map-branch-header { background: rgba(255, 82, 82, 0.15); color: var(--accent-red); border: 1px solid rgba(255, 82, 82, 0.25); }
+    .branch-interactions .map-leaf { border-left-color: var(--accent-red); }
+    .branch-information .map-branch-header { background: rgba(0, 229, 255, 0.15); color: var(--accent-cyan); border: 1px solid rgba(0, 229, 255, 0.25); }
+    .branch-information .map-leaf { border-left-color: var(--accent-cyan); }
+    .branch-music .map-branch-header { background: rgba(255, 128, 171, 0.15); color: var(--accent-pink); border: 1px solid rgba(255, 128, 171, 0.25); }
+    .branch-music .map-leaf { border-left-color: var(--accent-pink); }
+
+    /* ---- Changemaker Profiles ---- */
+    .changemaker-intro {
+      font-size: 1.3rem;
+      color: var(--text-primary);
+      text-align: center;
+      max-width: 850px;
+      margin: 0 auto 20px;
+      line-height: 1.7;
+    }
+
+    .changemaker-profiles {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 950px;
+      margin: 0 auto;
+    }
+
+    .changemaker-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 22px 26px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      transition: var(--transition);
+    }
+
+    .changemaker-card:hover { background: var(--bg-card-hover); }
+
+    .changemaker-accent {
+      width: 6px;
+      border-radius: 3px;
+      align-self: stretch;
+      flex-shrink: 0;
+    }
+
+    .cm-orange .changemaker-accent { background: var(--accent-orange); }
+    .cm-orange .changemaker-name { color: var(--accent-orange); }
+    .cm-purple .changemaker-accent { background: var(--accent-purple); }
+    .cm-purple .changemaker-name { color: var(--accent-purple); }
+    .cm-cyan .changemaker-accent { background: var(--accent-cyan); }
+    .cm-cyan .changemaker-name { color: var(--accent-cyan); }
+
+    .changemaker-content { flex: 1; }
+
+    .changemaker-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .changemaker-text {
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .changemaker-quote {
+      font-style: italic;
+      color: var(--accent-yellow);
+      font-weight: 600;
+    }
+
+    .power-title {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent-orange), var(--accent-pink), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    /* ---- Create Your Sound (Slide 7) ---- */
+    .sound-template {
+      max-width: 900px;
+      margin: 0 auto 20px;
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 28px 36px;
+      border: 2px solid rgba(79, 195, 247, 0.2);
+      text-align: center;
+    }
+
+    .sound-template p {
+      font-size: 1.3rem;
+      line-height: 2;
+      color: var(--text-primary);
+    }
+
+    .sound-blank {
+      display: inline-block;
+      border-bottom: 3px solid var(--accent-cyan);
+      min-width: 120px;
+      padding: 0 4px;
+      margin: 0 4px;
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    .discussion-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .discuss-card {
+      background: linear-gradient(135deg, rgba(179, 136, 255, 0.08), rgba(255, 128, 171, 0.06));
+      border: 2px solid rgba(179, 136, 255, 0.2);
+      border-radius: var(--border-radius);
+      padding: 20px 24px;
+      text-align: center;
+    }
+
+    .discuss-card .discuss-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent-purple);
+      margin-bottom: 8px;
+    }
+
+    .discuss-card .discuss-text {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    /* ---- Reflection (Slide 8) ---- */
+    .reflection-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 850px;
+      margin: 0 auto 24px;
+    }
+
+    .reflection-card {
+      background: linear-gradient(135deg, rgba(255, 171, 64, 0.08), rgba(255, 128, 171, 0.06));
+      border: 2px solid rgba(255, 171, 64, 0.2);
+      border-radius: var(--border-radius);
+      padding: 22px 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .reflection-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 171, 64, 0.15);
+      color: var(--accent-orange);
+      font-size: 1.3rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .reflection-text {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .reflection-instruction {
+      text-align: center;
+      font-size: 1.15rem;
+      color: var(--accent-blue);
+      font-weight: 600;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      background: rgba(79, 195, 247, 0.08);
+      border-radius: var(--border-radius);
+      border: 1px solid rgba(79, 195, 247, 0.2);
+    }
+
+    /* ---- Coming Up Next (Slide 9) ---- */
+    .next-unit-slide {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex: 1;
+    }
+
+    .next-unit-label {
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .next-unit-title {
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink), var(--accent-cyan));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s linear infinite;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .next-unit-question {
+      font-size: 1.3rem;
+      color: var(--text-secondary);
+      max-width: 750px;
+      margin: 0 auto 24px;
+      line-height: 1.6;
+    }
+
+    .next-unit-teasers {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      max-width: 1000px;
+      margin: 0 auto 28px;
+      width: 100%;
+    }
+
+    .teaser-card {
+      background: linear-gradient(135deg, rgba(255, 128, 171, 0.1), rgba(255, 215, 64, 0.06));
+      border: 2px solid rgba(255, 128, 171, 0.25);
+      border-radius: var(--border-radius);
+      padding: 22px 20px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.5;
+      text-align: center;
+      transition: var(--transition);
+      box-shadow: 0 0 20px rgba(255, 128, 171, 0.08);
+    }
+
+    .teaser-card:hover {
+      border-color: var(--accent-pink);
+      box-shadow: 0 0 30px rgba(255, 128, 171, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .next-unit-closing {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent-yellow);
+      text-shadow: 0 0 20px rgba(255, 215, 64, 0.3);
+      animation: pulse 2s ease infinite;
+    }
+
+    /* ---- Connection Quiz Pairs ---- */
+    .connection-pair {
+      background: rgba(255, 255, 255, 0.04);
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .connection-pair:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(0, 229, 255, 0.3);
+    }
+
+    .connection-answer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s ease, opacity 0.3s ease, margin-top 0.3s ease;
+      font-size: 0.95rem;
+      color: var(--accent-green);
+      line-height: 1.4;
+    }
+
+    .connection-pair.revealed .connection-answer {
+      max-height: 100px;
+      opacity: 1;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- ===== TOP NAV ===== -->
+    <nav class="top-nav">
+      <div class="nav-left">
+        <a href="../index.html" class="nav-brand">Sound &amp; Light Waves</a>
+        <span class="nav-day-title">Day 10 &mdash; Waves &amp; Change</span>
+      </div>
+      <div class="nav-center">
+        <div class="nav-section-dots"></div>
+        <span class="nav-section-indicator"></span>
+      </div>
+      <div class="nav-right"><span class="nav-slide-title"></span></div>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+      <div class="slides-container">
+
+        <!-- ==================== SLIDE 1: REVIEW PART 1 - WAVES & SOUND ==================== -->
+        <div class="slide slide-top" data-title="Waves &amp; Sound Review">
+          <div class="review-title review-title-part1 animate-on-enter">Wave Challenge! Part 1: Waves &amp; Sound</div>
+          <div class="review-subtitle animate-on-enter">Click each card to reveal the answer</div>
+
+          <div class="inline-widget widget-wide animate-on-enter">
+            <h4 class="widget-title">Your Review Progress</h4>
+            <div style="background:rgba(0,0,0,0.3); border-radius:8px; height:24px; margin-bottom:12px; overflow:hidden;">
+              <div id="progress-bar" style="background:linear-gradient(90deg, #00e5ff, #69f0ae); height:100%; width:0%; transition:width 0.5s;"></div>
+            </div>
+            <p style="text-align:center; margin:0;"><span id="answered-count">0</span> / 12 questions answered</p>
+          </div>
+
+          <div class="flip-card-grid stagger-children">
+
+            <div class="flip-card fc-blue" onclick="this.classList.toggle('revealed'); this.querySelector('.card-answer').classList.toggle('open');">
+              <div class="card-number">Q1</div>
+              <div class="card-question">What does a wave transfer from place to place?</div>
+              <div class="card-tap-hint">Click to reveal</div>
+              <div class="card-answer">
+                <div class="card-answer-text"><strong style="-webkit-text-fill-color: var(--accent-green);">ENERGY</strong> &mdash; not matter! The particles vibrate in place.</div>
+              </div>
+            </div>
+
+            <div class="flip-card fc-purple" onclick="this.classList.toggle('revealed'); this.querySelector('.card-answer').classList.toggle('open');">
+              <div class="card-number">Q2</div>
+              <div class="card-question">Name the 5 parts of a wave.</div>
+              <div class="card-tap-hint">Click to reveal</div>
+              <div class="card-answer">
+                <div class="card-answer-text"><strong style="-webkit-text-fill-color: var(--accent-cyan);">Crest, Trough, Amplitude, Wavelength, Rest Position</strong></div>
+              </div>
+            </div>
+
+            <div class="flip-card fc-orange" onclick="this.classList.toggle('revealed'); this.querySelector('.card-answer').classList.toggle('open');">
+              <div class="card-number">Q3</div>
+              <div class="card-question">What type of wave is sound?</div>
+              <div class="card-tap-hint">Click to reveal</div>
+              <div class="card-answer">
+                <div class="card-answer-text"><strong style="-webkit-text-fill-color: var(--accent-purple);">Longitudinal</strong> &mdash; particles compress and stretch in the same direction as the wave</div>
+              </div>
+            </div>
+
+            <div class="flip-card fc-yellow" onclick="this.classList.toggle('revealed'); this.querySelector('.card-answer').classList.toggle('open');">
+              <div class="card-number">Q4</div>
+              <div class="card-question">What happens to pitch when frequency increases?</div>
+              <div class="card-tap-hint">Click to reveal</div>
+              <div class="card-answer">
+                <div class="card-answer-text">Pitch goes <strong style="-webkit-text-fill-color: var(--accent-yellow);">UP</strong> &mdash; higher frequency = higher pitch</div>
+              </div>
+            </div>
+
+            <div class="flip-card fc-pink" onclick="this.classList.toggle('revealed'); this.querySelector('.card-answer').classList.toggle('open');">
+              <div class="card-number">Q5</div>
+              <div class="card-question">Can sound travel through outer space? Why or why not?</div>
+              <div class="card-tap-hint">Click to reveal</div>
+              <div class="card-answer">
+                <div class="card-answer-text"><strong style="-webkit-text-fill-color: var(--accent-red);">No!</strong> Sound needs a medium (air, water, solid). Space is a vacuum.</div>
+              </div>
+            </div>
+
+            <div class="flip-card fc-green" onclick="this.classList.toggle('revealed'); this.querySelector('.card-answer').classList.toggle('open');">
+              <div class="card-number">Q6</div>
+              <div class="card-question">What does amplitude control in sound?</div>
+              <div class="card-tap-hint">Click to reveal</div>
+              <div class="card-answer">
+                <div class="card-answer-text"><strong style="-webkit-text-fill-color: var(--accent-orange);">VOLUME</strong> &mdash; bigger amplitude = louder sound</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 2: REVIEW PART 2 - LIGHT & INFO ==================== -->
+        <div class="slide slide-top" data-title="Light &amp; Info Review">
+          <div class="review-title review-title-part2 animate-on-enter">Wave Challenge! Part 2: Light &amp; Information</div>
+          <div class="review-subtitle animate-on-enter">Click each card to reveal the answer</div>
+
+          <div class="flip-card-grid stagger-children">
+
+            <div class="flip-card fc-yellow" onclick="this.classList.toggle('revealed'); this.querySelector('.card-answer').classList.toggle('open');">
+              <div class="card-number">Q1</div>
+              <div class="card-question">What type of wave is light?</div>
+              <div class="card-tap-hint">Click to reveal</div>
+              <div class="card-answer">
+                <div class="card-answer-text"><strong style="-webkit-text-fill-color: var(--accent-yellow);">Electromagnetic</strong> &mdash; a transverse wave that doesn't need a medium</div>
+              </div>
+            </div>
+
+            <div class="flip-card fc-blue" onclick="this.classList.toggle('revealed'); this.querySelector('.card-answer').classList.toggle('open');">
+              <div class="card-number">Q2</div>
+              <div class="card-question">Name 3 things that happen when light hits an object.</div>
+              <div class="card-tap-hint">Click to reveal</div>
+              <div class="card-answer">
+                <div class="card-answer-text"><strong style="-webkit-text-fill-color: var(--accent-blue);">Reflection, Refraction, and Absorption</strong> (also Transmission!)</div>
+              </div>
+            </div>
+
+            <div class="flip-card fc-cyan" onclick="this.classList.toggle('revealed'); this.querySelector('.card-answer').classList.toggle('open');">
+              <div class="card-number">Q3</div>
+              <div class="card-question">Why is the sky blue?</div>
+              <div class="card-tap-hint">Click to reveal</div>
+              <div class="card-answer">
+                <div class="card-answer-text">The atmosphere <strong style="-webkit-text-fill-color: var(--accent-cyan);">scatters blue light</strong> more than other colors &mdash; called Rayleigh scattering</div>
+              </div>
+            </div>
+
+            <div class="flip-card fc-red" onclick="this.classList.toggle('revealed'); this.querySelector('.card-answer').classList.toggle('open');">
+              <div class="card-number">Q4</div>
+              <div class="card-question">Why does a red apple look red?</div>
+              <div class="card-tap-hint">Click to reveal</div>
+              <div class="card-answer">
+                <div class="card-answer-text">It <strong style="-webkit-text-fill-color: var(--accent-red);">absorbs all colors except red</strong>, which it reflects to our eyes</div>
+              </div>
+            </div>
+
+            <div class="flip-card fc-green" onclick="this.classList.toggle('revealed'); this.querySelector('.card-answer').classList.toggle('open');">
+              <div class="card-number">Q5</div>
+              <div class="card-question">What makes digital signals more reliable than analog?</div>
+              <div class="card-tap-hint">Click to reveal</div>
+              <div class="card-answer">
+                <div class="card-answer-text">Digital uses simple <strong style="-webkit-text-fill-color: var(--accent-green);">on/off (1/0) pulses</strong> that are easy to read even with noise interference</div>
+              </div>
+            </div>
+
+            <div class="flip-card fc-purple" onclick="this.classList.toggle('revealed'); this.querySelector('.card-answer').classList.toggle('open');">
+              <div class="card-number">Q6</div>
+              <div class="card-question">What is Morse code an example of?</div>
+              <div class="card-tap-hint">Click to reveal</div>
+              <div class="card-answer">
+                <div class="card-answer-text">Using <strong style="-webkit-text-fill-color: var(--accent-purple);">PATTERNS in waves</strong> to transfer information (dots and dashes)</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 3: SELF-ASSESSMENT CHECKLIST ==================== -->
+        <div class="slide slide-top" data-title="Self-Assessment">
+          <h2 style="text-align:center; margin-bottom:16px; font-size:1.8rem;">Can You Do This? Standards Mastery Check</h2>
+
+          <div class="inline-widget widget-wide">
+            <h3 style="color:var(--accent-green); text-align:center; margin-bottom:16px;">4th Grade Standards (You should MASTER these!)</h3>
+            <div class="checklist">
+              <label style="display:flex; gap:12px; align-items:center; padding:12px; margin-bottom:8px; background:rgba(255,255,255,0.04); border-radius:8px; cursor:pointer;">
+                <input type="checkbox" class="assessment-checkbox" style="width:20px; height:20px; cursor:pointer;">
+                <span style="font-size:1.1rem;">I can describe wave patterns using amplitude and wavelength (4-PS4-1)</span>
+              </label>
+              <label style="display:flex; gap:12px; align-items:center; padding:12px; margin-bottom:8px; background:rgba(255,255,255,0.04); border-radius:8px; cursor:pointer;">
+                <input type="checkbox" class="assessment-checkbox" style="width:20px; height:20px; cursor:pointer;">
+                <span style="font-size:1.1rem;">I can explain how light reflects and why we see objects (4-PS4-2)</span>
+              </label>
+              <label style="display:flex; gap:12px; align-items:center; padding:12px; margin-bottom:8px; background:rgba(255,255,255,0.04); border-radius:8px; cursor:pointer;">
+                <input type="checkbox" class="assessment-checkbox" style="width:20px; height:20px; cursor:pointer;">
+                <span style="font-size:1.1rem;">I can use patterns (like Morse code) to send information (4-PS4-3)</span>
+              </label>
+            </div>
+
+            <h3 style="color:var(--accent-purple); text-align:center; margin:24px 0 16px;">Middle School Preview (High-level understanding)</h3>
+            <div class="checklist">
+              <label style="display:flex; gap:12px; align-items:center; padding:12px; margin-bottom:8px; background:rgba(255,255,255,0.04); border-radius:8px; cursor:pointer;">
+                <input type="checkbox" class="assessment-checkbox" style="width:20px; height:20px; cursor:pointer;">
+                <span style="font-size:1.1rem;">I understand that waves can be described mathematically (MS-PS4-1)</span>
+              </label>
+              <label style="display:flex; gap:12px; align-items:center; padding:12px; margin-bottom:8px; background:rgba(255,255,255,0.04); border-radius:8px; cursor:pointer;">
+                <input type="checkbox" class="assessment-checkbox" style="width:20px; height:20px; cursor:pointer;">
+                <span style="font-size:1.1rem;">I know that light waves have different properties (wavelength, frequency) (MS-PS4-2)</span>
+              </label>
+              <label style="display:flex; gap:12px; align-items:center; padding:12px; margin-bottom:8px; background:rgba(255,255,255,0.04); border-radius:8px; cursor:pointer;">
+                <input type="checkbox" class="assessment-checkbox" style="width:20px; height:20px; cursor:pointer;">
+                <span style="font-size:1.1rem;">I understand why digital signals are more reliable than analog (MS-PS4-3)</span>
+              </label>
+            </div>
+          </div>
+
+          <div style="text-align:center; margin-top:20px; padding:16px; background:rgba(105,240,174,0.08); border-radius:12px; border:2px solid rgba(105,240,174,0.2);">
+            <p style="font-size:1.2rem; font-weight:600; color:var(--accent-green); margin:0;">
+              <span id="checked-count">0</span> out of 6 standards checked! Keep learning!
+            </p>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 4: WAVE JEOPARDY ==================== -->
+        <div class="slide slide-top" data-title="Wave Jeopardy">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 10px; font-size: 1.8rem;">Wave Jeopardy!</h2>
+
+          <div class="jeopardy-wrapper">
+            <!-- Category headers -->
+            <div class="jeopardy-board" id="jeopardy-board">
+              <div class="jeopardy-category jcat-waves">Waves</div>
+              <div class="jeopardy-category jcat-sound">Sound</div>
+              <div class="jeopardy-category jcat-light">Light</div>
+              <div class="jeopardy-category jcat-interact">Interactions</div>
+              <div class="jeopardy-category jcat-signals">Signals</div>
+              <!-- Row 1: 100 points -->
+              <div class="jeopardy-cell" data-cat="0" data-row="0" onclick="jeopardyClick(this)">100</div>
+              <div class="jeopardy-cell" data-cat="1" data-row="0" onclick="jeopardyClick(this)">100</div>
+              <div class="jeopardy-cell" data-cat="2" data-row="0" onclick="jeopardyClick(this)">100</div>
+              <div class="jeopardy-cell" data-cat="3" data-row="0" onclick="jeopardyClick(this)">100</div>
+              <div class="jeopardy-cell" data-cat="4" data-row="0" onclick="jeopardyClick(this)">100</div>
+              <!-- Row 2: 200 points -->
+              <div class="jeopardy-cell" data-cat="0" data-row="1" onclick="jeopardyClick(this)">200</div>
+              <div class="jeopardy-cell" data-cat="1" data-row="1" onclick="jeopardyClick(this)">200</div>
+              <div class="jeopardy-cell" data-cat="2" data-row="1" onclick="jeopardyClick(this)">200</div>
+              <div class="jeopardy-cell" data-cat="3" data-row="1" onclick="jeopardyClick(this)">200</div>
+              <div class="jeopardy-cell" data-cat="4" data-row="1" onclick="jeopardyClick(this)">200</div>
+              <!-- Row 3: 300 points -->
+              <div class="jeopardy-cell" data-cat="0" data-row="2" onclick="jeopardyClick(this)">300</div>
+              <div class="jeopardy-cell" data-cat="1" data-row="2" onclick="jeopardyClick(this)">300</div>
+              <div class="jeopardy-cell" data-cat="2" data-row="2" onclick="jeopardyClick(this)">300</div>
+              <div class="jeopardy-cell" data-cat="3" data-row="2" onclick="jeopardyClick(this)">300</div>
+              <div class="jeopardy-cell" data-cat="4" data-row="2" onclick="jeopardyClick(this)">300</div>
+            </div>
+
+            <!-- Score tracking -->
+            <div class="jeopardy-scores">
+              <div class="team-score team-a">
+                <span class="team-label">Team A</span>
+                <button class="score-btn" onclick="changeScore('a', -100)">&minus;</button>
+                <span class="team-pts" id="score-a">0</span>
+                <button class="score-btn" onclick="changeScore('a', 100)">+</button>
+              </div>
+              <button class="jeopardy-reset" onclick="resetJeopardy()">Reset Board</button>
+              <div class="team-score team-b">
+                <span class="team-label">Team B</span>
+                <button class="score-btn" onclick="changeScore('b', -100)">&minus;</button>
+                <span class="team-pts" id="score-b">0</span>
+                <button class="score-btn" onclick="changeScore('b', 100)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 5: STANDARDS MASTERY CHECK ==================== -->
+        <div class="slide slide-top" data-title="Mastery Check">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 6px; font-size: 1.8rem;">Standards Mastery Check</h2>
+          <div class="mastery-instruction animate-on-enter">Raise your hand for each statement you feel confident about. Click to see what mastery looks like.</div>
+
+          <div class="mastery-grid stagger-children">
+
+            <div class="mastery-card mc-blue" onclick="this.classList.toggle('revealed')">
+              <div class="mastery-standard">4-PS4-1</div>
+              <div class="mastery-ican">I can describe wave patterns using amplitude and wavelength.</div>
+              <div class="mastery-detail">Mastery: You can draw and label a wave with crest, trough, amplitude, and wavelength, and explain how changing amplitude or wavelength changes the wave.</div>
+            </div>
+
+            <div class="mastery-card mc-purple" onclick="this.classList.toggle('revealed')">
+              <div class="mastery-standard">4-PS4-2</div>
+              <div class="mastery-ican">I can explain how light reflecting off objects lets us see them.</div>
+              <div class="mastery-detail">Mastery: You can describe how light bounces off an object, enters your eye, and explain why objects appear different colors based on which wavelengths they reflect.</div>
+            </div>
+
+            <div class="mastery-card mc-cyan" onclick="this.classList.toggle('revealed')">
+              <div class="mastery-standard">4-PS4-3</div>
+              <div class="mastery-ican">I can use patterns in waves to transfer information.</div>
+              <div class="mastery-detail">Mastery: You can encode and decode a simple message using Morse code or another pattern-based system, and explain how patterns carry information.</div>
+            </div>
+
+            <div class="mastery-card mc-orange" onclick="this.classList.toggle('revealed')">
+              <div class="mastery-standard">MS-PS4-1</div>
+              <div class="mastery-ican">I can use math to describe a simple wave model.</div>
+              <div class="mastery-detail">Mastery: You can calculate frequency (waves per second), identify wavelength from a diagram, and explain the relationship between frequency, wavelength, and speed.</div>
+            </div>
+
+            <div class="mastery-card mc-yellow" onclick="this.classList.toggle('revealed')">
+              <div class="mastery-standard">MS-PS4-2</div>
+              <div class="mastery-ican">I can describe how waves are reflected, absorbed, or transmitted through materials.</div>
+              <div class="mastery-detail">Mastery: You can predict what happens when light or sound hits different materials (mirror, glass, black shirt) and explain reflection, refraction, absorption, and transmission.</div>
+            </div>
+
+            <div class="mastery-card mc-pink" onclick="this.classList.toggle('revealed')">
+              <div class="mastery-standard">MS-PS4-3</div>
+              <div class="mastery-ican">I can explain why digital signals are more reliable than analog.</div>
+              <div class="mastery-detail">Mastery: You can compare digital (1s and 0s) vs. analog (continuous) signals, and explain why digital signals resist noise and interference better.</div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 6: CONCEPT MAP & CONNECTION QUIZ ==================== -->
+        <div class="slide slide-top" data-title="Concept Map">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 10px;">How It All Connects</h2>
+
+          <div class="inline-widget widget-wide animate-on-enter" style="margin-bottom:20px;">
+            <h4 class="widget-title">Connection Quiz</h4>
+            <p style="text-align:center; color:var(--text-secondary); margin-bottom:14px;">Explain the relationship between each pair of concepts</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div class="connection-pair" onclick="this.classList.toggle('revealed')">
+                <div style="font-weight:700; color:var(--accent-cyan); margin-bottom:6px;">Amplitude &harr; Volume</div>
+                <div class="connection-answer">Amplitude controls volume! Larger amplitude = more energy = louder sound</div>
+              </div>
+              <div class="connection-pair" onclick="this.classList.toggle('revealed')">
+                <div style="font-weight:700; color:var(--accent-purple); margin-bottom:6px;">Frequency &harr; Pitch</div>
+                <div class="connection-answer">Frequency controls pitch! Higher frequency = higher pitch</div>
+              </div>
+              <div class="connection-pair" onclick="this.classList.toggle('revealed')">
+                <div style="font-weight:700; color:var(--accent-yellow); margin-bottom:6px;">Reflection &harr; Vision</div>
+                <div class="connection-answer">We see objects because light reflects off them into our eyes!</div>
+              </div>
+              <div class="connection-pair" onclick="this.classList.toggle('revealed')">
+                <div style="font-weight:700; color:var(--accent-orange); margin-bottom:6px;">Patterns &harr; Information</div>
+                <div class="connection-answer">Patterns in waves can encode information (like Morse code or digital signals)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="concept-map animate-on-enter">
+            <div class="map-center">WAVES</div>
+
+            <div style="width: 2px; height: 14px; background: rgba(255,255,255,0.15); margin: 0 auto;"></div>
+
+            <!-- Top row: 3 branches -->
+            <div class="map-branches">
+              <div class="map-branch branch-properties">
+                <div class="map-branch-header">Properties</div>
+                <div class="map-leaf"><strong style="-webkit-text-fill-color: var(--accent-blue);">Amplitude</strong> &mdash; height (energy)</div>
+                <div class="map-leaf"><strong style="-webkit-text-fill-color: var(--accent-blue);">Wavelength</strong> &mdash; distance between crests</div>
+                <div class="map-leaf"><strong style="-webkit-text-fill-color: var(--accent-blue);">Frequency</strong> &mdash; waves per second (Hz)</div>
+              </div>
+
+              <div class="map-branch branch-sound">
+                <div class="map-branch-header">Sound</div>
+                <div class="map-leaf"><strong style="-webkit-text-fill-color: var(--accent-purple);">Longitudinal</strong> &mdash; compression waves</div>
+                <div class="map-leaf"><strong style="-webkit-text-fill-color: var(--accent-purple);">Needs a medium</strong> &mdash; air, water, solid</div>
+                <div class="map-leaf"><strong style="-webkit-text-fill-color: var(--accent-purple);">Pitch &amp; Volume</strong> &mdash; frequency &amp; amplitude</div>
+              </div>
+
+              <div class="map-branch branch-light">
+                <div class="map-branch-header">Light</div>
+                <div class="map-leaf"><strong style="-webkit-text-fill-color: var(--accent-yellow);">Electromagnetic</strong> &mdash; transverse wave</div>
+                <div class="map-leaf"><strong style="-webkit-text-fill-color: var(--accent-yellow);">Visible spectrum</strong> &mdash; ROY G BIV</div>
+                <div class="map-leaf"><strong style="-webkit-text-fill-color: var(--accent-yellow);">No medium needed</strong> &mdash; travels through space</div>
+              </div>
+            </div>
+
+            <div style="width: 2px; height: 8px; background: rgba(255,255,255,0.1); margin: 0 auto;"></div>
+
+            <!-- Bottom row: 3 branches -->
+            <div class="map-branches">
+              <div class="map-branch branch-interactions">
+                <div class="map-branch-header">Interactions</div>
+                <div class="map-leaf"><strong style="-webkit-text-fill-color: var(--accent-red);">Reflection</strong> &mdash; bounces off surfaces</div>
+                <div class="map-leaf"><strong style="-webkit-text-fill-color: var(--accent-red);">Refraction</strong> &mdash; bends between materials</div>
+                <div class="map-leaf"><strong style="-webkit-text-fill-color: var(--accent-red);">Absorption</strong> &mdash; energy taken in as heat</div>
+              </div>
+
+              <div class="map-branch branch-information">
+                <div class="map-branch-header">Information</div>
+                <div class="map-leaf"><strong style="-webkit-text-fill-color: var(--accent-cyan);">Patterns</strong> &mdash; encode messages in waves</div>
+                <div class="map-leaf"><strong style="-webkit-text-fill-color: var(--accent-cyan);">Morse code</strong> &mdash; dots &amp; dashes</div>
+                <div class="map-leaf"><strong style="-webkit-text-fill-color: var(--accent-cyan);">Digital vs Analog</strong> &mdash; 1s/0s vs continuous</div>
+              </div>
+
+              <div class="map-branch branch-music">
+                <div class="map-branch-header">Music</div>
+                <div class="map-leaf"><strong style="-webkit-text-fill-color: var(--accent-pink);">Instruments</strong> &mdash; vibrations create sound</div>
+                <div class="map-leaf"><strong style="-webkit-text-fill-color: var(--accent-pink);">Timbre</strong> &mdash; unique voice of each instrument</div>
+                <div class="map-leaf"><strong style="-webkit-text-fill-color: var(--accent-pink);">Expression</strong> &mdash; music communicates emotion</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 7: THE POWER OF SOUND & IMPACT TIMELINE ==================== -->
+        <div class="slide slide-top" data-title="Power of Sound">
+          <div class="power-title animate-on-enter">Sound Has the Power to Change the World</div>
+
+          <p class="changemaker-intro animate-on-enter">You now understand the <strong style="-webkit-text-fill-color: var(--accent-cyan);">science</strong> behind sound and music. But music isn't just physics &mdash; it's one of humanity's most powerful tools for <strong style="-webkit-text-fill-color: var(--accent-orange);">expression</strong>, <strong style="-webkit-text-fill-color: var(--accent-purple);">connection</strong>, and <strong style="-webkit-text-fill-color: var(--accent-pink);">CHANGE</strong>.</p>
+
+          <div class="inline-widget widget-wide animate-on-enter" style="margin-bottom:20px;">
+            <h4 class="widget-title">Impact Timeline: Waves + Music = Change</h4>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;">
+              <div style="background:rgba(79,195,247,0.08); padding:14px; border-radius:8px; border-left:4px solid var(--accent-blue);">
+                <div style="font-weight:700; color:var(--accent-blue); margin-bottom:4px;">The Science</div>
+                <div style="font-size:0.95rem; color:var(--text-secondary);">Sound = vibrations creating longitudinal waves with specific frequencies</div>
+              </div>
+              <div style="background:rgba(255,171,64,0.08); padding:14px; border-radius:8px; border-left:4px solid var(--accent-orange);">
+                <div style="font-weight:700; color:var(--accent-orange); margin-bottom:4px;">The Music</div>
+                <div style="font-size:0.95rem; color:var(--text-secondary);">Musicians use wave properties (pitch, volume, timbre) to create emotion</div>
+              </div>
+              <div style="background:rgba(255,128,171,0.08); padding:14px; border-radius:8px; border-left:4px solid var(--accent-pink);">
+                <div style="font-weight:700; color:var(--accent-pink); margin-bottom:4px;">The Impact</div>
+                <div style="font-size:0.95rem; color:var(--text-secondary);">Music amplifies messages, unites communities, and drives social change</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="changemaker-profiles stagger-children">
+
+            <div class="changemaker-card cm-orange">
+              <div class="changemaker-accent"></div>
+              <div class="changemaker-content">
+                <div class="changemaker-name">Woody Guthrie (1930s-40s)</div>
+                <p class="changemaker-text">Traveled across America writing songs about poverty, inequality, and workers' rights. His song <strong style="-webkit-text-fill-color: var(--accent-orange);">"This Land Is Your Land"</strong> became one of America's most famous anthems. His guitar bore the message: <span class="changemaker-quote">"This Machine Kills Fascists."</span> <strong style="-webkit-text-fill-color: var(--accent-cyan);">Wave Connection:</strong> His simple guitar strums (regular frequency patterns) created memorable melodies that people sang at protests and rallies.</p>
+              </div>
+            </div>
+
+            <div class="changemaker-card cm-purple">
+              <div class="changemaker-accent"></div>
+              <div class="changemaker-content">
+                <div class="changemaker-name">Nina Simone (1960s)</div>
+                <p class="changemaker-text">A classically trained pianist who became a voice of the Civil Rights Movement. Her song <strong style="-webkit-text-fill-color: var(--accent-purple);">"Mississippi Goddam"</strong> responded to the bombing of a church in Birmingham. She said: <span class="changemaker-quote">"An artist's duty is to reflect the times."</span> <strong style="-webkit-text-fill-color: var(--accent-cyan);">Wave Connection:</strong> Her powerful voice used high amplitude (volume) and varied frequency (pitch) to convey anger, grief, and hope.</p>
+              </div>
+            </div>
+
+            <div class="changemaker-card cm-cyan">
+              <div class="changemaker-accent"></div>
+              <div class="changemaker-content">
+                <div class="changemaker-name">Indigenous Drum Traditions (Thousands of Years)</div>
+                <p class="changemaker-text">Indigenous peoples across North America have used drums as the <strong style="-webkit-text-fill-color: var(--accent-cyan);">heartbeat of their communities</strong> &mdash; for ceremony, storytelling, healing, and cultural preservation. The drum connects past, present, and future. <strong style="-webkit-text-fill-color: var(--accent-cyan);">Wave Connection:</strong> The steady beat creates a constant frequency that synchronizes heart rates and creates community unity through sound waves.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 8: CREATE YOUR SOUND ==================== -->
+        <div class="slide slide-top" data-title="Create Your Sound">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 6px; font-size: 1.8rem;">Create Your Sound</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 18px;">Use the scientific vocabulary you learned to describe a sound. Fill in the blanks!</p>
+
+          <div class="sound-template animate-on-enter">
+            <p>My sound is a <span class="sound-blank">___</span> wave</p>
+            <p>with <span class="sound-blank">___</span> frequency and <span class="sound-blank">___</span> amplitude.</p>
+            <p>It travels through <span class="sound-blank">___</span></p>
+            <p>at <span class="sound-blank">___</span> speed.</p>
+          </div>
+
+          <div class="discussion-cards stagger-children">
+            <div class="discuss-card">
+              <div class="discuss-label">Partner Prompt 1</div>
+              <div class="discuss-text">Describe the sound of thunder using wave vocabulary. What kind of wave? High or low frequency? Big or small amplitude?</div>
+            </div>
+            <div class="discuss-card">
+              <div class="discuss-label">Partner Prompt 2</div>
+              <div class="discuss-text">Describe a whisper. How is it different from a shout in terms of wave properties?</div>
+            </div>
+            <div class="discuss-card">
+              <div class="discuss-label">Partner Prompt 3</div>
+              <div class="discuss-text">Pick your favorite instrument. What vibrates to create the sound? How does the musician change pitch?</div>
+            </div>
+            <div class="discuss-card">
+              <div class="discuss-label">Partner Prompt 4</div>
+              <div class="discuss-text">Imagine an alien planet with no atmosphere. Could you hear music there? Why or why not?</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 9: REFLECTION ==================== -->
+        <div class="slide slide-top" data-title="Reflection">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 18px;">What Did You Learn?</h2>
+
+          <div class="reflection-cards stagger-children">
+            <div class="reflection-card">
+              <div class="reflection-number">1</div>
+              <div class="reflection-text">What was the most <strong style="-webkit-text-fill-color: var(--accent-orange);">SURPRISING</strong> thing you learned in this unit?</div>
+            </div>
+
+            <div class="reflection-card">
+              <div class="reflection-number">2</div>
+              <div class="reflection-text">How are sound and light <strong style="-webkit-text-fill-color: var(--accent-cyan);">SIMILAR</strong>? How are they <strong style="-webkit-text-fill-color: var(--accent-pink);">DIFFERENT</strong>?</div>
+            </div>
+
+            <div class="reflection-card">
+              <div class="reflection-number">3</div>
+              <div class="reflection-text">How might understanding waves help you understand <strong style="-webkit-text-fill-color: var(--accent-purple);">MUSIC</strong> better?</div>
+            </div>
+          </div>
+
+          <div class="reflection-instruction animate-on-enter">Think quietly for 1 minute. Then turn to a partner and share your answers. We'll hear from a few volunteers!</div>
+        </div>
+
+        <!-- ==================== SLIDE 10: COMING UP NEXT ==================== -->
+        <div class="slide slide-centered" data-title="Coming Up Next">
+          <div class="next-unit-slide">
+            <div class="next-unit-label animate-on-enter">Coming Up Next...</div>
+            <div class="next-unit-title animate-on-enter">Social Justice Changemakers in Music</div>
+            <div class="next-unit-question animate-on-enter">How have musicians used the power of sound to fight for justice, tell untold stories, and inspire change?</div>
+
+            <div class="next-unit-teasers stagger-children">
+              <div class="teaser-card">Can a song change a law?</div>
+              <div class="teaser-card">How did enslaved people use music to survive?</div>
+              <div class="teaser-card">What protest song is still sung today?</div>
+            </div>
+
+            <div class="next-unit-closing animate-on-enter">Get ready to meet the changemakers.</div>
+          </div>
+        </div>
+
+      </div><!-- /slides-container -->
+    </main><!-- /main-content -->
+
+    <!-- ===== BOTTOM NAV ===== -->
+    <div class="bottom-nav">
+      <div class="bottom-nav-section left">
+        <span style="color: var(--accent-purple);">All Standards Review</span>
+      </div>
+      <div class="bottom-nav-section center" style="display: flex; align-items: center; gap: 16px;">
+        <button class="btn btn-nav" id="prev-btn">&#9664; Back</button>
+        <span style="color: var(--text-secondary);">Day 10 of 10</span>
+        <button class="btn btn-nav" id="next-btn">Next &#9654;</button>
+      </div>
+      <div class="bottom-nav-section right">
+        <span style="color: var(--text-secondary); font-size: 0.9rem;">Press T for teacher notes</span>
+      </div>
+    </div>
+
+  </div><!-- /app-container -->
+
+  <!-- ===== TEACHER NOTES ===== -->
+  <button class="teacher-notes-toggle">T</button>
+  <div class="teacher-notes-panel">
+    <h3>Teacher Notes &mdash; Day 10</h3>
+
+    <div class="note-item">
+      <div class="note-timing">Timing</div>
+      Review Part 1: ~6 min | Review Part 2: ~6 min | Self-Assessment: ~4 min | Jeopardy: ~12 min | Mastery Check: ~5 min | Concept Map: ~5 min | Power of Sound: ~6 min | Create Your Sound: ~5 min | Reflection: ~4 min | Preview: ~2 min
+    </div>
+
+    <div class="note-item">
+      <div class="note-materials">Materials Needed</div>
+      None needed &mdash; all digital today. Consider a whiteboard for additional Jeopardy scoring if preferred.
+    </div>
+
+    <div class="note-item">
+      <div style="color: #4fc3f7; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Progress Tracker</div>
+      The progress bar automatically updates as students click review cards. Great visual feedback showing how much they've engaged with the review content!
+    </div>
+
+    <div class="note-item">
+      <div style="color: #69f0ae; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Self-Assessment Checklist</div>
+      Have students honestly assess their understanding. The 4th grade standards (4-PS4-1, 4-PS4-2, 4-PS4-3) should be mastery level. The MS standards are for high-level understanding only. This is formative - not a grade!
+    </div>
+
+    <div class="note-item">
+      <div style="color: #ffd740; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Jeopardy Tips</div>
+      Split the class into Team A and Team B. Teams alternate picking cells. If a team answers correctly, click + for their score (the point value). If wrong, the other team can steal. Use the Reset Board button to start over if needed. The +/- buttons change by 100; for 200/300 point questions, click multiple times.
+    </div>
+
+    <div class="note-item">
+      <div style="color: #00e5ff; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Connection Quiz</div>
+      Click each concept pair to reveal the relationship. Have students explain in their own words BEFORE revealing the answer. This checks for deep conceptual understanding.
+    </div>
+
+    <div class="note-item">
+      <div style="color: #69f0ae; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Mastery Check</div>
+      Read each "I can..." statement aloud. Students raise hands if they feel confident. This is a quick formative check &mdash; not a grade. Note which standards have low confidence for reteaching. Click each card to reveal what mastery looks like for that standard.
+    </div>
+
+    <div class="note-item">
+      <div style="color: #ff80ab; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Changemaker Profiles &amp; Impact Timeline</div>
+      The Impact Timeline shows the connection: Wave Science → Music → Social Change. Read the changemaker profiles aloud with gravity. These are real people who used music to fight injustice. Notice how each profile now includes a "Wave Connection" that links back to the science! Give students a moment to absorb each story before moving on.
+    </div>
+
+    <div class="note-item">
+      <div style="color: #4fc3f7; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Create Your Sound</div>
+      Have students think of a specific sound (doorbell, bird, drum, etc.) and describe it using the template. Then pair up and share using the discussion prompts. Call on volunteers to share their favorite descriptions.
+    </div>
+
+    <div class="note-item">
+      <div style="color: #ffab40; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Reflection Tip</div>
+      Give students 1&ndash;2 minutes of quiet think time before sharing with partners. This leads to deeper, more thoughtful responses. Then hear from 3&ndash;4 volunteers.
+    </div>
+
+    <div class="note-item">
+      <div style="color: #b388ff; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Standards Covered</div>
+      4-PS4-1: Develop a model of waves (amplitude &amp; wavelength)<br>
+      4-PS4-2: Light reflecting from objects allows them to be seen<br>
+      4-PS4-3: Use patterns to transfer information<br>
+      MS-PS4-1: Mathematical representations for waves<br>
+      MS-PS4-2: Waves reflected, absorbed, or transmitted<br>
+      MS-PS4-3: Digitized signals are more reliable
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    /* ============================================
+       DAY 10 - JEOPARDY GAME & INTERACTIVE LOGIC
+       ============================================ */
+
+    // --- Progress Tracker for Review Cards ---
+    var answeredCards = new Set();
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.flip-card').forEach(function(card, index) {
+        card.addEventListener('click', function() {
+          answeredCards.add(index);
+          updateProgress();
+        });
+      });
+    });
+
+    function updateProgress() {
+      var count = answeredCards.size;
+      var countElement = document.getElementById('answered-count');
+      var progressBar = document.getElementById('progress-bar');
+      if (countElement) countElement.textContent = count;
+      if (progressBar) progressBar.style.width = (count / 12 * 100) + '%';
+    }
+
+    // --- Self-Assessment Checkbox Counter ---
+    document.addEventListener('DOMContentLoaded', function() {
+      var checkboxes = document.querySelectorAll('.assessment-checkbox');
+      checkboxes.forEach(function(checkbox) {
+        checkbox.addEventListener('change', updateCheckedCount);
+      });
+    });
+
+    function updateCheckedCount() {
+      var checkboxes = document.querySelectorAll('.assessment-checkbox');
+      var checkedCount = 0;
+      checkboxes.forEach(function(checkbox) {
+        if (checkbox.checked) checkedCount++;
+      });
+      var countElement = document.getElementById('checked-count');
+      if (countElement) countElement.textContent = checkedCount;
+    }
+
+    // --- Jeopardy Data: 5 categories x 3 rows = 15 questions ---
+    const jeopardyData = [
+      // Category 0: Waves
+      [
+        { q: "What do waves transfer from one place to another?", a: "Energy (not matter)" },
+        { q: "What is the highest point of a transverse wave called?", a: "The crest" },
+        { q: "If a wave has 10 cycles per second, what is its frequency?", a: "10 Hz (10 Hertz)" }
+      ],
+      // Category 1: Sound
+      [
+        { q: "Sound is what type of wave: transverse or longitudinal?", a: "Longitudinal" },
+        { q: "What happens to pitch when you shorten a guitar string?", a: "Pitch goes UP (higher frequency)" },
+        { q: "Sound travels fastest through which state of matter?", a: "Solids (particles are closest together)" }
+      ],
+      // Category 2: Light
+      [
+        { q: "Light is what type of wave?", a: "Electromagnetic (transverse)" },
+        { q: "What are the colors of the visible spectrum in order?", a: "Red, Orange, Yellow, Green, Blue, Indigo, Violet (ROY G BIV)" },
+        { q: "Can light travel through empty space? Why?", a: "Yes! Light doesn't need a medium (unlike sound)" }
+      ],
+      // Category 3: Interactions
+      [
+        { q: "When light bounces off a mirror, that's called...?", a: "Reflection" },
+        { q: "What causes a straw to look bent in a glass of water?", a: "Refraction (light bends when changing materials)" },
+        { q: "A black T-shirt feels hot in the sun because it does what to light?", a: "Absorbs all colors of light, converting it to heat" }
+      ],
+      // Category 4: Signals
+      [
+        { q: "Morse code uses patterns of what two things?", a: "Dots and dashes (short and long signals)" },
+        { q: "Digital signals use only two values. What are they?", a: "0 and 1 (off and on)" },
+        { q: "Why are digital signals more reliable than analog signals?", a: "Simple on/off pulses are easy to read even with noise and interference" }
+      ]
+    ];
+
+    const pointValues = [100, 200, 300];
+    let teamScores = { a: 0, b: 0 };
+
+    function jeopardyClick(cell) {
+      if (cell.classList.contains('answered')) return;
+
+      const cat = parseInt(cell.dataset.cat);
+      const row = parseInt(cell.dataset.row);
+      const item = jeopardyData[cat][row];
+
+      if (!cell.classList.contains('show-question') && !cell.classList.contains('show-answer')) {
+        // First click: show question
+        cell.classList.add('show-question');
+        cell.textContent = item.q;
+      } else if (cell.classList.contains('show-question')) {
+        // Second click: show answer
+        cell.classList.remove('show-question');
+        cell.classList.add('show-answer');
+        cell.textContent = item.a;
+      } else if (cell.classList.contains('show-answer')) {
+        // Third click: mark as answered
+        cell.classList.remove('show-answer');
+        cell.classList.add('answered');
+        cell.textContent = pointValues[row] + ' pts';
+      }
+    }
+
+    function changeScore(team, amount) {
+      teamScores[team] += amount;
+      if (teamScores[team] < 0) teamScores[team] = 0;
+      document.getElementById('score-' + team).textContent = teamScores[team];
+    }
+
+    function resetJeopardy() {
+      teamScores = { a: 0, b: 0 };
+      document.getElementById('score-a').textContent = '0';
+      document.getElementById('score-b').textContent = '0';
+
+      const cells = document.querySelectorAll('.jeopardy-cell');
+      cells.forEach(function(cell) {
+        cell.classList.remove('show-question', 'show-answer', 'answered');
+        const row = parseInt(cell.dataset.row);
+        if (!isNaN(row)) {
+          cell.textContent = pointValues[row];
+        }
+      });
+    }
+  </script>
+</body>
+</html>

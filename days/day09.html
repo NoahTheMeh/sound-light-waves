@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 9: Science of Music | Sound & Light Waves</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    /* ---- Slide 1: Review Blitz Flip Cards ---- */
+    .review-flip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    /* Center last 2 cards */
+    .review-flip-grid .flip-card:nth-child(4) {
+      grid-column: 2 / 3;
+    }
+
+    .review-flip-grid .flip-card:nth-child(5) {
+      grid-column: 3 / 4;
+    }
+
+    .flip-card {
+      background: var(--bg-card);
+      border: 2px solid rgba(79, 195, 247, 0.2);
+      border-radius: var(--border-radius);
+      padding: 20px 24px;
+      cursor: pointer;
+      user-select: none;
+      transition: var(--transition);
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .flip-card:hover {
+      border-color: rgba(79, 195, 247, 0.5);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .flip-card.revealed {
+      border-color: rgba(105, 240, 174, 0.5);
+      background: linear-gradient(135deg, rgba(105, 240, 174, 0.08), rgba(0, 229, 255, 0.05));
+    }
+
+    .flip-card-number {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .flip-card-question {
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      line-height: 1.4;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .flip-card-tap {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      opacity: 0.6;
+      margin-top: 4px;
+    }
+
+    .flip-card-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, padding-top 0.3s ease;
+    }
+
+    .flip-card-answer.open {
+      max-height: 250px;
+      padding-top: 12px;
+    }
+
+    .flip-card-answer-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent-green);
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+
+    .flip-card-answer-detail {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* ---- Slide 2: Instrument families ---- */
+    .instrument-card {
+      padding: 22px 24px;
+      position: relative;
+    }
+
+    .instrument-card .instrument-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .instrument-card .instrument-examples {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      font-style: italic;
+    }
+
+    .instrument-card .instrument-how {
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .instrument-card .instrument-pitch {
+      font-size: 1rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+      line-height: 1.5;
+    }
+
+    /* ---- Slide 3: Timbre concept ---- */
+    .timbre-big-reveal {
+      font-size: 3.2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .timbre-pronunciation {
+      font-size: 1.4rem;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .timbre-explanation-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 24px 32px;
+      max-width: 900px;
+      margin: 0 auto 16px;
+      border-left: 5px solid var(--accent-cyan);
+    }
+
+    .timbre-explanation-card p {
+      font-size: 1.25rem;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    .timbre-explanation-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ---- Slide 4: Wave Shapes ---- */
+    .wave-shapes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 16px;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .wave-shape-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 18px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .wave-shape-card .wave-label {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .wave-shape-card .wave-source {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .wave-shape-card svg {
+      width: 100%;
+      height: 65px;
+      display: block;
+    }
+
+    .wave-shape-card .wave-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    /* ---- Slide 5: Sim controls ---- */
+    .wave-type-btn {
+      padding: 10px 20px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: 2px solid rgba(255,255,255,0.15);
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: var(--transition);
+      background: rgba(255,255,255,0.06);
+      color: var(--text-primary);
+    }
+
+    .wave-type-btn:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: var(--accent-purple);
+    }
+
+    .wave-type-btn.active {
+      background: rgba(179, 136, 255, 0.2);
+      border-color: var(--accent-purple);
+      color: var(--accent-purple);
+      box-shadow: 0 0 12px rgba(179, 136, 255, 0.25);
+    }
+
+    .pluck-btn {
+      padding: 14px 40px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      border: none;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: var(--transition);
+      background: linear-gradient(135deg, #69f0ae, #00e5ff);
+      color: #0a1628;
+      min-width: 160px;
+    }
+
+    .pluck-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(105, 240, 174, 0.4);
+    }
+
+    .pluck-btn:active {
+      transform: translateY(0);
+    }
+
+    .thickness-btn {
+      padding: 8px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 2px solid rgba(255,255,255,0.15);
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: var(--transition);
+      background: rgba(255,255,255,0.06);
+      color: var(--text-primary);
+    }
+
+    .thickness-btn:hover {
+      background: rgba(255,255,255,0.12);
+    }
+
+    .thickness-btn.active {
+      background: rgba(79, 195, 247, 0.2);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    /* ---- Slide 6: Cymatics ---- */
+    .cymatics-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .cymatics-explain {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cymatics-explain p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .cymatics-pattern-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cymatics-plate {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(179,136,255,0.08) 0%, rgba(0,229,255,0.05) 100%);
+      border: 2px solid rgba(179,136,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cymatics-svg-pattern {
+      width: 220px;
+      height: 220px;
+      animation: cymaticsRotate 20s linear infinite;
+    }
+
+    @keyframes cymaticsRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .cymatics-freq-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    .cymatics-freq-btn {
+      padding: 8px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: 2px solid rgba(179,136,255,0.3);
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: var(--transition);
+      background: rgba(179,136,255,0.08);
+      color: var(--accent-purple);
+    }
+
+    .cymatics-freq-btn:hover {
+      background: rgba(179,136,255,0.2);
+    }
+
+    .cymatics-freq-btn.active {
+      background: rgba(179,136,255,0.25);
+      border-color: var(--accent-purple);
+      box-shadow: 0 0 12px rgba(179,136,255,0.3);
+    }
+
+    .cymatics-label {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    /* ---- Slide 8: Acoustics ---- */
+    .acoustics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .acoustics-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 22px 20px;
+      border: 1px solid rgba(255,255,255,0.06);
+      text-align: center;
+    }
+
+    .acoustics-card .acoustics-icon {
+      font-size: 2.8rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .acoustics-card .acoustics-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .acoustics-card .acoustics-desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .acoustics-card .acoustics-sound {
+      font-size: 0.95rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      line-height: 1.4;
+    }
+
+    /* ---- Slide 9: Bridge / Changemaker cards ---- */
+    .changemaker-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 20px 24px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .changemaker-card .changemaker-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .changemaker-card .changemaker-desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ---- Slide 10: Knowledge Check ---- */
+    .quiz-section {
+      margin-bottom: 24px;
+    }
+
+    .quiz-section-number {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- ===== TOP NAV ===== -->
+    <nav class="top-nav">
+      <div class="nav-left">
+        <a href="../index.html" class="nav-brand">Sound &amp; Light Waves</a>
+        <span class="nav-day-title">Day 9: Science of Music</span>
+      </div>
+      <div class="nav-center">
+        <span class="nav-section-indicator"></span>
+        <div class="nav-section-dots"></div>
+      </div>
+      <div class="nav-right"><span class="nav-slide-title"></span></div>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-content">
+      <div class="slides-container">
+
+        <!-- ==================== SLIDE 1: REVIEW BLITZ ==================== -->
+        <div class="slide slide-top" data-title="Review Blitz">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 8px;">Quick Review Blitz!</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 14px;">Click each card to flip and reveal the answer &mdash; 5 rapid-fire questions from Days 1&ndash;8</p>
+
+          <div class="review-flip-grid stagger-children">
+            <!-- Q1 -->
+            <div class="flip-card animate-on-enter" onclick="this.classList.toggle('revealed'); this.querySelector('.flip-card-answer').classList.toggle('open');">
+              <div class="flip-card-number">Q1</div>
+              <div class="flip-card-question">What do all waves transfer?</div>
+              <div class="flip-card-tap">Click to reveal</div>
+              <div class="flip-card-answer">
+                <div class="flip-card-answer-text">Energy!</div>
+                <div class="flip-card-answer-detail">Waves move energy from place to place without moving matter.</div>
+              </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="flip-card animate-on-enter" onclick="this.classList.toggle('revealed'); this.querySelector('.flip-card-answer').classList.toggle('open');">
+              <div class="flip-card-number">Q2</div>
+              <div class="flip-card-question">Sound is what type of wave?</div>
+              <div class="flip-card-tap">Click to reveal</div>
+              <div class="flip-card-answer">
+                <div class="flip-card-answer-text">Longitudinal!</div>
+                <div class="flip-card-answer-detail">Compressions and rarefactions move parallel to the wave direction.</div>
+              </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="flip-card animate-on-enter" onclick="this.classList.toggle('revealed'); this.querySelector('.flip-card-answer').classList.toggle('open');">
+              <div class="flip-card-number">Q3</div>
+              <div class="flip-card-question">What property of a wave determines its pitch?</div>
+              <div class="flip-card-tap">Click to reveal</div>
+              <div class="flip-card-answer">
+                <div class="flip-card-answer-text">Frequency!</div>
+                <div class="flip-card-answer-detail">Higher frequency = higher pitch. Measured in Hertz (Hz).</div>
+              </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="flip-card animate-on-enter" onclick="this.classList.toggle('revealed'); this.querySelector('.flip-card-answer').classList.toggle('open');">
+              <div class="flip-card-number">Q4</div>
+              <div class="flip-card-question">A mirror works because of ___</div>
+              <div class="flip-card-tap">Click to reveal</div>
+              <div class="flip-card-answer">
+                <div class="flip-card-answer-text">Reflection!</div>
+                <div class="flip-card-answer-detail">Light bounces off smooth surfaces at predictable angles.</div>
+              </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="flip-card animate-on-enter" onclick="this.classList.toggle('revealed'); this.querySelector('.flip-card-answer').classList.toggle('open');">
+              <div class="flip-card-number">Q5</div>
+              <div class="flip-card-question">Digital signals use patterns of ___ and ___</div>
+              <div class="flip-card-tap">Click to reveal</div>
+              <div class="flip-card-answer">
+                <div class="flip-card-answer-text">1s and 0s!</div>
+                <div class="flip-card-answer-detail">On/off pulses make digital more reliable than analog.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 2: HOW INSTRUMENTS MAKE SOUND ==================== -->
+        <div class="slide slide-top" data-title="Instruments">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 6px;">How Instruments Make Sound</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 14px;">All instruments create sound by making something <strong>VIBRATE</strong></p>
+
+          <div class="card-grid card-grid-3 stagger-children">
+
+            <!-- STRING INSTRUMENTS -->
+            <div class="card instrument-card animate-on-enter" style="border-top: 4px solid #4fc3f7;">
+              <div class="instrument-title" style="color: #4fc3f7;">STRING INSTRUMENTS</div>
+              <div class="instrument-examples">Guitar, Violin, Piano, Ukulele</div>
+              <div class="instrument-how">Sound comes from <strong style="color: #4fc3f7;">vibrating strings</strong>.</div>
+              <div class="instrument-pitch" style="background: rgba(79, 195, 247, 0.1); border: 1px solid rgba(79, 195, 247, 0.2);">
+                <strong style="color: #4fc3f7;">Higher pitch:</strong> shorter, thinner, or tighter strings<br>
+                <strong style="color: #b388ff;">Lower pitch:</strong> longer, thicker, or looser strings
+              </div>
+              <div style="margin-top: 10px;">
+                <svg viewBox="0 0 220 50" style="width: 100%; max-width: 220px;" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="10" y="8" width="4" height="16" rx="1" fill="#5a6080"/>
+                  <rect x="86" y="8" width="4" height="16" rx="1" fill="#5a6080"/>
+                  <line x1="14" y1="16" x2="86" y2="16" stroke="#4fc3f7" stroke-width="2"/>
+                  <text x="50" y="36" fill="rgba(79,195,247,0.7)" font-size="9" text-anchor="middle" font-family="Segoe UI, sans-serif">short = high</text>
+                  <rect x="110" y="8" width="4" height="16" rx="1" fill="#5a6080"/>
+                  <rect x="210" y="8" width="4" height="16" rx="1" fill="#5a6080"/>
+                  <line x1="114" y1="16" x2="210" y2="16" stroke="#b388ff" stroke-width="3.5"/>
+                  <text x="162" y="36" fill="rgba(179,136,255,0.7)" font-size="9" text-anchor="middle" font-family="Segoe UI, sans-serif">long = low</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- WIND INSTRUMENTS -->
+            <div class="card instrument-card animate-on-enter" style="border-top: 4px solid #69f0ae;">
+              <div class="instrument-title" style="color: #69f0ae;">WIND INSTRUMENTS</div>
+              <div class="instrument-examples">Flute, Trumpet, Clarinet, Trombone</div>
+              <div class="instrument-how">Sound comes from <strong style="color: #69f0ae;">vibrating air columns</strong> inside the instrument.</div>
+              <div class="instrument-pitch" style="background: rgba(105, 240, 174, 0.1); border: 1px solid rgba(105, 240, 174, 0.2);">
+                <strong style="color: #69f0ae;">Higher pitch:</strong> shorter air column (open more holes)<br>
+                <strong style="color: #b388ff;">Lower pitch:</strong> longer air column (close more holes)
+              </div>
+              <div style="margin-top: 10px;">
+                <svg viewBox="0 0 220 50" style="width: 100%; max-width: 220px;" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="10" y="6" width="70" height="18" rx="9" fill="none" stroke="#69f0ae" stroke-width="2"/>
+                  <circle cx="25" cy="15" r="4" fill="rgba(105,240,174,0.4)"/>
+                  <circle cx="45" cy="15" r="4" fill="rgba(105,240,174,0.4)"/>
+                  <circle cx="65" cy="15" r="4" fill="rgba(105,240,174,0.4)"/>
+                  <text x="45" y="38" fill="rgba(105,240,174,0.7)" font-size="9" text-anchor="middle" font-family="Segoe UI, sans-serif">short = high</text>
+                  <rect x="100" y="6" width="115" height="18" rx="9" fill="none" stroke="#b388ff" stroke-width="2"/>
+                  <circle cx="115" cy="15" r="4" fill="rgba(179,136,255,0.3)"/>
+                  <circle cx="140" cy="15" r="4" fill="rgba(179,136,255,0.3)"/>
+                  <circle cx="165" cy="15" r="4" fill="rgba(179,136,255,0.3)"/>
+                  <circle cx="190" cy="15" r="4" fill="rgba(179,136,255,0.3)"/>
+                  <text x="158" y="38" fill="rgba(179,136,255,0.7)" font-size="9" text-anchor="middle" font-family="Segoe UI, sans-serif">long = low</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- PERCUSSION -->
+            <div class="card instrument-card animate-on-enter" style="border-top: 4px solid #ffab40;">
+              <div class="instrument-title" style="color: #ffab40;">PERCUSSION</div>
+              <div class="instrument-examples">Drums, Xylophone, Cymbals, Maracas</div>
+              <div class="instrument-how">Sound comes from <strong style="color: #ffab40;">vibrating surfaces or bars</strong> when struck.</div>
+              <div class="instrument-pitch" style="background: rgba(255, 171, 64, 0.1); border: 1px solid rgba(255, 171, 64, 0.2);">
+                <strong style="color: #ffab40;">Higher pitch:</strong> smaller or thinner surfaces<br>
+                <strong style="color: #b388ff;">Lower pitch:</strong> larger or thicker surfaces
+              </div>
+              <div style="margin-top: 10px;">
+                <svg viewBox="0 0 220 50" style="width: 100%; max-width: 220px;" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="40" cy="12" rx="26" ry="8" fill="none" stroke="#ffab40" stroke-width="2"/>
+                  <line x1="14" y1="12" x2="14" y2="30" stroke="#ffab40" stroke-width="2"/>
+                  <line x1="66" y1="12" x2="66" y2="30" stroke="#ffab40" stroke-width="2"/>
+                  <ellipse cx="40" cy="30" rx="26" ry="8" fill="none" stroke="#ffab40" stroke-width="2" stroke-dasharray="3,2"/>
+                  <text x="40" y="48" fill="rgba(255,171,64,0.7)" font-size="9" text-anchor="middle" font-family="Segoe UI, sans-serif">small = high</text>
+                  <ellipse cx="155" cy="8" rx="45" ry="10" fill="none" stroke="#b388ff" stroke-width="2"/>
+                  <line x1="110" y1="8" x2="110" y2="32" stroke="#b388ff" stroke-width="2"/>
+                  <line x1="200" y1="8" x2="200" y2="32" stroke="#b388ff" stroke-width="2"/>
+                  <ellipse cx="155" cy="32" rx="45" ry="10" fill="none" stroke="#b388ff" stroke-width="2" stroke-dasharray="3,2"/>
+                  <text x="155" y="48" fill="rgba(179,136,255,0.7)" font-size="9" text-anchor="middle" font-family="Segoe UI, sans-serif">large = low</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="card animate-on-enter" style="margin-top: 14px; text-align: center; border: 2px solid var(--accent-yellow); background: rgba(255,215,64,0.06); max-width: 800px; margin-left: auto; margin-right: auto; padding: 14px 24px;">
+            <p style="font-size: 1.25rem; margin: 0; color: var(--text-primary);">
+              All instruments work the same way: something <strong>vibrates</strong>, which creates <strong>sound waves</strong> that travel to our ears!
+            </p>
+          </div>
+
+          <!-- Instrument Family Matcher Widget -->
+          <div class="inline-widget animate-on-enter" style="margin-top: 20px;">
+            <h4 class="widget-title">Which Family?</h4>
+            <div class="widget-display">
+              <p class="widget-result" id="mystery-instrument">Saxophone</p>
+            </div>
+            <div class="widget-choices">
+              <button class="widget-choice-btn" onclick="guessInstrument('string')">String</button>
+              <button class="widget-choice-btn" onclick="guessInstrument('wind')">Wind</button>
+              <button class="widget-choice-btn" onclick="guessInstrument('percussion')">Percussion</button>
+            </div>
+            <div class="widget-feedback" id="instrument-feedback"></div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 3: WHAT IS TIMBRE? ==================== -->
+        <div class="slide slide-centered" data-title="Timbre">
+          <div style="max-width: 900px; margin: 0 auto;">
+            <p class="animate-on-enter" style="font-size: 1.25rem; color: var(--text-secondary); text-align: center; margin-bottom: 10px;">Same note, different instrument = different sound. That&rsquo;s...</p>
+
+            <div class="timbre-big-reveal animate-on-enter">
+              <span style="background: linear-gradient(135deg, #00e5ff, #b388ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">TIMBRE</span>
+            </div>
+
+            <div class="timbre-pronunciation animate-on-enter">
+              Pronounced: <strong style="color: var(--accent-cyan);">&ldquo;TAM-ber&rdquo;</strong>
+            </div>
+
+            <div class="timbre-explanation-card animate-on-enter">
+              <p>A piano and a guitar can both play the note <strong style="color: var(--accent-yellow);">Middle C</strong> at the same frequency (261 Hz). They have the same pitch and can be the same volume.</p>
+              <p>But they sound <strong style="color: var(--accent-cyan);">completely different</strong>! You can always tell them apart.</p>
+              <p style="margin-bottom: 0;">That unique &ldquo;color&rdquo; or &ldquo;character&rdquo; of a sound is called <strong style="color: var(--accent-cyan);">timbre</strong>. It comes from the <strong style="color: var(--accent-purple);">shape of the sound wave</strong>.</p>
+            </div>
+
+            <div class="key-term-box animate-on-enter" style="max-width: 860px; margin: 16px auto 0;">
+              <div class="term">Timbre</div>
+              <div class="definition">The quality of a sound that makes it unique. It is why a piano and a guitar playing the same note still sound different. Determined by the <strong style="color: var(--accent-purple);">shape of its wave</strong>.</div>
+            </div>
+
+            <!-- Waveform Comparison Widget -->
+            <div class="inline-widget animate-on-enter" style="margin-top: 20px;">
+              <h4 class="widget-title">Compare Waveforms: Same Note, Different Instruments</h4>
+              <div class="widget-display" style="padding: 20px;">
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+                  <div style="text-align: center;">
+                    <div style="font-size: 1.1rem; font-weight: 700; color: #4fc3f7; margin-bottom: 8px;">Piano</div>
+                    <canvas id="waveform-piano" width="200" height="80"></canvas>
+                    <div style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 4px;">Complex with rich harmonics</div>
+                  </div>
+                  <div style="text-align: center;">
+                    <div style="font-size: 1.1rem; font-weight: 700; color: #69f0ae; margin-bottom: 8px;">Guitar</div>
+                    <canvas id="waveform-guitar" width="200" height="80"></canvas>
+                    <div style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 4px;">Sawtooth-like pattern</div>
+                  </div>
+                  <div style="text-align: center;">
+                    <div style="font-size: 1.1rem; font-weight: 700; color: #ffab40; margin-bottom: 8px;">Flute</div>
+                    <canvas id="waveform-flute" width="200" height="80"></canvas>
+                    <div style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 4px;">Nearly pure sine wave</div>
+                  </div>
+                </div>
+              </div>
+              <div style="text-align: center; margin-top: 10px; color: var(--text-secondary);">
+                All three playing Middle C (261 Hz), but different wave shapes create different timbres!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 4: WAVE SHAPES COMPARED ==================== -->
+        <div class="slide slide-top" data-title="Wave Shapes">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 6px;">Wave Shapes Compared</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.15rem; margin-bottom: 16px;">Same frequency, different wave shapes = <strong style="color: var(--accent-cyan);">different timbre!</strong></p>
+
+          <div class="wave-shapes-grid stagger-children">
+            <!-- Sine -->
+            <div class="wave-shape-card animate-on-enter" style="border-top: 3px solid #4fc3f7;">
+              <div class="wave-label" style="color: #4fc3f7;">Sine Wave</div>
+              <div class="wave-source">Pure tone (tuning fork)</div>
+              <svg viewBox="0 0 200 65" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <line x1="0" y1="32" x2="200" y2="32" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                <path d="M0,32 Q12.5,6 25,32 Q37.5,58 50,32 Q62.5,6 75,32 Q87.5,58 100,32 Q112.5,6 125,32 Q137.5,58 150,32 Q162.5,6 175,32 Q187.5,58 200,32" fill="none" stroke="#4fc3f7" stroke-width="2.5"/>
+              </svg>
+              <div class="wave-desc">Smooth, clean &mdash; the simplest wave</div>
+            </div>
+
+            <!-- Sawtooth -->
+            <div class="wave-shape-card animate-on-enter" style="border-top: 3px solid #ffab40;">
+              <div class="wave-label" style="color: #ffab40;">Sawtooth Wave</div>
+              <div class="wave-source">Guitar / string-like</div>
+              <svg viewBox="0 0 200 65" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <line x1="0" y1="32" x2="200" y2="32" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                <path d="M0,32 L25,8 L25,56 L50,8 L50,56 L75,8 L75,56 L100,8 L100,56 L125,8 L125,56 L150,8 L150,56 L175,8 L175,56 L200,8" fill="none" stroke="#ffab40" stroke-width="2.5"/>
+              </svg>
+              <div class="wave-desc">Rich, buzzy with many harmonics</div>
+            </div>
+
+            <!-- Square -->
+            <div class="wave-shape-card animate-on-enter" style="border-top: 3px solid #ff5252;">
+              <div class="wave-label" style="color: #ff5252;">Square Wave</div>
+              <div class="wave-source">Electronic / synth</div>
+              <svg viewBox="0 0 200 65" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <line x1="0" y1="32" x2="200" y2="32" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                <path d="M0,12 L25,12 L25,52 L50,52 L50,12 L75,12 L75,52 L100,52 L100,12 L125,12 L125,52 L150,52 L150,12 L175,12 L175,52 L200,52" fill="none" stroke="#ff5252" stroke-width="2.5"/>
+              </svg>
+              <div class="wave-desc">Blocky, hollow &mdash; retro video-game sound</div>
+            </div>
+
+            <!-- Triangle -->
+            <div class="wave-shape-card animate-on-enter" style="border-top: 3px solid #69f0ae;">
+              <div class="wave-label" style="color: #69f0ae;">Triangle Wave</div>
+              <div class="wave-source">Flute / recorder-like</div>
+              <svg viewBox="0 0 200 65" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <line x1="0" y1="32" x2="200" y2="32" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                <path d="M0,32 L12.5,8 L37.5,56 L62.5,8 L87.5,56 L112.5,8 L137.5,56 L162.5,8 L187.5,56 L200,32" fill="none" stroke="#69f0ae" stroke-width="2.5"/>
+              </svg>
+              <div class="wave-desc">Soft, mellow tone &mdash; between sine and square</div>
+            </div>
+          </div>
+
+          <div class="card animate-on-enter" style="margin-top: 16px; text-align: center; border: 2px solid var(--accent-purple); background: rgba(179,136,255,0.06); max-width: 700px; margin-left: auto; margin-right: auto; padding: 14px 24px;">
+            <p style="font-size: 1.2rem; margin: 0; color: var(--text-primary);">
+              Each shape = <strong style="color: var(--accent-purple);">different timbre</strong>! Real instruments combine many of these shapes together.
+            </p>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 5: NOTE FREQUENCY CALCULATOR ==================== -->
+        <div class="slide slide-top" data-title="Note Frequency">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 4px;">Note Frequency Calculator</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.15rem; margin-bottom: 16px;">Explore how different notes have different frequencies &mdash; the science behind musical pitch!</p>
+
+          <!-- Note Frequency Calculator Widget -->
+          <div class="inline-widget animate-on-enter">
+            <h4 class="widget-title">Select a Note to See Its Frequency</h4>
+            <div class="widget-display" style="padding: 24px;">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 700px; margin: 0 auto;">
+                <div style="text-align: center;">
+                  <div style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px;">Choose a note:</div>
+                  <select id="note-selector" style="font-size: 1.2rem; padding: 10px 16px; border-radius: var(--border-radius); background: var(--bg-card); color: var(--text-primary); border: 2px solid rgba(79, 195, 247, 0.3); cursor: pointer; min-width: 150px;">
+                    <option value="261.63">Middle C</option>
+                    <option value="293.66">D</option>
+                    <option value="329.63">E</option>
+                    <option value="349.23">F</option>
+                    <option value="392.00">G</option>
+                    <option value="440.00" selected>A (Concert Pitch)</option>
+                    <option value="493.88">B</option>
+                    <option value="523.25">High C</option>
+                  </select>
+                </div>
+                <div style="text-align: center;">
+                  <div style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px;">Frequency:</div>
+                  <div id="note-frequency" style="font-size: 3rem; font-weight: 700; color: var(--accent-cyan);">440.00</div>
+                  <div style="font-size: 1.1rem; color: var(--text-secondary); margin-top: 4px;">Hz (vibrations per second)</div>
+                </div>
+              </div>
+
+              <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <div style="text-align: center; margin-bottom: 12px; font-size: 1.1rem; font-weight: 600; color: var(--accent-purple);">Octave Relationships</div>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 650px; margin: 0 auto;">
+                  <div class="card" style="padding: 12px; text-align: center; border: 1px solid rgba(179, 136, 255, 0.2); background: rgba(179, 136, 255, 0.05);">
+                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 4px;">One Octave Lower</div>
+                    <div id="note-lower" style="font-size: 1.4rem; font-weight: 700; color: var(--accent-purple);">220.00 Hz</div>
+                    <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px;">(÷ 2)</div>
+                  </div>
+                  <div class="card" style="padding: 12px; text-align: center; border: 2px solid rgba(79, 195, 247, 0.4); background: rgba(79, 195, 247, 0.08);">
+                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 4px;">Selected Note</div>
+                    <div id="note-current" style="font-size: 1.4rem; font-weight: 700; color: var(--accent-cyan);">440.00 Hz</div>
+                    <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px;">(base)</div>
+                  </div>
+                  <div class="card" style="padding: 12px; text-align: center; border: 1px solid rgba(105, 240, 174, 0.2); background: rgba(105, 240, 174, 0.05);">
+                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 4px;">One Octave Higher</div>
+                    <div id="note-higher" style="font-size: 1.4rem; font-weight: 700; color: var(--accent-green);">880.00 Hz</div>
+                    <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px;">(× 2)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="widget-feedback" style="text-align: center; margin-top: 12px; padding: 12px; font-size: 1.05rem;">
+              Notice: Going up one octave <strong style="color: var(--accent-green);">doubles</strong> the frequency. Going down one octave <strong style="color: var(--accent-purple);">halves</strong> it. This is a mathematical pattern in music!
+            </div>
+          </div>
+
+          <div class="card animate-on-enter" style="margin-top: 16px; text-align: center; border: 2px solid var(--accent-yellow); background: rgba(255,215,64,0.06); max-width: 800px; margin-left: auto; margin-right: auto; padding: 14px 24px;">
+            <p style="font-size: 1.2rem; margin: 0; color: var(--text-primary);">
+              <strong style="color: var(--accent-yellow);">Concert Pitch A (440 Hz)</strong> is the standard tuning note for orchestras worldwide. Every instrument tunes to this frequency!
+            </p>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 6: VIRTUAL INSTRUMENT LAB ==================== -->
+        <div class="slide slide-top" data-title="Instrument Lab">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 4px;">Virtual Instrument Lab</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.05rem; margin-bottom: 10px;">Adjust the string properties, choose a wave type, and press Pluck to hear &amp; see the sound!</p>
+
+          <div class="sim-container animate-on-enter" style="flex: 1;">
+            <div class="sim-canvas-wrapper">
+              <canvas id="instruments-canvas"></canvas>
+            </div>
+
+            <div class="sim-controls" style="gap: 16px;">
+              <!-- String Length -->
+              <div class="sim-control-group" style="min-width: 180px;">
+                <label>String Length: <span class="value-display" id="length-value">Medium</span></label>
+                <input type="range" id="length-slider" min="0" max="100" value="50" step="1">
+                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-secondary);">
+                  <span>Short</span><span>Long</span>
+                </div>
+              </div>
+
+              <!-- String Tension -->
+              <div class="sim-control-group" style="min-width: 180px;">
+                <label>Tension: <span class="value-display" id="tension-value">Medium</span></label>
+                <input type="range" id="tension-slider" min="0" max="100" value="50" step="1">
+                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-secondary);">
+                  <span>Loose</span><span>Tight</span>
+                </div>
+              </div>
+
+              <!-- String Thickness -->
+              <div class="sim-control-group" style="min-width: 140px;">
+                <label>Thickness:</label>
+                <div style="display: flex; gap: 6px;">
+                  <button class="thickness-btn active" data-thickness="0">Thin</button>
+                  <button class="thickness-btn" data-thickness="1">Medium</button>
+                  <button class="thickness-btn" data-thickness="2">Thick</button>
+                </div>
+              </div>
+
+              <!-- Wave Type -->
+              <div class="sim-control-group" style="min-width: 260px;">
+                <label>Wave Type (Timbre):</label>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                  <button class="wave-type-btn" data-wave="sine">Sine</button>
+                  <button class="wave-type-btn active" data-wave="sawtooth">Sawtooth</button>
+                  <button class="wave-type-btn" data-wave="square">Square</button>
+                  <button class="wave-type-btn" data-wave="triangle">Triangle</button>
+                </div>
+              </div>
+
+              <!-- Pluck Button -->
+              <div style="display: flex; align-items: flex-end;">
+                <button class="pluck-btn" id="pluck-btn">Pluck!</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 7: CYMATICS ==================== -->
+        <div class="slide slide-top" data-title="Cymatics">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 6px;">Cymatics: Sound You Can SEE</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.15rem; margin-bottom: 16px;">Sound can create <strong style="color: var(--accent-cyan);">VISIBLE patterns</strong>!</p>
+
+          <div class="cymatics-container">
+            <div class="cymatics-explain animate-on-enter">
+              <p>Sprinkle sand on a metal plate. Vibrate the plate with sound. The sand moves to the places where the plate is <strong style="color: var(--accent-cyan);">NOT vibrating</strong> (the &ldquo;nodes&rdquo;).</p>
+              <p>The result? Stunning <strong style="color: var(--accent-purple);">geometric patterns</strong> called <strong>Chladni figures</strong>.</p>
+              <p style="color: var(--text-secondary);">Different frequencies create <strong style="color: var(--accent-yellow);">different patterns</strong>. Higher frequencies = more complex patterns with more lines.</p>
+
+              <div class="card" style="border: 2px solid var(--accent-green); background: rgba(105,240,174,0.06); padding: 14px 20px; margin-top: 8px;">
+                <p style="font-size: 1.1rem; margin: 0; color: var(--text-primary);">This connects <strong style="color: var(--accent-cyan);">sound</strong> (invisible) to <strong style="color: var(--accent-purple);">sight</strong> (visible). Sound waves really DO have shape!</p>
+              </div>
+            </div>
+
+            <div class="cymatics-pattern-box animate-on-enter">
+              <div class="cymatics-plate" id="cymatics-plate">
+                <!-- Pattern 1: Low Frequency (simple) -->
+                <svg class="cymatics-svg-pattern" id="cymatics-pattern" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="110" y1="10" x2="110" y2="210" stroke="#b388ff" stroke-width="2" opacity="0.6"/>
+                  <line x1="10" y1="110" x2="210" y2="110" stroke="#b388ff" stroke-width="2" opacity="0.6"/>
+                  <circle cx="110" cy="110" r="70" fill="none" stroke="#00e5ff" stroke-width="1.5" opacity="0.5"/>
+                </svg>
+              </div>
+              <div class="cymatics-freq-btns">
+                <button class="cymatics-freq-btn active" data-pattern="low" onclick="setCymaticsPattern('low', this)">Low Freq</button>
+                <button class="cymatics-freq-btn" data-pattern="mid" onclick="setCymaticsPattern('mid', this)">Mid Freq</button>
+                <button class="cymatics-freq-btn" data-pattern="high" onclick="setCymaticsPattern('high', this)">High Freq</button>
+              </div>
+              <div class="cymatics-label">Click to change frequency and see the pattern change</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 8: CONCERT HALL ACOUSTICS ==================== -->
+        <div class="slide slide-top" data-title="Acoustics">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 6px;">Concert Hall Acoustics</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.15rem; margin-bottom: 16px;">Why does a room&rsquo;s shape and material matter for how music sounds?</p>
+
+          <div class="acoustics-grid stagger-children">
+            <!-- Hard Walls -->
+            <div class="acoustics-card animate-on-enter" style="border-top: 4px solid #4fc3f7;">
+              <span class="acoustics-icon">&#127963;</span>
+              <div class="acoustics-title" style="color: #4fc3f7;">Hard, Flat Walls</div>
+              <div class="acoustics-desc">Sound waves <strong style="color: #4fc3f7;">bounce back</strong> (reflection). Creates echoes and reverb.</div>
+              <div class="acoustics-sound" style="background: rgba(79, 195, 247, 0.1); border: 1px solid rgba(79, 195, 247, 0.2);">
+                <strong>Think:</strong> Gym, bathroom, empty room. Everything echoes!
+              </div>
+              <div style="margin-top: 8px;">
+                <svg viewBox="0 0 180 60" style="width: 100%; max-width: 180px;" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="5" y="5" width="170" height="50" fill="none" stroke="rgba(79,195,247,0.3)" stroke-width="2"/>
+                  <circle cx="40" cy="30" r="4" fill="#4fc3f7"/>
+                  <line x1="44" y1="28" x2="175" y2="10" stroke="#4fc3f7" stroke-width="1.5" stroke-dasharray="4,3"/>
+                  <line x1="175" y1="10" x2="44" y2="48" stroke="rgba(79,195,247,0.4)" stroke-width="1" stroke-dasharray="3,3"/>
+                  <text x="100" y="55" fill="rgba(79,195,247,0.6)" font-size="8" text-anchor="middle" font-family="Segoe UI, sans-serif">reflection</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Soft Materials -->
+            <div class="acoustics-card animate-on-enter" style="border-top: 4px solid #69f0ae;">
+              <span class="acoustics-icon">&#129523;</span>
+              <div class="acoustics-title" style="color: #69f0ae;">Soft Materials</div>
+              <div class="acoustics-desc">Sound waves get <strong style="color: #69f0ae;">absorbed</strong>. Less echo, quieter environment.</div>
+              <div class="acoustics-sound" style="background: rgba(105, 240, 174, 0.1); border: 1px solid rgba(105, 240, 174, 0.2);">
+                <strong>Think:</strong> Carpet, curtains, acoustic panels. Sound feels &ldquo;dead.&rdquo;
+              </div>
+              <div style="margin-top: 8px;">
+                <svg viewBox="0 0 180 60" style="width: 100%; max-width: 180px;" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="5" y="5" width="170" height="50" fill="none" stroke="rgba(105,240,174,0.3)" stroke-width="2" stroke-dasharray="6,4"/>
+                  <circle cx="40" cy="30" r="4" fill="#69f0ae"/>
+                  <line x1="44" y1="28" x2="140" y2="15" stroke="#69f0ae" stroke-width="1.5" stroke-dasharray="4,3"/>
+                  <line x1="140" y1="15" x2="160" y2="15" stroke="rgba(105,240,174,0.15)" stroke-width="1" stroke-dasharray="2,4"/>
+                  <text x="100" y="55" fill="rgba(105,240,174,0.6)" font-size="8" text-anchor="middle" font-family="Segoe UI, sans-serif">absorption</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Concert Hall -->
+            <div class="acoustics-card animate-on-enter" style="border-top: 4px solid #b388ff;">
+              <span class="acoustics-icon">&#127926;</span>
+              <div class="acoustics-title" style="color: #b388ff;">Concert Hall Design</div>
+              <div class="acoustics-desc">Curved walls <strong style="color: #b388ff;">spread sound evenly</strong>. Mix of hard and soft surfaces controls reverb.</div>
+              <div class="acoustics-sound" style="background: rgba(179, 136, 255, 0.1); border: 1px solid rgba(179, 136, 255, 0.2);">
+                <strong>Think:</strong> Concert halls are shaped to make every seat sound great!
+              </div>
+              <div style="margin-top: 8px;">
+                <svg viewBox="0 0 180 60" style="width: 100%; max-width: 180px;" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M15,55 Q15,5 90,5 Q165,5 165,55" fill="none" stroke="rgba(179,136,255,0.3)" stroke-width="2"/>
+                  <circle cx="90" cy="45" r="4" fill="#b388ff"/>
+                  <line x1="90" y1="41" x2="40" y2="15" stroke="rgba(179,136,255,0.4)" stroke-width="1" stroke-dasharray="3,3"/>
+                  <line x1="90" y1="41" x2="90" y2="9" stroke="rgba(179,136,255,0.4)" stroke-width="1" stroke-dasharray="3,3"/>
+                  <line x1="90" y1="41" x2="140" y2="15" stroke="rgba(179,136,255,0.4)" stroke-width="1" stroke-dasharray="3,3"/>
+                  <text x="90" y="58" fill="rgba(179,136,255,0.6)" font-size="8" text-anchor="middle" font-family="Segoe UI, sans-serif">diffusion</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="card animate-on-enter" style="margin-top: 16px; text-align: center; border: 2px solid var(--accent-yellow); background: rgba(255,215,64,0.06); max-width: 850px; margin-left: auto; margin-right: auto; padding: 14px 24px;">
+            <p style="font-size: 1.15rem; margin: 0; color: var(--text-primary);">
+              <strong style="color: var(--accent-yellow);">Acoustics</strong> is the science of how sound behaves in spaces. Engineers design rooms so music sounds <strong>amazing</strong> everywhere!
+            </p>
+          </div>
+
+          <!-- Room Reverb Demo Widget -->
+          <div class="inline-widget animate-on-enter" style="margin-top: 20px;">
+            <h4 class="widget-title">Room Reverb Simulator</h4>
+            <div class="widget-display" style="padding: 24px;">
+              <div style="text-align: center; margin-bottom: 20px;">
+                <div style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 12px;">Select a room type:</div>
+                <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                  <button class="widget-choice-btn" id="room-concert" onclick="selectRoom('concert', this)" style="min-width: 140px;">Concert Hall</button>
+                  <button class="widget-choice-btn" id="room-bathroom" onclick="selectRoom('bathroom', this)" style="min-width: 140px;">Bathroom</button>
+                  <button class="widget-choice-btn" id="room-outdoors" onclick="selectRoom('outdoors', this)" style="min-width: 140px;">Outdoors</button>
+                  <button class="widget-choice-btn" id="room-closet" onclick="selectRoom('closet', this)" style="min-width: 140px;">Closet</button>
+                </div>
+              </div>
+
+              <div id="room-display" style="min-height: 200px; background: var(--bg-card); border-radius: var(--border-radius); padding: 20px; border: 2px solid rgba(79, 195, 247, 0.2);">
+                <div style="text-align: center; color: var(--text-secondary); font-size: 1.1rem;">
+                  Select a room type above to see how sound behaves in different spaces
+                </div>
+              </div>
+            </div>
+            <div class="widget-feedback" id="room-feedback" style="margin-top: 12px;"></div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 9: BRIDGE TO MUSIC UNIT ==================== -->
+        <div class="slide slide-top" data-title="Music & Change">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 12px;">Music Is More Than Science</h2>
+
+          <div class="animate-on-enter" style="max-width: 860px; margin: 0 auto 16px; text-align: center;">
+            <p style="font-size: 1.25rem; margin-bottom: 10px;">Now you understand the <strong style="color: var(--accent-cyan);">SCIENCE</strong> of sound. You know how waves work, how instruments create vibrations, how pitch and volume are controlled.</p>
+            <div class="card" style="border: 2px solid var(--accent-purple); background: rgba(179,136,255,0.08); padding: 18px 28px; margin-bottom: 14px;">
+              <p style="font-size: 1.3rem; margin: 0; color: var(--accent-purple);">But music isn&rsquo;t just physics &mdash; it&rsquo;s one of the most powerful forms of human <strong style="color: var(--accent-yellow);">EXPRESSION</strong></p>
+            </div>
+            <p style="font-size: 1.15rem; color: var(--text-secondary); margin-bottom: 0;">Throughout history, musicians have used the power of sound to <strong style="color: var(--accent-green);">inspire</strong>, to <strong style="color: var(--accent-orange);">protest</strong>, to <strong style="color: var(--accent-cyan);">unite</strong>, and to <strong style="color: var(--accent-pink);">create change</strong>.</p>
+          </div>
+
+          <!-- Teaser profiles -->
+          <div class="card-grid card-grid-3 stagger-children" style="max-width: 1000px; margin: 0 auto 16px;">
+            <div class="changemaker-card animate-on-enter" style="border-top: 3px solid #ffab40;">
+              <div class="changemaker-name" style="color: #ffab40;">Woody Guthrie</div>
+              <div class="changemaker-desc">Used simple folk songs to fight for workers&rsquo; rights in the 1930s&ndash;40s. His guitar had a sticker: <strong style="color: #ffab40;">&ldquo;This Machine Kills Fascists&rdquo;</strong></div>
+            </div>
+
+            <div class="changemaker-card animate-on-enter" style="border-top: 3px solid #b388ff;">
+              <div class="changemaker-name" style="color: #b388ff;">Nina Simone</div>
+              <div class="changemaker-desc">Used jazz and soul music as a powerful voice in the <strong style="color: #b388ff;">Civil Rights Movement</strong> of the 1960s</div>
+            </div>
+
+            <div class="changemaker-card animate-on-enter" style="border-top: 3px solid #69f0ae;">
+              <div class="changemaker-name" style="color: #69f0ae;">Indigenous Drum Traditions</div>
+              <div class="changemaker-desc">For thousands of years, drums have been central to Indigenous culture &mdash; preserving <strong style="color: #69f0ae;">stories, ceremonies, and community</strong></div>
+            </div>
+          </div>
+
+          <div class="animate-on-enter" style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <div class="card" style="border: 2px solid var(--accent-green); background: rgba(105,240,174,0.06); padding: 16px 24px;">
+              <p style="font-size: 1.2rem; margin: 0; color: var(--accent-green); font-weight: 700;">Get ready for Social Justice Changemakers in Music!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 10: KNOWLEDGE CHECK ==================== -->
+        <div class="slide slide-top" data-title="Knowledge Check">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 16px;">Knowledge Check</h2>
+
+          <div style="max-width: 900px; margin: 0 auto;">
+            <div class="quiz-section animate-on-enter">
+              <div class="quiz-section-number">Question 1</div>
+              <div id="quiz-1"></div>
+            </div>
+
+            <div class="quiz-section animate-on-enter">
+              <div class="quiz-section-number">Question 2</div>
+              <div id="quiz-2"></div>
+            </div>
+
+            <div class="quiz-section animate-on-enter">
+              <div class="quiz-section-number">Discussion</div>
+              <div id="quiz-3"></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /slides-container -->
+    </div><!-- /main-content -->
+
+    <!-- ===== BOTTOM NAV ===== -->
+    <div class="bottom-nav">
+      <div class="bottom-nav-section left">
+        <button class="btn btn-secondary btn-nav" id="prev-btn">&larr; Previous</button>
+      </div>
+      <div class="bottom-nav-section center">Day 9 of 10</div>
+      <div class="bottom-nav-section right">
+        <button class="btn btn-primary btn-nav" id="next-btn">Next &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ===== TEACHER NOTES ===== -->
+    <button class="teacher-notes-toggle">T</button>
+    <div class="teacher-notes-panel">
+      <h3>Teacher Notes &mdash; Day 9</h3>
+
+      <div class="note-item">
+        <div class="note-timing">Timing</div>
+        Review: ~3 min | Instruments: ~7 min (with matcher) | Timbre: ~5 min (with waveforms) | Wave Shapes: ~4 min | Note Frequency: ~5 min | Simulation: ~8 min | Cymatics: ~5 min | Acoustics: ~6 min (with reverb demo) | Bridge: ~4 min | Quiz: ~4 min
+      </div>
+
+      <div class="note-item">
+        <div class="note-materials">Materials Needed</div>
+        <ul style="margin: 8px 0 0 16px; font-size: 0.95rem; line-height: 1.6;">
+          <li>Any real instruments available (guitar, recorder, drum, xylophone)</li>
+          <li>Tuning fork (if available)</li>
+          <li>Speakers with good bass for cymatics demo</li>
+        </ul>
+      </div>
+
+      <div class="note-item">
+        <div style="color: #ffd740; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Demo Tip</div>
+        If you have a guitar, demonstrate: same string plucked gently vs hard (amplitude/volume), different strings (thickness/frequency), pressing frets (length/pitch). This makes the science tangible!
+      </div>
+
+      <div class="note-item">
+        <div style="color: #4fc3f7; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Simulation Tip</div>
+        Start the Instrument Lab with Sine, then switch to Sawtooth and Square for dramatic timbre contrast. Have students predict: &ldquo;Will shorter or longer make higher pitch?&rdquo;
+      </div>
+
+      <div class="note-item">
+        <div style="color: #b388ff; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Cymatics Wow Factor</div>
+        Search &ldquo;cymatics slow motion&rdquo; on YouTube for incredible video demos. The CSS patterns here are simplified but give the idea. Real Chladni plates are mesmerizing!
+      </div>
+
+      <div class="note-item">
+        <div style="color: #ff80ab; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Bridge to Music Unit</div>
+        The changemaker teasers should build excitement. Keep it brief &mdash; just enough to hook them for the next unit.
+      </div>
+
+      <div class="note-item">
+        <div style="color: #69f0ae; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Interactive Widgets</div>
+        <strong>Instrument Family Matcher (Slide 2):</strong> Students classify instruments by family. Reinforces how vibration creates sound.<br>
+        <strong>Waveform Comparison (Slide 3):</strong> Visual display of how piano, guitar, and flute produce different wave shapes for the same note.<br>
+        <strong>Note Frequency Calculator (Slide 5):</strong> Demonstrates mathematical pattern of octaves (doubling/halving frequency). Connects to MS-PS4-1.<br>
+        <strong>Room Reverb Simulator (Slide 8):</strong> Explores how different environments affect sound wave behavior through reflection and absorption.
+      </div>
+
+      <div class="note-item">
+        <div style="color: #ffab40; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Standards Alignment</div>
+        <strong>4-PS4-1 (MASTERY):</strong> Develop a model of waves to describe patterns in terms of amplitude and wavelength. All widgets demonstrate wave patterns in music, particularly the waveform comparison and frequency calculator.<br>
+        <strong>MS-PS4-1 (HIGH-LEVEL):</strong> Use mathematical representations to describe a simple model for waves. The Note Frequency Calculator shows the mathematical 2:1 ratio for octaves, introducing middle school level concepts.
+      </div>
+    </div>
+
+  </div><!-- /app-container -->
+
+  <!-- Scripts -->
+  <script src="../js/main.js"></script>
+  <script src="../js/simulations/instruments.js"></script>
+  <script>
+    /* ===== INSTRUMENT FAMILY MATCHER ===== */
+    var instruments = [
+      {name: 'Saxophone', family: 'wind'},
+      {name: 'Violin', family: 'string'},
+      {name: 'Trumpet', family: 'wind'},
+      {name: 'Guitar', family: 'string'},
+      {name: 'Drums', family: 'percussion'},
+      {name: 'Flute', family: 'wind'},
+      {name: 'Piano', family: 'string'},
+      {name: 'Clarinet', family: 'wind'},
+      {name: 'Xylophone', family: 'percussion'},
+      {name: 'Cello', family: 'string'},
+      {name: 'Trombone', family: 'wind'},
+      {name: 'Cymbals', family: 'percussion'}
+    ];
+    var currentInstrument = null;
+    var instrumentScore = 0;
+    var instrumentAttempts = 0;
+
+    function getRandomInstrument() {
+      return instruments[Math.floor(Math.random() * instruments.length)];
+    }
+
+    function startInstrumentGame() {
+      currentInstrument = getRandomInstrument();
+      var display = document.getElementById('mystery-instrument');
+      if (display) {
+        display.textContent = currentInstrument.name;
+      }
+    }
+
+    window.guessInstrument = function(family) {
+      if (!currentInstrument) {
+        startInstrumentGame();
+        return;
+      }
+
+      var feedback = document.getElementById('instrument-feedback');
+      instrumentAttempts++;
+
+      if (family === currentInstrument.family) {
+        instrumentScore++;
+        feedback.innerHTML = '<span style="color: var(--accent-green);">✓ Correct!</span> ' + currentInstrument.name + ' is a ' + currentInstrument.family + ' instrument. Score: ' + instrumentScore + '/' + instrumentAttempts;
+        feedback.style.display = 'block';
+        feedback.style.background = 'rgba(105, 240, 174, 0.1)';
+        feedback.style.border = '2px solid rgba(105, 240, 174, 0.3)';
+
+        // Load next instrument after delay
+        setTimeout(function() {
+          startInstrumentGame();
+          feedback.innerHTML = '';
+          feedback.style.display = 'none';
+        }, 2000);
+      } else {
+        feedback.innerHTML = '<span style="color: var(--accent-red);">✗ Not quite.</span> ' + currentInstrument.name + ' is actually a ' + currentInstrument.family + ' instrument. Try again! Score: ' + instrumentScore + '/' + instrumentAttempts;
+        feedback.style.display = 'block';
+        feedback.style.background = 'rgba(244, 67, 54, 0.1)';
+        feedback.style.border = '2px solid rgba(244, 67, 54, 0.3)';
+      }
+    };
+
+    /* ===== WAVEFORM COMPARISON CANVAS ===== */
+    function drawWaveform(canvasId, waveType, color) {
+      var canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+
+      var ctx = canvas.getContext('2d');
+      var width = canvas.width;
+      var height = canvas.height;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Draw center line
+      ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, height/2);
+      ctx.lineTo(width, height/2);
+      ctx.stroke();
+
+      // Draw waveform
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+
+      var cycles = 3;
+      var amplitude = height * 0.35;
+      var centerY = height / 2;
+
+      for (var x = 0; x < width; x++) {
+        var t = (x / width) * cycles * Math.PI * 2;
+        var y = centerY;
+
+        if (waveType === 'piano') {
+          // Piano: Complex wave with multiple harmonics
+          y = centerY + Math.sin(t) * amplitude * 0.8 +
+              Math.sin(t * 2) * amplitude * 0.3 +
+              Math.sin(t * 3) * amplitude * 0.15 +
+              Math.sin(t * 4) * amplitude * 0.08;
+        } else if (waveType === 'guitar') {
+          // Guitar: Sawtooth-like with decay
+          var cycle = (t % (Math.PI * 2)) / (Math.PI * 2);
+          y = centerY + (cycle - 0.5) * amplitude * 1.8 +
+              Math.sin(t * 2) * amplitude * 0.2;
+        } else if (waveType === 'flute') {
+          // Flute: Nearly pure sine with slight harmonics
+          y = centerY + Math.sin(t) * amplitude +
+              Math.sin(t * 2) * amplitude * 0.05;
+        }
+
+        if (x === 0) {
+          ctx.moveTo(x, y);
+        } else {
+          ctx.lineTo(x, y);
+        }
+      }
+
+      ctx.stroke();
+    }
+
+    /* ===== NOTE FREQUENCY CALCULATOR ===== */
+    function updateFrequency() {
+      var selector = document.getElementById('note-selector');
+      if (!selector) return;
+
+      var frequency = parseFloat(selector.value);
+
+      document.getElementById('note-frequency').textContent = frequency.toFixed(2);
+      document.getElementById('note-current').textContent = frequency.toFixed(2) + ' Hz';
+      document.getElementById('note-lower').textContent = (frequency / 2).toFixed(2) + ' Hz';
+      document.getElementById('note-higher').textContent = (frequency * 2).toFixed(2) + ' Hz';
+    }
+
+    /* ===== ROOM REVERB SIMULATOR ===== */
+    window.selectRoom = function(roomType, btn) {
+      // Update button states
+      document.querySelectorAll('#room-concert, #room-bathroom, #room-outdoors, #room-closet').forEach(function(b) {
+        b.classList.remove('selected');
+        b.style.background = '';
+        b.style.borderColor = '';
+      });
+      btn.classList.add('selected');
+      btn.style.background = 'rgba(79, 195, 247, 0.2)';
+      btn.style.borderColor = 'var(--accent-cyan)';
+
+      var display = document.getElementById('room-display');
+      var feedback = document.getElementById('room-feedback');
+
+      var roomData = {
+        concert: {
+          title: 'Concert Hall',
+          icon: '🎭',
+          color: '#b388ff',
+          reverbTime: '2.0 seconds',
+          description: 'Large space with curved walls and careful acoustic design',
+          characteristics: [
+            '<strong>High Reflection:</strong> Hard walls bounce sound efficiently',
+            '<strong>Long Reverb:</strong> Sound lingers for 2+ seconds',
+            '<strong>Even Distribution:</strong> Curved surfaces spread sound to all seats',
+            '<strong>Warm Sound:</strong> Mix of reflections creates rich, full tone'
+          ],
+          wavePattern: 'Multiple overlapping echoes create sustained sound'
+        },
+        bathroom: {
+          title: 'Bathroom',
+          icon: '🚿',
+          color: '#4fc3f7',
+          reverbTime: '1.0 seconds',
+          description: 'Small room with hard, reflective surfaces (tile, porcelain)',
+          characteristics: [
+            '<strong>Very High Reflection:</strong> Nearly all sound bounces back',
+            '<strong>Short Flutter:</strong> Fast, repetitive echoes',
+            '<strong>Bright Sound:</strong> High frequencies emphasize more',
+            '<strong>Standing Waves:</strong> Certain frequencies resonate loudly'
+          ],
+          wavePattern: 'Rapid, bright echoes with metallic quality'
+        },
+        outdoors: {
+          title: 'Outdoors',
+          icon: '🌳',
+          color: '#69f0ae',
+          reverbTime: '0.0 seconds',
+          description: 'Open space with no walls to reflect sound',
+          characteristics: [
+            '<strong>No Reflection:</strong> Sound waves travel away and don\'t return',
+            '<strong>No Reverb:</strong> Sound dies immediately',
+            '<strong>Natural Absorption:</strong> Air, grass, trees absorb sound',
+            '<strong>Dry Sound:</strong> Flat, lifeless tone without reflections'
+          ],
+          wavePattern: 'Sound disperses quickly with no echo'
+        },
+        closet: {
+          title: 'Closet',
+          icon: '👕',
+          color: '#ffab40',
+          reverbTime: '0.1 seconds',
+          description: 'Small space filled with soft, absorbent materials (clothes)',
+          characteristics: [
+            '<strong>High Absorption:</strong> Fabrics soak up sound energy',
+            '<strong>Minimal Reverb:</strong> Almost no echo',
+            '<strong>Muffled Sound:</strong> High frequencies absorbed most',
+            '<strong>Dead Acoustics:</strong> Great for recording, bad for music'
+          ],
+          wavePattern: 'Sound immediately dampened by soft materials'
+        }
+      };
+
+      var room = roomData[roomType];
+
+      display.innerHTML = '<div style="text-align: center;">' +
+        '<div style="font-size: 3rem; margin-bottom: 8px;">' + room.icon + '</div>' +
+        '<div style="font-size: 1.6rem; font-weight: 700; color: ' + room.color + '; margin-bottom: 6px;">' + room.title + '</div>' +
+        '<div style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 16px;">' + room.description + '</div>' +
+        '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: left; max-width: 600px; margin: 0 auto 16px;">' +
+        room.characteristics.map(function(c) {
+          return '<div style="font-size: 0.95rem; line-height: 1.5; color: var(--text-primary);">• ' + c + '</div>';
+        }).join('') +
+        '</div>' +
+        '<div style="padding: 12px 20px; background: rgba(' +
+        (roomType === 'concert' ? '179, 136, 255' : roomType === 'bathroom' ? '79, 195, 247' : roomType === 'outdoors' ? '105, 240, 174' : '255, 171, 64') +
+        ', 0.1); border: 1px solid rgba(' +
+        (roomType === 'concert' ? '179, 136, 255' : roomType === 'bathroom' ? '79, 195, 247' : roomType === 'outdoors' ? '105, 240, 174' : '255, 171, 64') +
+        ', 0.3); border-radius: 8px;">' +
+        '<strong>Reverb Time:</strong> ' + room.reverbTime + '<br>' +
+        '<strong>Wave Behavior:</strong> ' + room.wavePattern +
+        '</div>' +
+        '</div>';
+
+      feedback.innerHTML = '<strong style="color: ' + room.color + ';">Did you know?</strong> ' +
+        (roomType === 'concert' ? 'The best concert halls take decades to design and cost millions. Every surface is calculated for perfect sound!' :
+         roomType === 'bathroom' ? 'Singing in the shower sounds great because the reverb makes your voice sound fuller and richer!' :
+         roomType === 'outdoors' ? 'Outdoor concerts need powerful speakers because there\'s no room to help amplify the sound naturally.' :
+         'Recording studios use "dead rooms" like closets for clean vocal recordings without unwanted echoes.');
+      feedback.style.display = 'block';
+      feedback.style.background = 'rgba(' +
+        (roomType === 'concert' ? '179, 136, 255' : roomType === 'bathroom' ? '79, 195, 247' : roomType === 'outdoors' ? '105, 240, 174' : '255, 171, 64') +
+        ', 0.08)';
+      feedback.style.border = '2px solid rgba(' +
+        (roomType === 'concert' ? '179, 136, 255' : roomType === 'bathroom' ? '79, 195, 247' : roomType === 'outdoors' ? '105, 240, 174' : '255, 171, 64') +
+        ', 0.3)';
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+
+      /* ---- Initialize widgets when slides are entered ---- */
+      document.addEventListener('slidechanged', function(e) {
+        // Start instrument matcher game
+        if (e.detail.title === 'Instruments') {
+          startInstrumentGame();
+        }
+
+        // Draw waveforms for comparison
+        if (e.detail.title === 'Timbre') {
+          setTimeout(function() {
+            drawWaveform('waveform-piano', 'piano', '#4fc3f7');
+            drawWaveform('waveform-guitar', 'guitar', '#69f0ae');
+            drawWaveform('waveform-flute', 'flute', '#ffab40');
+          }, 100);
+        }
+
+        // Initialize note frequency calculator
+        if (e.detail.title === 'Note Frequency') {
+          updateFrequency();
+        }
+      });
+
+      /* ---- Note Frequency Calculator listener ---- */
+      var noteSelector = document.getElementById('note-selector');
+      if (noteSelector) {
+        noteSelector.addEventListener('change', updateFrequency);
+      }
+
+      /* ---- Initialize instrument simulation on slide enter ---- */
+      var instrumentSim = null;
+
+      document.addEventListener('slidechanged', function(e) {
+        if (e.detail.title === 'Instrument Lab' && !instrumentSim) {
+          instrumentSim = new InstrumentsSim('instruments-canvas');
+        }
+      });
+
+      /* ---- String Length slider ---- */
+      var lengthSlider = document.getElementById('length-slider');
+      var lengthValue = document.getElementById('length-value');
+      if (lengthSlider) {
+        lengthSlider.addEventListener('input', function() {
+          var val = parseInt(lengthSlider.value) / 100;
+          if (val < 0.33) lengthValue.textContent = 'Short';
+          else if (val < 0.66) lengthValue.textContent = 'Medium';
+          else lengthValue.textContent = 'Long';
+          if (instrumentSim) instrumentSim.setStringLength(val);
+        });
+      }
+
+      /* ---- String Tension slider ---- */
+      var tensionSlider = document.getElementById('tension-slider');
+      var tensionValue = document.getElementById('tension-value');
+      if (tensionSlider) {
+        tensionSlider.addEventListener('input', function() {
+          var val = parseInt(tensionSlider.value) / 100;
+          if (val < 0.33) tensionValue.textContent = 'Loose';
+          else if (val < 0.66) tensionValue.textContent = 'Medium';
+          else tensionValue.textContent = 'Tight';
+          if (instrumentSim) instrumentSim.setStringTension(val);
+        });
+      }
+
+      /* ---- String Thickness buttons ---- */
+      document.querySelectorAll('.thickness-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.thickness-btn').forEach(function(b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          if (instrumentSim) instrumentSim.setStringThickness(parseInt(btn.dataset.thickness));
+        });
+      });
+
+      /* ---- Wave Type buttons ---- */
+      document.querySelectorAll('.wave-type-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.wave-type-btn').forEach(function(b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          if (instrumentSim) instrumentSim.setWaveType(btn.dataset.wave);
+        });
+      });
+
+      /* ---- Pluck button ---- */
+      var pluckBtn = document.getElementById('pluck-btn');
+      if (pluckBtn) {
+        pluckBtn.addEventListener('click', function() {
+          if (!instrumentSim) {
+            instrumentSim = new InstrumentsSim('instruments-canvas');
+          }
+          instrumentSim.pluck();
+        });
+      }
+
+      /* ---- Cymatics pattern switcher ---- */
+      window.setCymaticsPattern = function(pattern, btn) {
+        document.querySelectorAll('.cymatics-freq-btn').forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+
+        var svg = document.getElementById('cymatics-pattern');
+        if (!svg) return;
+
+        var svgNS = 'http://www.w3.org/2000/svg';
+        svg.innerHTML = '';
+
+        if (pattern === 'low') {
+          // Simple cross pattern
+          var l1 = document.createElementNS(svgNS, 'line');
+          l1.setAttribute('x1', '110'); l1.setAttribute('y1', '10');
+          l1.setAttribute('x2', '110'); l1.setAttribute('y2', '210');
+          l1.setAttribute('stroke', '#b388ff'); l1.setAttribute('stroke-width', '2'); l1.setAttribute('opacity', '0.6');
+          svg.appendChild(l1);
+
+          var l2 = document.createElementNS(svgNS, 'line');
+          l2.setAttribute('x1', '10'); l2.setAttribute('y1', '110');
+          l2.setAttribute('x2', '210'); l2.setAttribute('y2', '110');
+          l2.setAttribute('stroke', '#b388ff'); l2.setAttribute('stroke-width', '2'); l2.setAttribute('opacity', '0.6');
+          svg.appendChild(l2);
+
+          var c = document.createElementNS(svgNS, 'circle');
+          c.setAttribute('cx', '110'); c.setAttribute('cy', '110'); c.setAttribute('r', '70');
+          c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#00e5ff');
+          c.setAttribute('stroke-width', '1.5'); c.setAttribute('opacity', '0.5');
+          svg.appendChild(c);
+        } else if (pattern === 'mid') {
+          // X pattern with diagonals and ring
+          var lines = [
+            ['110','10','110','210'],
+            ['10','110','210','110'],
+            ['30','30','190','190'],
+            ['190','30','30','190']
+          ];
+          lines.forEach(function(pts) {
+            var l = document.createElementNS(svgNS, 'line');
+            l.setAttribute('x1', pts[0]); l.setAttribute('y1', pts[1]);
+            l.setAttribute('x2', pts[2]); l.setAttribute('y2', pts[3]);
+            l.setAttribute('stroke', '#b388ff'); l.setAttribute('stroke-width', '1.5'); l.setAttribute('opacity', '0.6');
+            svg.appendChild(l);
+          });
+
+          var c1 = document.createElementNS(svgNS, 'circle');
+          c1.setAttribute('cx', '110'); c1.setAttribute('cy', '110'); c1.setAttribute('r', '55');
+          c1.setAttribute('fill', 'none'); c1.setAttribute('stroke', '#00e5ff');
+          c1.setAttribute('stroke-width', '1.5'); c1.setAttribute('opacity', '0.5');
+          svg.appendChild(c1);
+
+          var c2 = document.createElementNS(svgNS, 'circle');
+          c2.setAttribute('cx', '110'); c2.setAttribute('cy', '110'); c2.setAttribute('r', '90');
+          c2.setAttribute('fill', 'none'); c2.setAttribute('stroke', '#4fc3f7');
+          c2.setAttribute('stroke-width', '1'); c2.setAttribute('opacity', '0.35');
+          svg.appendChild(c2);
+        } else if (pattern === 'high') {
+          // Complex star pattern with multiple rings
+          for (var i = 0; i < 8; i++) {
+            var angle = (i / 8) * Math.PI * 2;
+            var x1 = 110 + Math.cos(angle) * 100;
+            var y1 = 110 + Math.sin(angle) * 100;
+            var l = document.createElementNS(svgNS, 'line');
+            l.setAttribute('x1', '110'); l.setAttribute('y1', '110');
+            l.setAttribute('x2', String(Math.round(x1))); l.setAttribute('y2', String(Math.round(y1)));
+            l.setAttribute('stroke', '#b388ff'); l.setAttribute('stroke-width', '1.2'); l.setAttribute('opacity', '0.5');
+            svg.appendChild(l);
+          }
+
+          [35, 60, 85].forEach(function(r, idx) {
+            var c = document.createElementNS(svgNS, 'circle');
+            c.setAttribute('cx', '110'); c.setAttribute('cy', '110');
+            c.setAttribute('r', String(r));
+            c.setAttribute('fill', 'none');
+            c.setAttribute('stroke', idx === 1 ? '#00e5ff' : '#4fc3f7');
+            c.setAttribute('stroke-width', idx === 1 ? '1.5' : '1');
+            c.setAttribute('opacity', String(0.5 - idx * 0.1));
+            svg.appendChild(c);
+          });
+
+          // Small petal shapes
+          for (var j = 0; j < 8; j++) {
+            var a = (j / 8) * Math.PI * 2 + Math.PI / 8;
+            var cx = 110 + Math.cos(a) * 47;
+            var cy = 110 + Math.sin(a) * 47;
+            var dot = document.createElementNS(svgNS, 'circle');
+            dot.setAttribute('cx', String(Math.round(cx)));
+            dot.setAttribute('cy', String(Math.round(cy)));
+            dot.setAttribute('r', '4');
+            dot.setAttribute('fill', 'rgba(0,229,255,0.25)');
+            svg.appendChild(dot);
+          }
+        }
+      };
+
+      /* ---- Knowledge Check (Slide 10) ---- */
+      QuizManager.createPoll(
+        'quiz-1',
+        'What is timbre?',
+        ['How loud a sound is', 'The unique quality that makes instruments sound different', 'How fast a wave moves', 'The number of waves per second'],
+        1,
+        'Timbre is the unique "color" of a sound. It comes from the shape of the sound wave, which is why a piano and guitar playing the same note sound different.'
+      );
+
+      QuizManager.createPoll(
+        'quiz-2',
+        'What happens when you shorten a guitar string?',
+        ['The pitch gets lower', 'The pitch gets higher', 'The volume increases', 'The timbre changes'],
+        1,
+        'Shorter strings vibrate faster (higher frequency), which means higher pitch. Think of how pressing a fret makes a higher note!'
+      );
+
+      QuizManager.createDiscussion(
+        'quiz-3',
+        'If you were designing a room for the best music experience, what would you think about?',
+        'Consider the shape of the room (curved vs flat walls), the materials (hard for reflection, soft for absorption), the size, where the audience sits, and how sound travels. Concert halls are carefully engineered to balance clarity, warmth, and even sound distribution!'
+      );
+    });
+  </script>
+</body>
+</html>

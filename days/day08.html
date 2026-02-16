@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 8: Sending Messages | Sound & Light Waves</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    /* ---- Slide 1: Hook ---- */
+    .hook-title {
+      font-size: 2.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #00e5ff, #b388ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 28px;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .comm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 18px;
+      max-width: 1100px;
+      margin: 0 auto 28px;
+    }
+
+    .comm-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 22px 18px;
+      text-align: center;
+      border: 2px solid rgba(255,255,255,0.06);
+      transition: var(--transition);
+    }
+
+    .comm-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(79, 195, 247, 0.3);
+    }
+
+    .comm-icon {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .comm-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 6px;
+    }
+
+    .comm-desc {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .comm-wave-type {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .comm-wave-type.light {
+      background: rgba(255, 215, 64, 0.15);
+      color: var(--accent-yellow);
+    }
+
+    .comm-wave-type.sound {
+      background: rgba(0, 229, 255, 0.15);
+      color: var(--accent-cyan);
+    }
+
+    .comm-wave-type.electrical {
+      background: rgba(179, 136, 255, 0.15);
+      color: var(--accent-purple);
+    }
+
+    .common-thread-box {
+      background: linear-gradient(135deg, rgba(105, 240, 174, 0.08), rgba(0, 229, 255, 0.08));
+      border: 2px solid var(--accent-green);
+      border-radius: var(--border-radius);
+      padding: 18px 28px;
+      max-width: 850px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .common-thread-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent-green);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .common-thread-box p {
+      font-size: 1.3rem;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    /* ---- Slide 2: Patterns ---- */
+    .patterns-intro {
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto 24px;
+    }
+
+    .patterns-intro p {
+      font-size: 1.35rem;
+      color: var(--text-secondary);
+    }
+
+    .pattern-examples {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto 24px;
+    }
+
+    .pattern-example-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 20px 24px;
+      border-left: 4px solid var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .pattern-example-card .pe-icon {
+      font-size: 2.5rem;
+      flex-shrink: 0;
+    }
+
+    .pattern-example-card .pe-text h4 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+    }
+
+    .pattern-example-card .pe-text p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* ---- Slide 3: Morse Code History ---- */
+    .morse-history {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 22px 28px;
+      max-width: 900px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border-left: 4px solid var(--accent-purple);
+    }
+
+    .morse-history-icon {
+      font-size: 2.5rem;
+      flex-shrink: 0;
+    }
+
+    .morse-history-text {
+      flex: 1;
+    }
+
+    .morse-history-text p {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .morse-example-box {
+      background: rgba(0, 0, 0, 0.3);
+      border: 2px solid rgba(0, 229, 255, 0.2);
+      border-radius: var(--border-radius);
+      padding: 18px 24px;
+      max-width: 900px;
+      margin: 0 auto 20px;
+      text-align: center;
+    }
+
+    .morse-example-label {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .morse-example-code {
+      font-size: 2.6rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      letter-spacing: 6px;
+    }
+
+    .morse-example-code .dot {
+      color: #00e5ff;
+    }
+
+    .morse-example-code .dash {
+      color: #b388ff;
+    }
+
+    .morse-dots-dashes {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .dd-card {
+      background: rgba(255,255,255,0.04);
+      border-radius: var(--border-radius);
+      padding: 16px 28px;
+      text-align: center;
+      flex: 1;
+    }
+
+    .dd-card .dd-symbol {
+      font-size: 3rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    .dd-card .dd-label {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* ---- Slide 4: Analog vs Digital ---- */
+    .signal-comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      max-width: 1100px;
+      margin: 0 auto 20px;
+    }
+
+    .signal-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 22px 24px;
+      border: 2px solid rgba(255,255,255,0.06);
+    }
+
+    .signal-card.analog {
+      border-top: 4px solid var(--accent-orange);
+    }
+
+    .signal-card.digital {
+      border-top: 4px solid var(--accent-cyan);
+    }
+
+    .signal-card h3 {
+      font-size: 1.6rem;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .signal-card.analog h3 { color: var(--accent-orange); }
+    .signal-card.digital h3 { color: var(--accent-cyan); }
+
+    .signal-wave-demo {
+      display: flex;
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .signal-wave-panel {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .signal-wave-panel .wave-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .signal-wave-panel .wave-label.clean { color: var(--accent-green); }
+    .signal-wave-panel .wave-label.noisy { color: var(--accent-red); }
+
+    .signal-wave-svg {
+      width: 100%;
+      height: 60px;
+    }
+
+    .signal-detail {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin: 6px 0;
+    }
+
+    .signal-example {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    .signal-example-icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .signal-verdict {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .signal-card.analog .signal-verdict {
+      background: rgba(255, 82, 82, 0.12);
+      color: var(--accent-red);
+    }
+
+    .signal-card.digital .signal-verdict {
+      background: rgba(105, 240, 174, 0.12);
+      color: var(--accent-green);
+    }
+
+    .signal-key-insight {
+      background: linear-gradient(135deg, rgba(105, 240, 174, 0.10), rgba(0, 229, 255, 0.08));
+      border: 2px solid var(--accent-green);
+      border-radius: var(--border-radius);
+      padding: 16px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .signal-key-insight p {
+      font-size: 1.3rem;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    /* ---- Slide 5: Morse Simulation ---- */
+    .morse-sim-layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 20px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .morse-sim-main {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 0;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .morse-input-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .morse-input {
+      flex: 1;
+      padding: 14px 20px;
+      font-size: 1.2rem;
+      font-family: var(--font-body);
+      background: rgba(0, 0, 0, 0.4);
+      border: 2px solid rgba(79, 195, 247, 0.25);
+      border-radius: var(--border-radius);
+      color: var(--text-primary);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .morse-input:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.2);
+    }
+
+    .morse-input::placeholder {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .morse-btn {
+      padding: 14px 24px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .morse-btn.encode-btn {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      color: #0a1628;
+    }
+
+    .morse-btn.encode-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(79, 195, 247, 0.4);
+    }
+
+    .morse-btn.play-btn {
+      background: linear-gradient(135deg, #69f0ae, #00e5ff);
+      color: #0a1628;
+    }
+
+    .morse-btn.play-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(105, 240, 174, 0.4);
+    }
+
+    .morse-btn.play-btn.playing {
+      background: linear-gradient(135deg, #ff5252, #ff80ab);
+      color: #fff;
+      animation: pulse 1.5s ease infinite;
+    }
+
+    .morse-btn.secret-btn {
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+      color: #fff;
+    }
+
+    .morse-btn.secret-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(179, 136, 255, 0.4);
+    }
+
+    .morse-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    .morse-output-display {
+      background: rgba(0, 0, 0, 0.35);
+      border: 2px solid rgba(79, 195, 247, 0.15);
+      border-radius: var(--border-radius);
+      padding: 14px 20px;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .morse-output-char {
+      font-family: var(--font-mono);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .morse-output-char.dot-char { color: #00e5ff; }
+    .morse-output-char.dash-char { color: #b388ff; }
+    .morse-output-char.space-char {
+      width: 24px;
+      display: inline-block;
+    }
+    .morse-output-char.separator {
+      color: rgba(255, 255, 255, 0.2);
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+    }
+
+    .morse-output-char.highlight {
+      background: rgba(105, 240, 174, 0.25);
+      color: #69f0ae;
+    }
+
+    .morse-canvas-wrapper {
+      flex: 1;
+      position: relative;
+      min-height: 180px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: var(--border-radius);
+      border: 2px solid rgba(79, 195, 247, 0.1);
+      overflow: hidden;
+    }
+
+    .morse-canvas-wrapper canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+    }
+
+    .morse-action-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .morse-decode-display {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-height: 40px;
+    }
+
+    .morse-decoded-letter {
+      font-size: 1.6rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+      font-family: var(--font-mono);
+    }
+
+    .morse-decoded-letter.revealed {
+      color: #69f0ae;
+      background: rgba(105, 240, 174, 0.12);
+    }
+
+    .morse-decoded-letter.space-letter {
+      width: 16px;
+      background: transparent;
+    }
+
+    /* Morse reference chart sidebar */
+    .morse-ref-panel {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 14px;
+      border: 1px solid rgba(255,255,255,0.06);
+      overflow-y: auto;
+      max-height: 100%;
+    }
+
+    .morse-ref-panel h3 {
+      font-size: 1.1rem;
+      color: var(--accent-cyan);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .morse-ref-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+
+    .morse-ref-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .morse-ref-item:hover {
+      background: rgba(79, 195, 247, 0.08);
+    }
+
+    .morse-ref-letter {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      width: 20px;
+    }
+
+    .morse-ref-code {
+      font-size: 0.85rem;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      letter-spacing: 2px;
+    }
+
+    /* Secret message panel */
+    .secret-panel {
+      background: linear-gradient(135deg, rgba(179, 136, 255, 0.08), rgba(255, 128, 171, 0.08));
+      border: 2px solid var(--accent-purple);
+      border-radius: var(--border-radius);
+      padding: 16px 20px;
+      text-align: center;
+      display: none;
+    }
+
+    .secret-panel.visible {
+      display: block;
+    }
+
+    .secret-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent-purple);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .secret-morse {
+      font-size: 2rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+    }
+
+    .secret-reveal-btn {
+      padding: 10px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: 2px solid var(--accent-purple);
+      background: rgba(179, 136, 255, 0.15);
+      color: var(--accent-purple);
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: var(--font-body);
+    }
+
+    .secret-reveal-btn:hover {
+      background: rgba(179, 136, 255, 0.3);
+    }
+
+    .secret-answer {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent-green);
+      margin-top: 8px;
+      display: none;
+    }
+
+    .secret-answer.visible {
+      display: block;
+      animation: fadeSlideIn 0.4s ease;
+    }
+
+    /* ---- Slide 6: Flashlight Challenge ---- */
+    .flashlight-intro {
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto 20px;
+    }
+
+    .flashlight-intro p {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+    }
+
+    .flashlight-word {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .flashlight-word .fw-label {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-purple);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .flashlight-word .fw-word {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 12px;
+    }
+
+    .flashlight-cards {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto 24px;
+    }
+
+    .fl-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 24px 32px;
+      text-align: center;
+      border: 2px solid rgba(255,255,255,0.08);
+      min-width: 160px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .fl-card:hover {
+      border-color: var(--accent-cyan);
+      background: var(--bg-card-hover);
+    }
+
+    .fl-card .fl-letter {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+
+    .fl-card .fl-morse {
+      font-size: 1.8rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      letter-spacing: 6px;
+      margin-bottom: 8px;
+    }
+
+    .fl-card .fl-morse .dot { color: #00e5ff; }
+    .fl-card .fl-morse .dash { color: #b388ff; }
+
+    .fl-card .fl-pattern {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .flashlight-tip {
+      background: linear-gradient(135deg, rgba(255, 215, 64, 0.08), rgba(255, 171, 64, 0.08));
+      border: 2px solid var(--accent-yellow);
+      border-radius: var(--border-radius);
+      padding: 16px 24px;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .flashlight-tip p {
+      font-size: 1.15rem;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    /* ---- Slide 7: Signal Quality Interactive ---- */
+    .noise-demo-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .noise-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .noise-slider-row label {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent-orange);
+      white-space: nowrap;
+    }
+
+    .noise-slider-row input[type="range"] {
+      flex: 1;
+      height: 8px;
+      -webkit-appearance: none;
+      background: linear-gradient(90deg, var(--accent-green), var(--accent-orange), var(--accent-red));
+      border-radius: 4px;
+      outline: none;
+    }
+
+    .noise-slider-row input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: white;
+      border: 3px solid var(--accent-orange);
+      cursor: pointer;
+    }
+
+    .noise-slider-row .noise-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+      min-width: 50px;
+      text-align: right;
+    }
+
+    .noise-canvases {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      width: 100%;
+      max-width: 1100px;
+      height: 160px;
+      min-height: 140px;
+      max-height: 180px;
+    }
+
+    .noise-canvas-panel {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: var(--border-radius);
+      border: 2px solid rgba(255,255,255,0.08);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .noise-canvas-panel h4 {
+      text-align: center;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .noise-canvas-panel.analog-panel h4 { color: var(--accent-orange); }
+    .noise-canvas-panel.digital-panel h4 { color: var(--accent-cyan); }
+
+    .noise-canvas-panel canvas {
+      width: 100%;
+      flex: 1;
+      min-height: 80px;
+      border-radius: 8px;
+    }
+
+    .noise-canvas-panel .panel-verdict {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    .noise-canvas-panel.analog-panel .panel-verdict {
+      color: var(--accent-red);
+      background: rgba(255, 82, 82, 0.1);
+    }
+
+    .noise-canvas-panel.digital-panel .panel-verdict {
+      color: var(--accent-green);
+      background: rgba(105, 240, 174, 0.1);
+    }
+
+    /* ---- Slide 8: Modern Communication ---- */
+    .modern-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      max-width: 1100px;
+      margin: 0 auto 20px;
+    }
+
+    .modern-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 20px 16px;
+      text-align: center;
+      border: 2px solid rgba(255,255,255,0.06);
+      cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .modern-card:hover {
+      border-color: var(--accent-cyan);
+      background: var(--bg-card-hover);
+    }
+
+    .modern-card .mc-icon {
+      font-size: 2.8rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .modern-card .mc-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+    }
+
+    .modern-card .mc-wave-type {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+      margin-bottom: 8px;
+    }
+
+    .modern-card .mc-detail {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s ease, opacity 0.3s ease, margin-top 0.3s ease;
+    }
+
+    .modern-card.revealed .mc-detail {
+      max-height: 200px;
+      opacity: 1;
+      margin-top: 8px;
+    }
+
+    .modern-card .mc-tap-hint {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.25);
+      margin-top: 8px;
+      transition: opacity 0.3s ease;
+    }
+
+    .modern-card.revealed .mc-tap-hint {
+      opacity: 0;
+    }
+
+    /* ---- Slide 9: Hands-On Activity ---- */
+    .activity-intro {
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto 20px;
+    }
+
+    .activity-intro p {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+    }
+
+    .symbol-legend {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      max-width: 800px;
+      margin: 0 auto 24px;
+    }
+
+    .symbol-item {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 18px 28px;
+      text-align: center;
+      border: 2px solid rgba(255,255,255,0.08);
+      flex: 1;
+    }
+
+    .symbol-item .si-visual {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .symbol-item .si-visual.short { color: var(--accent-cyan); }
+    .symbol-item .si-visual.long { color: var(--accent-purple); }
+    .symbol-item .si-visual.pause { color: var(--accent-orange); }
+
+    .symbol-item .si-label {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+    }
+
+    .activity-table-wrapper {
+      max-width: 700px;
+      margin: 0 auto 20px;
+    }
+
+    .activity-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+    }
+
+    .activity-table th {
+      background: rgba(79, 195, 247, 0.15);
+      padding: 14px 20px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      font-size: 1.15rem;
+    }
+
+    .activity-table td {
+      padding: 12px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      background: var(--bg-card);
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .activity-table td:first-child {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--accent-cyan);
+    }
+
+    .activity-table td:nth-child(2) {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      letter-spacing: 4px;
+      color: var(--text-secondary);
+    }
+
+    .activity-discussion {
+      background: linear-gradient(135deg, rgba(105, 240, 174, 0.08), rgba(0, 229, 255, 0.08));
+      border: 2px solid var(--accent-green);
+      border-radius: var(--border-radius);
+      padding: 16px 24px;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .activity-discussion p {
+      font-size: 1.15rem;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    /* ---- Slide 10: Knowledge Check ---- */
+    .quiz-section {
+      margin-bottom: 24px;
+    }
+
+    .quiz-section-number {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    /* ---- Interactive Widgets ---- */
+    .inline-widget {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 20px 24px;
+      border: 2px solid rgba(79, 195, 247, 0.15);
+      transition: var(--transition);
+    }
+
+    .inline-widget:hover {
+      border-color: rgba(79, 195, 247, 0.3);
+      background: var(--bg-card-hover);
+    }
+
+    .widget-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .widget-display {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .widget-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .widget-explanation {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .pattern-cell.on {
+      background: linear-gradient(135deg, #00e5ff, #69f0ae) !important;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.5);
+    }
+
+    .binary-cell {
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .binary-cell.on {
+      background: linear-gradient(135deg, #00e5ff, #69f0ae);
+      color: #0a1628;
+      box-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
+    }
+
+    .binary-cell.off {
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+      <div class="nav-left">
+        <a href="../index.html" class="nav-brand">Sound & Light Waves</a>
+        <span class="nav-day-title">Day 8: Sending Messages</span>
+      </div>
+      <div class="nav-center">
+        <span class="nav-section-indicator"></span>
+        <div class="nav-section-dots"></div>
+      </div>
+      <div class="nav-right">
+        <span class="nav-slide-title"></span>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="slides-container">
+
+        <!-- ==================== SLIDE 1: HOOK ==================== -->
+        <div class="slide slide-top" data-title="Hook">
+          <h1 class="hook-title">Before phones and internet...<br>how did people send messages FAR away?</h1>
+
+          <div class="comm-grid stagger-children">
+            <div class="comm-card animate-on-enter">
+              <span class="comm-icon">&#127785;</span>
+              <div class="comm-name">Smoke Signals</div>
+              <div class="comm-desc">Puffs of smoke visible from miles away, used by many cultures worldwide</div>
+              <span class="comm-wave-type light">Light waves</span>
+            </div>
+            <div class="comm-card animate-on-enter">
+              <span class="comm-icon">&#129345;</span>
+              <div class="comm-name">Drum Messages</div>
+              <div class="comm-desc">Rhythm patterns that carry meaning through the air over long distances</div>
+              <span class="comm-wave-type sound">Sound waves</span>
+            </div>
+            <div class="comm-card animate-on-enter">
+              <span class="comm-icon">&#9873;</span>
+              <div class="comm-name">Signal Flags</div>
+              <div class="comm-desc">Color and position patterns used by ships to communicate at sea</div>
+              <span class="comm-wave-type light">Light waves</span>
+            </div>
+            <div class="comm-card animate-on-enter">
+              <span class="comm-icon">&#9889;</span>
+              <div class="comm-name">Telegraph</div>
+              <div class="comm-desc">Electrical pulses sent through wires &mdash; the first "instant" long-distance messaging</div>
+              <span class="comm-wave-type electrical">Electrical pulses</span>
+            </div>
+          </div>
+
+          <div class="common-thread-box animate-on-enter">
+            <div class="common-thread-label">What do they ALL have in common?</div>
+            <p>They all use <strong>PATTERNS in waves</strong> to carry information!</p>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 2: PATTERNS = INFORMATION ==================== -->
+        <div class="slide slide-top" data-title="Patterns">
+          <h2>Patterns = Information</h2>
+
+          <div class="patterns-intro">
+            <p>Waves by themselves are just energy &mdash; but when we organize them into <strong>PATTERNS</strong>, they carry <strong>MEANING</strong>.</p>
+          </div>
+
+          <div class="pattern-examples stagger-children">
+            <div class="pattern-example-card animate-on-enter">
+              <span class="pe-icon">&#128276;</span>
+              <div class="pe-text">
+                <h4>Doorbell Patterns</h4>
+                <p>One ring = "someone's here." Rapid rings = "urgent!" The pattern changes the message.</p>
+              </div>
+            </div>
+            <div class="pattern-example-card animate-on-enter">
+              <span class="pe-icon">&#128663;</span>
+              <div class="pe-text">
+                <h4>Car Horn Patterns</h4>
+                <p>One short honk = "hello!" Long hold = "watch out!" Same sound, different meaning.</p>
+              </div>
+            </div>
+            <div class="pattern-example-card animate-on-enter">
+              <span class="pe-icon">&#128680;</span>
+              <div class="pe-text">
+                <h4>Sirens</h4>
+                <p>Ambulance, police, and fire trucks each have different siren patterns so you know who is coming.</p>
+              </div>
+            </div>
+            <div class="pattern-example-card animate-on-enter">
+              <span class="pe-icon">&#128246;</span>
+              <div class="pe-text">
+                <h4>Phone Vibrations</h4>
+                <p>Short buzz = text message. Long buzz-buzz = phone call. Patterns tell you what happened.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== PATTERN CREATION WIDGET ===== -->
+          <div class="inline-widget animate-on-enter" style="max-width: 900px; margin: 24px auto;">
+            <h4 class="widget-title">Create Your Own Pattern Code</h4>
+            <div class="widget-display">
+              <div style="display:flex; gap:8px; justify-content:center; margin-bottom:12px;">
+                <div class="pattern-cell" onclick="togglePattern(this)" data-index="0" style="width:40px; height:40px; background:#333; border:2px solid #00e5ff; cursor:pointer; border-radius:4px; transition:all 0.2s;"></div>
+                <div class="pattern-cell" onclick="togglePattern(this)" data-index="1" style="width:40px; height:40px; background:#333; border:2px solid #00e5ff; cursor:pointer; border-radius:4px; transition:all 0.2s;"></div>
+                <div class="pattern-cell" onclick="togglePattern(this)" data-index="2" style="width:40px; height:40px; background:#333; border:2px solid #00e5ff; cursor:pointer; border-radius:4px; transition:all 0.2s;"></div>
+                <div class="pattern-cell" onclick="togglePattern(this)" data-index="3" style="width:40px; height:40px; background:#333; border:2px solid #00e5ff; cursor:pointer; border-radius:4px; transition:all 0.2s;"></div>
+              </div>
+            </div>
+            <div class="widget-controls" style="text-align:center; margin-top:12px;">
+              <label style="font-size:1.05rem; color:var(--text-secondary); margin-right:8px;">This pattern means:</label>
+              <input type="text" id="pattern-meaning" placeholder="Enter a letter" maxlength="1" style="padding:8px 16px; font-size:1.1rem; background:rgba(0,0,0,0.4); border:2px solid rgba(79,195,247,0.25); border-radius:8px; color:var(--text-primary); outline:none; width:80px; text-align:center; text-transform:uppercase;">
+            </div>
+            <div class="widget-explanation" style="text-align:center; margin-top:12px; font-size:1.05rem; color:var(--accent-green);">
+              You just created a code! Patterns of on/off can represent any information.
+            </div>
+          </div>
+
+          <div class="key-term-box" style="max-width: 900px; margin: 0 auto;">
+            <div class="term">Information Transfer</div>
+            <div class="definition">Using patterns in waves to send messages from one place to another</div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 3: MORSE CODE STORY ==================== -->
+        <div class="slide slide-top" data-title="Morse Code">
+          <h2>The Story of Morse Code</h2>
+
+          <div class="morse-history animate-on-enter">
+            <span class="morse-history-icon">&#128225;</span>
+            <div class="morse-history-text">
+              <p><strong style="-webkit-text-fill-color: #b388ff;">Samuel Morse</strong> invented Morse code in the <strong style="-webkit-text-fill-color: #ffd740;">1830s</strong></p>
+              <p style="color: var(--text-secondary); font-size: 1.05rem;">He wanted to send messages instantly over long distances using electrical wires. His solution? Use simple ON/OFF patterns!</p>
+            </div>
+          </div>
+
+          <div class="morse-dots-dashes animate-on-enter" style="margin-bottom: 20px;">
+            <div class="dd-card">
+              <div class="dd-symbol" style="color: #00e5ff;">&middot;</div>
+              <div class="dd-label">DOT &mdash; short pulse</div>
+            </div>
+            <div class="dd-card">
+              <div class="dd-symbol" style="color: #b388ff;">&mdash;</div>
+              <div class="dd-label">DASH &mdash; long pulse</div>
+            </div>
+          </div>
+
+          <div class="morse-example-box animate-on-enter">
+            <div class="morse-example-label">Famous Example: SOS (international distress signal)</div>
+            <div class="morse-example-code">
+              <span class="dot">&middot;</span><span class="dot">&middot;</span><span class="dot">&middot;</span>
+              &nbsp;&nbsp;
+              <span class="dash">&mdash;</span><span class="dash">&mdash;</span><span class="dash">&mdash;</span>
+              &nbsp;&nbsp;
+              <span class="dot">&middot;</span><span class="dot">&middot;</span><span class="dot">&middot;</span>
+            </div>
+            <div style="font-size: 1rem; color: var(--text-secondary); margin-top: 8px;">S = 3 dots &nbsp;&middot;&nbsp; O = 3 dashes &nbsp;&middot;&nbsp; S = 3 dots</div>
+          </div>
+
+          <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+            <p style="font-size: 1.15rem; color: var(--text-secondary);">Every letter of the alphabet has its own unique dot-and-dash pattern. With just <strong style="-webkit-text-fill-color: #00e5ff;">two symbols</strong>, you can spell anything!</p>
+          </div>
+
+          <!-- ===== MORSE DECODER GAME ===== -->
+          <div class="inline-widget animate-on-enter" style="max-width: 900px; margin: 24px auto;">
+            <h4 class="widget-title">Morse Decoder Challenge</h4>
+            <div class="widget-display" style="text-align:center; padding:20px;">
+              <div style="font-size:1rem; color:var(--text-secondary); margin-bottom:12px;">Decode this message:</div>
+              <div id="morse-decoder-pattern" style="font-size:2.2rem; font-family:var(--font-mono); font-weight:700; letter-spacing:6px; margin-bottom:20px; color:#00e5ff;"></div>
+              <div class="widget-controls" style="margin-top:16px;">
+                <input type="text" id="morse-decoder-input" placeholder="Type your answer" maxlength="10" style="padding:10px 20px; font-size:1.2rem; background:rgba(0,0,0,0.4); border:2px solid rgba(79,195,247,0.25); border-radius:8px; color:var(--text-primary); outline:none; width:200px; text-align:center; text-transform:uppercase; margin-right:12px;">
+                <button id="morse-decoder-check" style="padding:10px 24px; font-size:1.1rem; font-weight:700; border:none; border-radius:8px; cursor:pointer; background:linear-gradient(135deg, var(--accent-blue), var(--accent-cyan)); color:#0a1628; transition:all 0.2s;">Check</button>
+                <button id="morse-decoder-new" style="padding:10px 24px; font-size:1.1rem; font-weight:700; border:none; border-radius:8px; cursor:pointer; background:linear-gradient(135deg, var(--accent-purple), var(--accent-pink)); color:#fff; transition:all 0.2s; margin-left:8px;">New Word</button>
+              </div>
+              <div id="morse-decoder-feedback" style="margin-top:16px; font-size:1.1rem; font-weight:700; min-height:24px;"></div>
+            </div>
+            <div class="widget-explanation" style="text-align:center; margin-top:12px; font-size:1rem; color:var(--text-secondary);">
+              <strong>Hint:</strong> &middot; = dot (short), &mdash; = dash (long). Use the space between patterns to know when one letter ends!
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 4: ANALOG vs DIGITAL ==================== -->
+        <div class="slide slide-top" data-title="Analog vs Digital">
+          <h2>Analog vs. Digital Signals</h2>
+
+          <div class="signal-comparison">
+            <!-- ANALOG -->
+            <div class="signal-card analog animate-on-enter">
+              <h3>ANALOG Signal</h3>
+              <p class="signal-detail">Smooth, <strong style="-webkit-text-fill-color: #ffab40;">continuous</strong> wave &mdash; like a vinyl record or your voice</p>
+
+              <div class="signal-wave-demo">
+                <div class="signal-wave-panel">
+                  <span class="wave-label clean">Clean</span>
+                  <svg class="signal-wave-svg" viewBox="0 0 200 60" preserveAspectRatio="none">
+                    <path d="M0,30 Q12,5 25,30 Q38,55 50,30 Q62,5 75,30 Q88,55 100,30 Q112,5 125,30 Q138,55 150,30 Q162,5 175,30 Q188,55 200,30" fill="none" stroke="#ffab40" stroke-width="2.5"/>
+                  </svg>
+                </div>
+                <div class="signal-wave-panel">
+                  <span class="wave-label noisy">With Noise</span>
+                  <svg class="signal-wave-svg" viewBox="0 0 200 60" preserveAspectRatio="none">
+                    <path d="M0,30 Q6,18 12,28 Q15,12 20,22 Q25,32 30,28 Q35,48 40,38 Q45,50 50,30 Q55,12 60,20 Q65,8 70,28 Q75,35 80,30 Q85,50 90,42 Q95,52 100,30 Q105,14 110,22 Q115,8 120,18 Q125,32 130,30 Q135,48 140,40 Q145,55 150,30 Q155,10 160,20 Q165,6 170,26 Q175,35 180,30 Q185,52 190,38 Q195,50 200,30" fill="none" stroke="#ff5252" stroke-width="2.5" opacity="0.7"/>
+                    <path d="M0,30 Q12,5 25,30 Q38,55 50,30 Q62,5 75,30 Q88,55 100,30 Q112,5 125,30 Q138,55 150,30 Q162,5 175,30 Q188,55 200,30" fill="none" stroke="#ffab40" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.4"/>
+                  </svg>
+                </div>
+              </div>
+
+              <p class="signal-detail">Hard to tell original from noise once it gets degraded!</p>
+
+              <div class="signal-example">
+                <span class="signal-example-icon">&#128251;</span>
+                <span>Vinyl records, AM/FM radio, old TV antenna</span>
+              </div>
+
+              <div class="signal-verdict">Noise permanently corrupts the signal</div>
+            </div>
+
+            <!-- DIGITAL -->
+            <div class="signal-card digital animate-on-enter">
+              <h3>DIGITAL Signal</h3>
+              <p class="signal-detail"><strong style="-webkit-text-fill-color: #00e5ff;">On/Off</strong> pulses (1s and 0s) &mdash; like a CD or a text message</p>
+
+              <div class="signal-wave-demo">
+                <div class="signal-wave-panel">
+                  <span class="wave-label clean">Clean</span>
+                  <svg class="signal-wave-svg" viewBox="0 0 200 60" preserveAspectRatio="none">
+                    <path d="M0,50 L0,10 L25,10 L25,50 L50,50 L75,50 L75,10 L100,10 L125,10 L125,50 L150,50 L150,10 L175,10 L175,50 L200,50" fill="none" stroke="#00e5ff" stroke-width="2.5"/>
+                    <text x="12" y="8" fill="rgba(255,255,255,0.4)" font-size="8" font-weight="700">1</text>
+                    <text x="37" y="58" fill="rgba(255,255,255,0.4)" font-size="8" font-weight="700">0</text>
+                    <text x="62" y="58" fill="rgba(255,255,255,0.4)" font-size="8" font-weight="700">0</text>
+                    <text x="87" y="8" fill="rgba(255,255,255,0.4)" font-size="8" font-weight="700">1</text>
+                    <text x="112" y="8" fill="rgba(255,255,255,0.4)" font-size="8" font-weight="700">1</text>
+                    <text x="137" y="58" fill="rgba(255,255,255,0.4)" font-size="8" font-weight="700">0</text>
+                    <text x="162" y="8" fill="rgba(255,255,255,0.4)" font-size="8" font-weight="700">1</text>
+                    <text x="187" y="58" fill="rgba(255,255,255,0.4)" font-size="8" font-weight="700">0</text>
+                  </svg>
+                </div>
+                <div class="signal-wave-panel">
+                  <span class="wave-label noisy">With Noise</span>
+                  <svg class="signal-wave-svg" viewBox="0 0 200 60" preserveAspectRatio="none">
+                    <path d="M0,48 L3,52 L6,46 L10,50 L12,14 L15,8 L18,16 L22,12 L25,46 L28,52 L32,48 L38,54 L42,50 L48,52 L50,48 L55,52 L60,46 L65,54 L70,48 L75,16 L78,8 L82,14 L88,12 L95,10 L100,14 L105,8 L110,12 L118,16 L122,10 L125,46 L128,52 L132,48 L138,54 L142,50 L148,46 L150,14 L155,10 L160,16 L168,8 L172,14 L175,48 L178,52 L182,46 L190,54 L195,50 L200,48" fill="none" stroke="#ff5252" stroke-width="2" opacity="0.5"/>
+                    <path d="M0,50 L0,10 L25,10 L25,50 L50,50 L75,50 L75,10 L100,10 L125,10 L125,50 L150,50 L150,10 L175,10 L175,50 L200,50" fill="none" stroke="#00e5ff" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.4"/>
+                    <text x="12" y="8" fill="rgba(105,240,174,0.6)" font-size="8" font-weight="700">1</text>
+                    <text x="37" y="58" fill="rgba(105,240,174,0.6)" font-size="8" font-weight="700">0</text>
+                    <text x="62" y="58" fill="rgba(105,240,174,0.6)" font-size="8" font-weight="700">0</text>
+                    <text x="87" y="8" fill="rgba(105,240,174,0.6)" font-size="8" font-weight="700">1</text>
+                    <text x="112" y="8" fill="rgba(105,240,174,0.6)" font-size="8" font-weight="700">1</text>
+                    <text x="137" y="58" fill="rgba(105,240,174,0.6)" font-size="8" font-weight="700">0</text>
+                    <text x="162" y="8" fill="rgba(105,240,174,0.6)" font-size="8" font-weight="700">1</text>
+                    <text x="187" y="58" fill="rgba(105,240,174,0.6)" font-size="8" font-weight="700">0</text>
+                  </svg>
+                </div>
+              </div>
+
+              <p class="signal-detail"><strong style="-webkit-text-fill-color: #69f0ae;">Very reliable</strong> &mdash; even with noise, you can still tell if a pulse is "on" or "off"!</p>
+
+              <div class="signal-example">
+                <span class="signal-example-icon">&#128241;</span>
+                <span>CDs, text messages, streaming video</span>
+              </div>
+
+              <div class="signal-verdict">Still clearly readable even with interference!</div>
+            </div>
+          </div>
+
+          <div class="signal-key-insight animate-on-enter">
+            <p><strong>Key Insight:</strong> Digital signals are MORE RELIABLE because even with interference, you can still read 1 or 0</p>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 5: MORSE CODE STATION ==================== -->
+        <div class="slide slide-top" data-title="Morse Station">
+          <h2 style="margin-bottom: 8px;">Morse Code Station</h2>
+          <p style="font-size: 1rem; color: var(--text-secondary); text-align: center; margin-bottom: 12px;">Type a message, encode it to Morse, then play it as sound and light!</p>
+
+          <!-- ===== BINARY CONVERTER WIDGET ===== -->
+          <div class="inline-widget animate-on-enter" style="max-width: 700px; margin: 0 auto 16px;">
+            <h4 class="widget-title">Binary Encoder (8-bit)</h4>
+            <div class="widget-display" style="text-align:center; padding:16px;">
+              <div class="widget-controls" style="margin-bottom:12px;">
+                <label style="font-size:1.05rem; color:var(--text-secondary); margin-right:8px;">Type a letter:</label>
+                <input type="text" id="binary-input" placeholder="A" maxlength="1" style="padding:8px 16px; font-size:1.2rem; background:rgba(0,0,0,0.4); border:2px solid rgba(79,195,247,0.25); border-radius:8px; color:var(--text-primary); outline:none; width:60px; text-align:center; text-transform:uppercase;">
+              </div>
+              <div style="font-size:0.95rem; color:var(--text-secondary); margin-bottom:8px;">8-bit Binary Code:</div>
+              <div id="binary-output" style="font-size:1.8rem; font-family:var(--font-mono); font-weight:700; letter-spacing:8px; color:#00e5ff; margin-bottom:8px;">00000000</div>
+              <div id="binary-visual" style="display:flex; gap:4px; justify-content:center; margin-top:12px;">
+                <!-- Binary cells will be generated here -->
+              </div>
+            </div>
+            <div class="widget-explanation" style="text-align:center; margin-top:8px; font-size:0.95rem; color:var(--text-secondary);">
+              In binary, each letter is represented by 8 bits (on/off values). This is how computers store text!
+            </div>
+          </div>
+
+          <div class="morse-sim-layout">
+            <div class="morse-sim-main">
+              <!-- Input row -->
+              <div class="morse-input-row">
+                <input type="text" class="morse-input" id="morse-text-input" placeholder="Type your message here..." maxlength="30" autocomplete="off">
+                <button class="morse-btn encode-btn" id="morse-encode-btn">Encode</button>
+                <button class="morse-btn play-btn" id="morse-play-btn" disabled>Play</button>
+                <button class="morse-btn secret-btn" id="morse-secret-btn">Secret Message</button>
+              </div>
+
+              <!-- Morse code output display -->
+              <div class="morse-output-display" id="morse-output"></div>
+
+              <!-- Canvas wave visualization -->
+              <div class="morse-canvas-wrapper">
+                <canvas id="morse-canvas"></canvas>
+              </div>
+
+              <!-- Decode display / action row -->
+              <div class="morse-action-row">
+                <div class="morse-decode-display" id="morse-decode-display"></div>
+              </div>
+
+              <!-- Secret message panel -->
+              <div class="secret-panel" id="secret-panel">
+                <div class="secret-label">Can you decode this secret message?</div>
+                <div class="secret-morse" id="secret-morse-display"></div>
+                <button class="secret-reveal-btn" id="secret-reveal-btn">Reveal Answer</button>
+                <div class="secret-answer" id="secret-answer-display"></div>
+              </div>
+            </div>
+
+            <!-- Reference chart sidebar -->
+            <div class="morse-ref-panel" id="morse-ref-panel">
+              <h3>Morse Code Reference</h3>
+              <div class="morse-ref-grid" id="morse-ref-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 6: FLASHLIGHT CHALLENGE ==================== -->
+        <div class="slide slide-top" data-title="Flashlight Challenge">
+          <h2>Flashlight Morse Challenge</h2>
+
+          <div class="flashlight-intro">
+            <p>Can the class decode a word sent with just a <strong style="-webkit-text-fill-color: #ffd740;">flashlight</strong>? Short flash = dot, long flash = dash!</p>
+          </div>
+
+          <div class="flashlight-word animate-on-enter">
+            <div class="fw-label">Today's Challenge Word</div>
+            <div class="fw-word" id="fl-challenge-word">HI</div>
+          </div>
+
+          <div class="flashlight-cards stagger-children" id="fl-cards-container">
+            <!-- Populated by script -->
+          </div>
+
+          <div class="flashlight-tip animate-on-enter">
+            <p><strong style="-webkit-text-fill-color: #ffd740;">Teacher Tip:</strong> Use your phone flashlight! Short tap = dot, hold for 1 second = dash. Pause between letters.</p>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 7: SIGNAL QUALITY DEEP DIVE ==================== -->
+        <div class="slide slide-top" data-title="Signal Quality">
+          <h2>Noise Test: Analog vs. Digital</h2>
+
+          <div class="noise-demo-layout">
+            <div class="noise-slider-row">
+              <label>Noise Level:</label>
+              <input type="range" id="noise-slider" min="0" max="100" value="0">
+              <span class="noise-value" id="noise-value-display">0%</span>
+            </div>
+
+            <div class="noise-canvases">
+              <div class="noise-canvas-panel analog-panel">
+                <h4>Analog Signal</h4>
+                <canvas id="noise-analog-canvas"></canvas>
+                <div class="panel-verdict" id="analog-verdict">Clean signal</div>
+              </div>
+              <div class="noise-canvas-panel digital-panel">
+                <h4>Digital Signal</h4>
+                <canvas id="noise-digital-canvas"></canvas>
+                <div class="panel-verdict" id="digital-verdict">Clean signal</div>
+              </div>
+            </div>
+
+            <div class="signal-key-insight" style="max-width: 900px;">
+              <p id="noise-insight">Drag the slider to add noise and see which signal type holds up better!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 8: MODERN COMMUNICATION ==================== -->
+        <div class="slide slide-top" data-title="Modern Waves">
+          <h2>Waves Carry Information Today</h2>
+          <p style="text-align: center; font-size: 1.15rem; color: var(--text-secondary); margin-bottom: 16px;">Click each card to learn how it uses waves!</p>
+
+          <div class="modern-grid stagger-children">
+            <div class="modern-card animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <span class="mc-icon">&#128246;</span>
+              <div class="mc-name">WiFi</div>
+              <div class="mc-wave-type">Radio Waves</div>
+              <div class="mc-detail">Your router sends data as radio waves at 2.4 or 5 GHz. Your device decodes the wave patterns back into web pages, videos, and more!</div>
+              <div class="mc-tap-hint">Click to learn more</div>
+            </div>
+            <div class="modern-card animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <span class="mc-icon">&#128241;</span>
+              <div class="mc-name">Cell Phones</div>
+              <div class="mc-wave-type">Microwaves</div>
+              <div class="mc-detail">Your voice is converted to digital data, then transmitted as microwave signals to the nearest cell tower, which relays it to your friend's phone.</div>
+              <div class="mc-tap-hint">Click to learn more</div>
+            </div>
+            <div class="modern-card animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <span class="mc-icon">&#128161;</span>
+              <div class="mc-name">Fiber Optics</div>
+              <div class="mc-wave-type">Light Pulses</div>
+              <div class="mc-detail">Tiny glass cables carry data as rapid pulses of light. Light on = 1, light off = 0. They can transmit billions of bits per second!</div>
+              <div class="mc-tap-hint">Click to learn more</div>
+            </div>
+            <div class="modern-card animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <span class="mc-icon">&#127911;</span>
+              <div class="mc-name">Bluetooth</div>
+              <div class="mc-wave-type">Radio Waves</div>
+              <div class="mc-detail">Bluetooth uses short-range radio waves (2.4 GHz) to connect your headphones, speakers, and other devices wirelessly within about 30 feet.</div>
+              <div class="mc-tap-hint">Click to learn more</div>
+            </div>
+            <div class="modern-card animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <span class="mc-icon">&#127760;</span>
+              <div class="mc-name">GPS</div>
+              <div class="mc-wave-type">Satellite Radio</div>
+              <div class="mc-detail">Satellites in space send radio wave signals with precise time stamps. Your phone compares signals from 4+ satellites to calculate your exact location!</div>
+              <div class="mc-tap-hint">Click to learn more</div>
+            </div>
+          </div>
+
+          <div class="common-thread-box animate-on-enter" style="margin-top: 16px;">
+            <div class="common-thread-label">The big idea</div>
+            <p>ALL modern communication uses <strong>wave patterns</strong> to carry <strong>digital information</strong>!</p>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 9: HANDS-ON ACTIVITY ==================== -->
+        <div class="slide slide-top" data-title="Hands-On">
+          <h2>Design Your Own Code!</h2>
+
+          <div class="activity-intro">
+            <p>Can you create a simple code using only <strong style="-webkit-text-fill-color: #00e5ff;">3 symbols</strong> to represent the first 6 letters of the alphabet?</p>
+          </div>
+
+          <div class="symbol-legend stagger-children">
+            <div class="symbol-item animate-on-enter">
+              <div class="si-visual short">&#9679;</div>
+              <div class="si-label">Short Flash</div>
+            </div>
+            <div class="symbol-item animate-on-enter">
+              <div class="si-visual long">&#9644;</div>
+              <div class="si-label">Long Flash</div>
+            </div>
+            <div class="symbol-item animate-on-enter">
+              <div class="si-visual pause">||</div>
+              <div class="si-label">Pause</div>
+            </div>
+          </div>
+
+          <div class="activity-table-wrapper animate-on-enter">
+            <table class="activity-table">
+              <thead>
+                <tr>
+                  <th>Letter</th>
+                  <th>Your Code</th>
+                  <th>Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>A</td><td>???</td><td style="color: var(--text-secondary); font-size: 0.95rem;">e.g. &#9679;</td></tr>
+                <tr><td>B</td><td>???</td><td style="color: var(--text-secondary); font-size: 0.95rem;">e.g. &#9679;&#9679;</td></tr>
+                <tr><td>C</td><td>???</td><td style="color: var(--text-secondary); font-size: 0.95rem;">e.g. &#9679;&#9644;</td></tr>
+                <tr><td>D</td><td>???</td><td style="color: var(--text-secondary); font-size: 0.95rem;">e.g. &#9644;</td></tr>
+                <tr><td>E</td><td>???</td><td style="color: var(--text-secondary); font-size: 0.95rem;">e.g. &#9644;&#9679;</td></tr>
+                <tr><td>F</td><td>???</td><td style="color: var(--text-secondary); font-size: 0.95rem;">e.g. &#9644;&#9644;</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="activity-discussion animate-on-enter">
+            <p><strong style="-webkit-text-fill-color: #69f0ae;">Discussion:</strong> What makes a good code? How do you avoid confusion between letters? Why does Morse Code use different lengths for different letters?</p>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 10: KNOWLEDGE CHECK ==================== -->
+        <div class="slide slide-top" data-title="Knowledge Check">
+          <h2>Knowledge Check</h2>
+
+          <div style="max-width: 900px; margin: 0 auto;">
+            <div class="quiz-section">
+              <div class="quiz-section-number">Question 1</div>
+              <div id="quiz-1"></div>
+            </div>
+
+            <div class="quiz-section">
+              <div class="quiz-section-number">Question 2</div>
+              <div id="quiz-2"></div>
+            </div>
+
+            <div class="quiz-section">
+              <div class="quiz-section-number">Discussion</div>
+              <div id="quiz-3"></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /slides-container -->
+    </div><!-- /main-content -->
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+      <div class="bottom-nav-section left">
+        <button class="btn btn-secondary btn-nav" id="prev-btn">&larr; Previous</button>
+      </div>
+      <div class="bottom-nav-section center">Day 8 of 10</div>
+      <div class="bottom-nav-section right">
+        <button class="btn btn-primary btn-nav" id="next-btn">Next &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Teacher Notes Toggle -->
+    <button class="teacher-notes-toggle">T</button>
+    <div class="teacher-notes-panel">
+      <h3>Teacher Notes</h3>
+
+      <div class="note-item">
+        <div class="note-timing">Timing</div>
+        Hook: ~3 min | Patterns: ~4 min | Morse Story: ~4 min | Analog vs Digital: ~5 min | Morse Sim: ~8 min | Flashlight: ~5 min | Signal Quality: ~4 min | Modern Waves: ~4 min | Hands-On: ~5 min | Quiz: ~3 min
+      </div>
+
+      <div class="note-item">
+        <div class="note-materials">Materials Needed</div>
+        Flashlights (4-5 for the Flashlight Challenge), printed Morse code chart (backup), whiteboard for the code-design activity
+      </div>
+
+      <div class="note-item">
+        <strong style="-webkit-text-fill-color: #ffd740;">Flashlight Activity:</strong> On the Flashlight Challenge slide, use your phone flashlight to signal the word letter by letter. Short flash = dot, hold 1 sec = dash. Have students try to decode in real time!
+      </div>
+
+      <div class="note-item">
+        <strong style="-webkit-text-fill-color: #ffd740;">Noise Slider Tip:</strong> The Signal Quality slide has an interactive slider. Slowly drag it right to show how analog signals degrade while digital stays readable. Great visual for why digital is more reliable.
+      </div>
+
+      <div class="note-item">
+        <strong style="-webkit-text-fill-color: #ffd740;">Code Design Activity:</strong> Have students work in pairs to design their code for letters A-F. Then have pairs trade codes and try to send each other a 3-letter word. Discuss: Which codes were easiest to read? Why?
+      </div>
+
+      <div class="note-item">
+        <strong style="-webkit-text-fill-color: #00e5ff;">Interactive Widgets:</strong> Slide 2 has a Pattern Creation widget where students click cells to create on/off patterns. Slide 3 has a Morse Decoder game to practice decoding. Slide 5 has a Binary Converter showing 8-bit encoding. All emphasize pattern-based information transfer (4-PS4-3 mastery).
+      </div>
+
+      <div class="note-item">
+        <strong style="-webkit-text-fill-color: #b388ff;">Standards Alignment:</strong> 4-PS4-3 (MASTERY) &mdash; Generate and compare solutions using patterns to transfer information. MS-PS4-3 (HIGH-LEVEL) &mdash; Digital signals are a more reliable way to encode and transmit information than analog signals.
+      </div>
+    </div>
+
+  </div><!-- /app-container -->
+
+  <script src="../js/main.js"></script>
+  <script src="../js/simulations/morse-code.js"></script>
+  <script>
+    let morseSim = null;
+
+    // ---- Lazy init Morse sim on slide change ----
+    document.addEventListener('slidechanged', function(e) {
+      if (e.detail.title === 'Morse Station' && !morseSim) {
+        morseSim = new MorseCodeSim('morse-canvas');
+
+        // Build the reference chart sidebar
+        const refGrid = document.getElementById('morse-ref-grid');
+        if (refGrid && morseSim) {
+          const chartData = morseSim.getChartData();
+          for (const item of chartData) {
+            const el = document.createElement('div');
+            el.className = 'morse-ref-item';
+            el.innerHTML = '<span class="morse-ref-letter">' + item.letter + '</span><span class="morse-ref-code">' + item.code + '</span>';
+            refGrid.appendChild(el);
+          }
+        }
+      }
+    });
+
+    // ===== PATTERN CREATION WIDGET =====
+    function togglePattern(cell) {
+      cell.classList.toggle('on');
+    }
+
+    // ===== MORSE DECODER GAME =====
+    const MORSE_DECODE_TABLE = {
+      'A': '.-',    'B': '-...',  'C': '-.-.',  'D': '-..',
+      'E': '.',     'F': '..-.',  'G': '--.',   'H': '....',
+      'I': '..',    'J': '.---',  'K': '-.-',   'L': '.-..',
+      'M': '--',    'N': '-.',    'O': '---',   'P': '.--.',
+      'Q': '--.-',  'R': '.-.',   'S': '...',   'T': '-',
+      'U': '..-',   'V': '...-',  'W': '.--',   'X': '-..-',
+      'Y': '-.--',  'Z': '--..'
+    };
+
+    const morseDecodeWords = ['CAT', 'DOG', 'HI', 'SOS', 'GO', 'YES', 'NO', 'RUN', 'FUN', 'CODE'];
+    let currentMorseWord = '';
+
+    function formatMorsePattern(word) {
+      return word.split('').map(ch => {
+        const code = MORSE_DECODE_TABLE[ch];
+        if (!code) return '';
+        return code.split('').map(s => s === '.' ? '\u00B7' : '\u2014').join('');
+      }).join('  ');
+    }
+
+    function loadNewMorseWord() {
+      const word = morseDecodeWords[Math.floor(Math.random() * morseDecodeWords.length)];
+      currentMorseWord = word;
+      const patternEl = document.getElementById('morse-decoder-pattern');
+      if (patternEl) {
+        patternEl.textContent = formatMorsePattern(word);
+      }
+      const inputEl = document.getElementById('morse-decoder-input');
+      if (inputEl) inputEl.value = '';
+      const feedbackEl = document.getElementById('morse-decoder-feedback');
+      if (feedbackEl) feedbackEl.textContent = '';
+    }
+
+    function checkMorseAnswer() {
+      const inputEl = document.getElementById('morse-decoder-input');
+      const feedbackEl = document.getElementById('morse-decoder-feedback');
+      if (!inputEl || !feedbackEl) return;
+
+      const answer = inputEl.value.trim().toUpperCase();
+      if (answer === currentMorseWord) {
+        feedbackEl.textContent = 'Correct! You decoded it!';
+        feedbackEl.style.color = 'var(--accent-green)';
+      } else {
+        feedbackEl.textContent = 'Not quite. Try again!';
+        feedbackEl.style.color = 'var(--accent-red)';
+      }
+    }
+
+    // ===== BINARY CONVERTER =====
+    function updateBinary(char) {
+      const outputEl = document.getElementById('binary-output');
+      const visualEl = document.getElementById('binary-visual');
+      if (!outputEl || !visualEl) return;
+
+      if (!char || char.length === 0) {
+        outputEl.textContent = '00000000';
+        visualEl.innerHTML = '';
+        for (let i = 0; i < 8; i++) {
+          const cell = document.createElement('div');
+          cell.className = 'binary-cell off';
+          cell.textContent = '0';
+          visualEl.appendChild(cell);
+        }
+        return;
+      }
+
+      const code = char.toUpperCase().charCodeAt(0);
+      const binary = code.toString(2).padStart(8, '0');
+      outputEl.textContent = binary;
+
+      visualEl.innerHTML = '';
+      for (let i = 0; i < 8; i++) {
+        const bit = binary[i];
+        const cell = document.createElement('div');
+        cell.className = 'binary-cell ' + (bit === '1' ? 'on' : 'off');
+        cell.textContent = bit;
+        visualEl.appendChild(cell);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+
+      // Initialize Morse Decoder Game
+      loadNewMorseWord();
+
+      const morseDecoderCheck = document.getElementById('morse-decoder-check');
+      if (morseDecoderCheck) {
+        morseDecoderCheck.addEventListener('click', checkMorseAnswer);
+      }
+
+      const morseDecoderNew = document.getElementById('morse-decoder-new');
+      if (morseDecoderNew) {
+        morseDecoderNew.addEventListener('click', loadNewMorseWord);
+      }
+
+      const morseDecoderInput = document.getElementById('morse-decoder-input');
+      if (morseDecoderInput) {
+        morseDecoderInput.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            checkMorseAnswer();
+          }
+        });
+      }
+
+      // Initialize Binary Converter
+      updateBinary('');
+
+      const binaryInput = document.getElementById('binary-input');
+      if (binaryInput) {
+        binaryInput.addEventListener('input', function() {
+          const char = this.value.slice(0, 1);
+          this.value = char;
+          updateBinary(char);
+        });
+      }
+
+      // ===== MORSE CODE STATION WIRING =====
+      const textInput = document.getElementById('morse-text-input');
+      const encodeBtn = document.getElementById('morse-encode-btn');
+      const playBtn = document.getElementById('morse-play-btn');
+      const secretBtn = document.getElementById('morse-secret-btn');
+      const morseOutput = document.getElementById('morse-output');
+      const decodeDisplay = document.getElementById('morse-decode-display');
+      const secretPanel = document.getElementById('secret-panel');
+      const secretMorseDisplay = document.getElementById('secret-morse-display');
+      const secretRevealBtn = document.getElementById('secret-reveal-btn');
+      const secretAnswerDisplay = document.getElementById('secret-answer-display');
+
+      function renderMorseOutput(morseLetters, highlightIdx) {
+        if (!morseOutput) return;
+        morseOutput.innerHTML = '';
+        for (let i = 0; i < morseLetters.length; i++) {
+          const item = morseLetters[i];
+          if (item.letter === ' ') {
+            const spacer = document.createElement('span');
+            spacer.className = 'morse-output-char space-char';
+            morseOutput.appendChild(spacer);
+            continue;
+          }
+          for (let j = 0; j < item.morse.length; j++) {
+            const sym = item.morse[j];
+            const span = document.createElement('span');
+            if (sym === '.') {
+              span.className = 'morse-output-char dot-char';
+              span.textContent = '\u00B7';
+            } else if (sym === '-') {
+              span.className = 'morse-output-char dash-char';
+              span.textContent = '\u2014';
+            }
+            if (i === highlightIdx) {
+              span.classList.add('highlight');
+            }
+            morseOutput.appendChild(span);
+          }
+          if (i < morseLetters.length - 1 && morseLetters[i + 1].letter !== ' ') {
+            const sep = document.createElement('span');
+            sep.className = 'morse-output-char separator';
+            sep.textContent = '|';
+            morseOutput.appendChild(sep);
+          }
+        }
+      }
+
+      function renderDecodeDisplay(morseLetters, revealedUpTo) {
+        if (!decodeDisplay) return;
+        decodeDisplay.innerHTML = '';
+        for (let i = 0; i < morseLetters.length; i++) {
+          const item = morseLetters[i];
+          if (item.letter === ' ') {
+            const sp = document.createElement('span');
+            sp.className = 'morse-decoded-letter space-letter';
+            decodeDisplay.appendChild(sp);
+            continue;
+          }
+          const el = document.createElement('span');
+          el.className = 'morse-decoded-letter';
+          el.textContent = item.letter;
+          if (revealedUpTo >= 0 && i <= revealedUpTo) {
+            el.classList.add('revealed');
+          }
+          decodeDisplay.appendChild(el);
+        }
+      }
+
+      function doEncode() {
+        if (!morseSim) return;
+        const text = textInput.value.trim();
+        if (!text) return;
+
+        secretPanel.classList.remove('visible');
+        secretAnswerDisplay.classList.remove('visible');
+
+        morseSim.encode(text);
+        renderMorseOutput(morseSim.morseLetters, -1);
+        renderDecodeDisplay(morseSim.morseLetters, morseSim.morseLetters.length);
+        playBtn.disabled = false;
+      }
+
+      if (encodeBtn) {
+        encodeBtn.addEventListener('click', doEncode);
+      }
+
+      if (textInput) {
+        textInput.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            doEncode();
+          }
+        });
+      }
+
+      // Play button
+      if (playBtn) {
+        playBtn.addEventListener('click', function() {
+          if (!morseSim) return;
+
+          if (morseSim.isPlaying) {
+            morseSim.stopPlayback();
+            this.textContent = 'Play';
+            this.classList.remove('playing');
+            renderMorseOutput(morseSim.morseLetters, -1);
+            renderDecodeDisplay(morseSim.morseLetters, morseSim.morseLetters.length);
+            return;
+          }
+
+          this.textContent = 'Stop';
+          this.classList.add('playing');
+          renderDecodeDisplay(morseSim.morseLetters, -1);
+          morseSim.play();
+
+          const pollInterval = setInterval(() => {
+            if (!morseSim.isPlaying) {
+              clearInterval(pollInterval);
+              playBtn.textContent = 'Play';
+              playBtn.classList.remove('playing');
+              renderMorseOutput(morseSim.morseLetters, -1);
+              renderDecodeDisplay(morseSim.morseLetters, morseSim.morseLetters.length);
+              return;
+            }
+            renderMorseOutput(morseSim.morseLetters, morseSim.highlightIndex);
+            renderDecodeDisplay(morseSim.morseLetters, morseSim.highlightIndex);
+          }, 50);
+        });
+      }
+
+      // Secret Message button
+      if (secretBtn) {
+        secretBtn.addEventListener('click', function() {
+          if (!morseSim) return;
+          const secret = morseSim.loadSecret();
+          if (!secret) return;
+
+          textInput.value = '';
+          morseOutput.innerHTML = '';
+          decodeDisplay.innerHTML = '';
+
+          secretPanel.classList.add('visible');
+          secretMorseDisplay.textContent = secret.morse;
+          secretAnswerDisplay.textContent = secret.answer;
+          secretAnswerDisplay.classList.remove('visible');
+          secretRevealBtn.style.display = 'inline-block';
+
+          playBtn.disabled = false;
+          renderMorseOutput(morseSim.morseLetters, -1);
+          renderDecodeDisplay(morseSim.morseLetters, -1);
+        });
+      }
+
+      if (secretRevealBtn) {
+        secretRevealBtn.addEventListener('click', function() {
+          if (!morseSim) return;
+          morseSim.revealSecret();
+          secretAnswerDisplay.classList.add('visible');
+          this.style.display = 'none';
+          renderDecodeDisplay(morseSim.morseLetters, morseSim.morseLetters.length);
+        });
+      }
+
+      // ===== FLASHLIGHT CHALLENGE =====
+      const MORSE_TABLE = {
+        'A': '.-',    'B': '-...',  'C': '-.-.',  'D': '-..',
+        'E': '.',     'F': '..-.',  'G': '--.',   'H': '....',
+        'I': '..',    'J': '.---',  'K': '-.-',   'L': '.-..',
+        'M': '--',    'N': '-.',    'O': '---',   'P': '.--.',
+        'Q': '--.-',  'R': '.-.',   'S': '...',   'T': '-',
+        'U': '..-',   'V': '...-',  'W': '.--',   'X': '-..-',
+        'Y': '-.--',  'Z': '--..'
+      };
+
+      const challengeWords = ['HI', 'SOS', 'GO', 'YES', 'NO', 'OK', 'RUN', 'FUN'];
+      const flWordEl = document.getElementById('fl-challenge-word');
+      const flContainer = document.getElementById('fl-cards-container');
+
+      function buildFlashlightCards(word) {
+        if (!flContainer) return;
+        flContainer.innerHTML = '';
+        for (const ch of word) {
+          const code = MORSE_TABLE[ch];
+          if (!code) continue;
+
+          const card = document.createElement('div');
+          card.className = 'fl-card animate-on-enter';
+
+          let morseHtml = '';
+          for (const sym of code) {
+            if (sym === '.') morseHtml += '<span class="dot">&middot;</span>';
+            else if (sym === '-') morseHtml += '<span class="dash">&mdash;</span>';
+          }
+
+          let patternText = code.split('').map(s => s === '.' ? 'short flash' : 'long flash').join(', ');
+
+          card.innerHTML =
+            '<div class="fl-letter">' + ch + '</div>' +
+            '<div class="fl-morse">' + morseHtml + '</div>' +
+            '<div class="fl-pattern">' + patternText + '</div>';
+
+          flContainer.appendChild(card);
+        }
+      }
+
+      // Pick a random challenge word
+      const initialWord = challengeWords[Math.floor(Math.random() * challengeWords.length)];
+      if (flWordEl) flWordEl.textContent = initialWord;
+      buildFlashlightCards(initialWord);
+
+      // Click the word to cycle to a new one
+      if (flWordEl) {
+        flWordEl.style.cursor = 'pointer';
+        flWordEl.title = 'Click for a new word';
+        flWordEl.addEventListener('click', function() {
+          const newWord = challengeWords[Math.floor(Math.random() * challengeWords.length)];
+          this.textContent = newWord;
+          buildFlashlightCards(newWord);
+        });
+      }
+
+      // ===== SIGNAL QUALITY NOISE DEMO (Slide 7) =====
+      const noiseSlider = document.getElementById('noise-slider');
+      const noiseValueDisplay = document.getElementById('noise-value-display');
+      const analogCanvas = document.getElementById('noise-analog-canvas');
+      const digitalCanvas = document.getElementById('noise-digital-canvas');
+      const analogVerdict = document.getElementById('analog-verdict');
+      const digitalVerdict = document.getElementById('digital-verdict');
+      const noiseInsight = document.getElementById('noise-insight');
+
+      let noiseAnimFrame = null;
+      let noiseLevel = 0;
+
+      function setupNoiseCanvas(canvas) {
+        if (!canvas || !canvas.parentElement) return null;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const w = rect.width - 24; // account for panel padding
+        const h = Math.max(rect.height - 60, 100);
+        if (w < 10 || h < 10) return null;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        return { ctx, w, h };
+      }
+
+      function drawAnalogSignal(ctx, w, h, noise) {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(10, 15, 30, 0.95)';
+        ctx.fillRect(0, 0, w, h);
+
+        const centerY = h / 2;
+        const amp = h * 0.35;
+        const freq = 4;
+
+        // Draw clean signal as faint reference
+        if (noise > 0.05) {
+          ctx.beginPath();
+          ctx.strokeStyle = 'rgba(255, 171, 64, 0.2)';
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([4, 3]);
+          for (let x = 0; x <= w; x++) {
+            const y = centerY + amp * Math.sin((x / w) * Math.PI * 2 * freq);
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Draw noisy analog signal
+        ctx.beginPath();
+        ctx.strokeStyle = noise > 0.6 ? '#ff5252' : '#ffab40';
+        ctx.lineWidth = 2.5;
+        for (let x = 0; x <= w; x++) {
+          const cleanY = centerY + amp * Math.sin((x / w) * Math.PI * 2 * freq);
+          const noiseOffset = noise * amp * (Math.random() * 2 - 1);
+          const y = cleanY + noiseOffset;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      function drawDigitalSignal(ctx, w, h, noise) {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(10, 15, 30, 0.95)';
+        ctx.fillRect(0, 0, w, h);
+
+        const highY = h * 0.2;
+        const lowY = h * 0.8;
+        const pattern = [1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1];
+        const segW = w / pattern.length;
+
+        // Draw clean reference if noisy
+        if (noise > 0.05) {
+          ctx.beginPath();
+          ctx.strokeStyle = 'rgba(0, 229, 255, 0.2)';
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([4, 3]);
+          for (let i = 0; i < pattern.length; i++) {
+            const x = i * segW;
+            const y = pattern[i] ? highY : lowY;
+            if (i === 0) ctx.moveTo(x, y);
+            else {
+              const prevY = pattern[i - 1] ? highY : lowY;
+              ctx.lineTo(x, prevY);
+              ctx.lineTo(x, y);
+            }
+            ctx.lineTo(x + segW, y);
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Draw noisy digital signal
+        ctx.beginPath();
+        const isExtreme = noise > 0.85;
+        ctx.strokeStyle = isExtreme ? '#ff5252' : '#00e5ff';
+        ctx.lineWidth = 2.5;
+
+        for (let i = 0; i < pattern.length; i++) {
+          const x = i * segW;
+          const baseY = pattern[i] ? highY : lowY;
+
+          // Noise wiggles the level but digital thresholding still works (until extreme)
+          const steps = Math.ceil(segW / 3);
+          for (let s = 0; s <= steps; s++) {
+            const sx = x + (s / steps) * segW;
+            const noiseOffset = noise * (h * 0.35) * (Math.random() * 2 - 1);
+            const y = baseY + noiseOffset;
+            if (i === 0 && s === 0) ctx.moveTo(sx, y);
+            else ctx.lineTo(sx, y);
+          }
+        }
+        ctx.stroke();
+
+        // Draw threshold zone
+        if (noise > 0.1) {
+          const midY = (highY + lowY) / 2;
+          ctx.beginPath();
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([6, 4]);
+          ctx.moveTo(0, midY);
+          ctx.lineTo(w, midY);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Labels
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+          ctx.font = '600 11px "Segoe UI", system-ui, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText('threshold', w - 4, midY - 4);
+        }
+
+        // Bit labels
+        if (!isExtreme) {
+          for (let i = 0; i < pattern.length; i++) {
+            const x = i * segW + segW / 2;
+            const y = pattern[i] ? highY - 8 : lowY + 16;
+            ctx.fillStyle = 'rgba(105, 240, 174, 0.5)';
+            ctx.font = '700 10px "Segoe UI", system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(pattern[i].toString(), x, y);
+          }
+        }
+      }
+
+      function updateNoiseDemo() {
+        if (!analogCanvas || !digitalCanvas) return;
+
+        const aSetup = setupNoiseCanvas(analogCanvas);
+        const dSetup = setupNoiseCanvas(digitalCanvas);
+        if (!aSetup || !dSetup) return;
+
+        drawAnalogSignal(aSetup.ctx, aSetup.w, aSetup.h, noiseLevel / 100);
+        drawDigitalSignal(dSetup.ctx, dSetup.w, dSetup.h, noiseLevel / 100);
+
+        // Update verdicts
+        if (noiseLevel === 0) {
+          analogVerdict.textContent = 'Clean signal';
+          digitalVerdict.textContent = 'Clean signal';
+          noiseInsight.innerHTML = 'Drag the slider to add noise and see which signal type holds up better!';
+        } else if (noiseLevel < 30) {
+          analogVerdict.textContent = 'Starting to distort...';
+          digitalVerdict.textContent = 'Still perfectly readable!';
+          noiseInsight.innerHTML = 'The analog signal is already getting fuzzy, but the digital 1s and 0s are still clear.';
+        } else if (noiseLevel < 60) {
+          analogVerdict.textContent = 'Seriously distorted!';
+          digitalVerdict.textContent = 'Still readable!';
+          noiseInsight.innerHTML = '<strong>This is why digital wins!</strong> The analog signal is a mess, but digital can still be decoded.';
+        } else if (noiseLevel < 85) {
+          analogVerdict.textContent = 'Completely garbled!';
+          digitalVerdict.textContent = 'Noisy but still decodable';
+          noiseInsight.innerHTML = 'The analog signal is unrecognizable. Digital is hanging on because you only need to tell "high" from "low."';
+        } else {
+          analogVerdict.textContent = 'Total signal loss!';
+          digitalVerdict.textContent = 'Even digital struggles here';
+          noiseInsight.innerHTML = 'At extreme noise levels, even digital signals can fail &mdash; but they lasted <strong>much longer</strong> than analog!';
+        }
+      }
+
+      if (noiseSlider) {
+        noiseSlider.addEventListener('input', function() {
+          noiseLevel = parseInt(this.value);
+          noiseValueDisplay.textContent = noiseLevel + '%';
+          updateNoiseDemo();
+        });
+      }
+
+      // Redraw noise demo on slide change (after canvas is visible)
+      document.addEventListener('slidechanged', function(e) {
+        if (e.detail.title === 'Signal Quality') {
+          setTimeout(updateNoiseDemo, 100);
+        }
+      });
+
+      // Also redraw on resize
+      window.addEventListener('resize', function() {
+        clearTimeout(window._noiseResizeTimer);
+        window._noiseResizeTimer = setTimeout(updateNoiseDemo, 250);
+      });
+
+      // ===== KNOWLEDGE CHECK =====
+      QuizManager.createPoll(
+        'quiz-1',
+        'Morse code uses ___ to send information:',
+        ['Colors', 'Patterns of short and long signals', 'Magnets', 'Gravity'],
+        1,
+        'Morse code uses patterns of short pulses (dots) and long pulses (dashes) to represent letters and numbers.'
+      );
+
+      QuizManager.createPoll(
+        'quiz-2',
+        'Why are digital signals more reliable than analog signals?',
+        ['They are louder', 'They use more energy', 'You can still read 1 or 0 even with noise', 'They travel faster'],
+        2,
+        'Digital signals only need to be "on" or "off" (1 or 0). Even if noise distorts the signal, you can usually still tell which state it\'s in. Analog signals carry fine detail that gets permanently scrambled by noise.'
+      );
+
+      QuizManager.createDiscussion(
+        'quiz-3',
+        'How does your phone use waves to send a text message? Think about every step from typing to your friend reading it.',
+        'Your phone converts your text into digital signals (1s and 0s), then sends them as radio waves to a cell tower. The tower relays them through a network (possibly using fiber optic light pulses) to your friend\'s nearest cell tower, which sends radio waves to their phone. Their phone decodes the 1s and 0s back into text!'
+      );
+
+    }); // end DOMContentLoaded
+  </script>
+</body>
+</html>

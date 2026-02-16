@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.nextgenscience.org)",
+      "WebFetch(domain:www.sde.idaho.gov)",
+      "WebFetch(domain:thewonderofscience.com)",
+      "WebFetch(domain:sde.idaho.gov)",
+      "WebFetch(domain:manoa.hawaii.edu)",
+      "WebFetch(domain:static.nsta.org)",
+      "WebFetch(domain:www.ixl.com)",
+      "Bash(wc:*)",
+      "Bash(ls:*)",
+      "Read(//c/Users/Noah/Documents/Rhyan/SoundLight/**)",
+      "Bash(grep:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}

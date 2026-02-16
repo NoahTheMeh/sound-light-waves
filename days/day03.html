@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 3: Sound Waves | Sound &amp; Light</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    /* ===== Day 3 Page-Specific Styles ===== */
+
+    /* --- Slide 1: Astronaut visual --- */
+    .astronaut-scene {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 48px;
+      margin: 32px 0;
+    }
+    .astronaut {
+      text-align: center;
+      animation: astronautFloat 4s ease-in-out infinite;
+    }
+    .astronaut:nth-child(3) {
+      animation-delay: -2s;
+    }
+    @keyframes astronautFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .astronaut-helmet {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1a2340, #2a3a6a);
+      border: 3px solid #4fc3f7;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 0 20px rgba(79, 195, 247, 0.2);
+    }
+    .astronaut-body {
+      width: 60px;
+      height: 70px;
+      border-radius: 40% 40% 30% 30%;
+      background: linear-gradient(180deg, #e8e8e8, #aaa);
+      position: relative;
+    }
+    .astronaut-visor {
+      width: 44px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4fc3f7, #0288d1);
+      position: absolute;
+      top: 8px;
+      left: 8px;
+    }
+    .space-divider {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .shout-text {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    .hook-answer {
+      max-width: 650px;
+      margin: 0 auto;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .hook-answer .answer-hidden {
+      font-size: 1.3rem;
+      color: var(--accent-blue);
+      padding: 18px 24px;
+    }
+    .hook-answer .answer-revealed {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.5s ease, opacity 0.4s ease;
+    }
+    .hook-answer.revealed .answer-revealed {
+      max-height: 300px;
+      opacity: 1;
+    }
+    .hook-answer.revealed .answer-hidden {
+      display: none;
+    }
+
+    /* --- Slide 2: How Sound Travels flow --- */
+    .sound-flow {
+      display: flex;
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .sound-flow .flow-card {
+      flex: 1;
+      text-align: center;
+      padding: 28px 20px;
+      position: relative;
+    }
+    .flow-card .flow-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 0 auto 14px;
+      color: #0a1628;
+    }
+    .flow-card .flow-icon {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+    }
+    .flow-card .flow-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .flow-card .flow-desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      font-size: 2rem;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    /* Vibration Animator - Follow the Vibration */
+    .vibration-animator {
+      max-width: 800px;
+      margin: 32px auto 0;
+      padding: 28px;
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      border: 2px solid rgba(255,255,255,0.08);
+    }
+    .vibration-animator h4 {
+      text-align: center;
+      color: var(--accent-blue);
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+    }
+    .vibration-steps {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .vibration-step {
+      flex: 1;
+      text-align: center;
+      padding: 16px 12px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 10px;
+      border: 2px solid transparent;
+      transition: all 0.4s ease;
+      opacity: 0.4;
+    }
+    .vibration-step.active {
+      opacity: 1;
+      border-color: var(--accent-blue);
+      background: rgba(79, 195, 247, 0.1);
+      transform: scale(1.05);
+    }
+    .vibration-step .step-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+    .vibration-step .step-label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .vibration-step.active .step-label {
+      color: var(--accent-blue);
+    }
+    .vibration-arrow {
+      font-size: 1.5rem;
+      color: var(--text-secondary);
+      opacity: 0.3;
+      transition: opacity 0.4s ease;
+    }
+    .vibration-arrow.active {
+      opacity: 1;
+      color: var(--accent-blue);
+    }
+    .vibration-controls {
+      text-align: center;
+    }
+
+    /* --- Slide 3: Vocabulary fact cards --- */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+    .vocab-fact-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 24px 18px;
+      border: 2px solid rgba(255,255,255,0.06);
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .vocab-fact-card:hover {
+      border-color: var(--accent-blue);
+    }
+    .vocab-fact-card .vfc-icon {
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+    }
+    .vocab-fact-card .vfc-term {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .vocab-fact-card .vfc-prompt {
+      font-size: 0.95rem;
+      color: var(--accent-blue);
+    }
+    .vocab-fact-card .vfc-definition {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s ease, opacity 0.3s ease;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .vocab-fact-card.revealed .vfc-definition {
+      max-height: 200px;
+      opacity: 1;
+      margin-top: 10px;
+    }
+    .vocab-fact-card.revealed .vfc-prompt {
+      display: none;
+    }
+
+    /* Audio player for vocab cards */
+    .vocab-audio-player {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .vocab-audio-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(79, 195, 247, 0.2);
+      border: 2px solid var(--accent-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+    .vocab-audio-btn:hover {
+      background: rgba(79, 195, 247, 0.3);
+      transform: scale(1.1);
+    }
+    .vocab-audio-label {
+      font-size: 0.85rem;
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    /* --- Slide 4: Wave Comparison CSS Animations --- */
+    .wave-compare-container {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 20px;
+    }
+    .wave-compare-box {
+      flex: 1;
+      border-radius: var(--border-radius);
+      padding: 24px;
+      text-align: center;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .wave-compare-box h3 {
+      margin-bottom: 16px;
+    }
+    .wave-anim-area {
+      width: 100%;
+      height: 120px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      background: rgba(0,0,0,0.3);
+      margin-bottom: 12px;
+    }
+
+    /* Transverse wave animation */
+    .transverse-particles {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      height: 100%;
+      padding: 0 20px;
+    }
+    .t-particle {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #b388ff;
+      animation: transverseMove 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes transverseMove {
+      0%, 100% { transform: translateY(0); }
+      25% { transform: translateY(-30px); }
+      75% { transform: translateY(30px); }
+    }
+
+    /* Longitudinal wave animation */
+    .longitudinal-particles {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      height: 100%;
+      padding: 0 20px;
+    }
+    .l-particle {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #4fc3f7;
+      animation: longitudinalMove 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes longitudinalMove {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-14px); }
+      75% { transform: translateX(14px); }
+    }
+
+    .wave-direction-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    /* --- Slide 6: Speed of Sound Race --- */
+    .race-container {
+      max-width: 900px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .race-track {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin: 24px 0;
+    }
+    .race-lane {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .race-label {
+      min-width: 120px;
+      text-align: right;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .race-bar-track {
+      flex: 1;
+      height: 44px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+    }
+    .race-bar {
+      height: 100%;
+      border-radius: 22px;
+      width: 0;
+      transition: width 2.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0a1628;
+      white-space: nowrap;
+    }
+    .race-speed {
+      min-width: 100px;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    /* --- Slide 6: Inline widget styles --- */
+    .inline-widget {
+      max-width: 700px;
+      margin: 32px auto 0;
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      border: 2px solid rgba(79, 195, 247, 0.3);
+      padding: 28px;
+    }
+    .widget-title {
+      text-align: center;
+      color: var(--accent-blue);
+      font-size: 1.5rem;
+      margin: 0 0 20px 0;
+    }
+    .widget-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .widget-controls label {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .widget-controls input[type="number"] {
+      width: 100px;
+      padding: 10px 14px;
+      font-size: 1.1rem;
+      background: rgba(255,255,255,0.06);
+      border: 2px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      text-align: center;
+    }
+    .widget-controls input[type="number"]:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+    .widget-controls button {
+      padding: 10px 24px;
+      font-size: 1.1rem;
+      background: var(--accent-blue);
+      color: #0a1628;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .widget-controls button:hover {
+      background: #00b8d4;
+      transform: translateY(-2px);
+    }
+    .widget-display {
+      background: rgba(0,0,0,0.3);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .widget-result {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .widget-result span {
+      color: var(--accent-green);
+      font-family: var(--font-mono);
+    }
+    .widget-result-secondary {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .widget-result-secondary span {
+      color: #ffab40;
+      font-family: var(--font-mono);
+    }
+    .widget-explanation {
+      text-align: center;
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      font-style: italic;
+      background: rgba(255,171,64,0.1);
+      padding: 14px;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent-orange);
+    }
+
+    /* --- Slide 7: Myth cards --- */
+    .myth-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .myth-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 28px 24px;
+      border: 2px solid rgba(255,82,82,0.3);
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+    }
+    .myth-card:hover {
+      border-color: var(--accent-red);
+      transform: translateY(-2px);
+    }
+    .myth-card .myth-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+    .myth-card .myth-question {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .myth-card .myth-tap {
+      font-size: 0.9rem;
+      color: var(--accent-blue);
+    }
+    .myth-card .myth-answer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.5s ease, opacity 0.4s ease;
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+    .myth-card.revealed .myth-answer {
+      max-height: 300px;
+      opacity: 1;
+      margin-top: 14px;
+    }
+    .myth-card.revealed .myth-tap {
+      display: none;
+    }
+    .myth-card.revealed {
+      border-color: var(--accent-green);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- ===== TOP NAV ===== -->
+    <nav class="top-nav">
+      <div class="nav-left">
+        <a href="../index.html" class="nav-brand">Sound &amp; Light Waves</a>
+        <span class="nav-day-title">Day 3 &mdash; Sound Waves</span>
+      </div>
+      <div class="nav-center">
+        <div class="nav-section-dots"></div>
+        <span class="nav-section-indicator"></span>
+      </div>
+      <div class="nav-right"><span class="nav-slide-title"></span></div>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+      <div class="slides-container">
+
+        <!-- ==================== SLIDE 1: HOOK ==================== -->
+        <div class="slide slide-centered" data-title="Hook">
+          <div style="max-width: 900px; width: 100%;">
+
+            <h1 class="animate-on-enter" style="font-size: 2.6rem; margin-bottom: 28px;">What would happen if you tried to shout in outer space?</h1>
+
+            <!-- Astronaut scene -->
+            <div class="astronaut-scene animate-on-enter">
+              <div class="astronaut">
+                <div class="astronaut-helmet">
+                  <div class="astronaut-body">
+                    <div class="astronaut-visor"></div>
+                  </div>
+                </div>
+                <div class="shout-text" style="color: #ff5252;">HELLO!!!</div>
+              </div>
+
+              <div class="space-divider">
+                <div style="font-size: 3.5rem; color: #ff5252; font-weight: 800;">&#10060;</div>
+                <div style="font-size: 1.15rem; color: var(--text-secondary);">No air between them!</div>
+              </div>
+
+              <div class="astronaut">
+                <div class="astronaut-helmet">
+                  <div class="astronaut-body">
+                    <div class="astronaut-visor"></div>
+                  </div>
+                </div>
+                <div class="shout-text" style="color: var(--text-secondary);">???</div>
+              </div>
+            </div>
+
+            <!-- Click-to-reveal answer -->
+            <div class="hook-answer card card-highlight animate-on-enter" style="border-left-color: #ff5252;" onclick="this.classList.toggle('revealed');">
+              <div class="answer-hidden">Click to reveal the answer</div>
+              <div class="answer-revealed">
+                <div style="font-size: 2rem; font-weight: 700; color: #ff5252; margin-bottom: 8px;">No Air = No Sound!</div>
+                <p style="font-size: 1.2rem; color: var(--text-secondary); margin: 0;">Sound waves need something to travel through. Outer space is a vacuum &mdash; there are no air particles to carry the vibrations.</p>
+              </div>
+            </div>
+
+            <!-- Discussion prompt -->
+            <div class="discussion-prompt animate-on-enter" style="margin-top: 24px; padding: 24px 32px;">
+              <div class="discussion-icon" style="font-size: 2.5rem;">&#128172;</div>
+              <div class="discussion-question" style="font-size: 1.5rem;">Why can't astronauts hear each other without radios?</div>
+              <div class="discussion-hint" style="font-size: 1.05rem;">Think about what's between them in space...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 2: HOW SOUND TRAVELS ==================== -->
+        <div class="slide slide-top" data-title="How Sound Works">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 8px;">How Sound Travels</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.15rem; margin-bottom: 16px;">Every sound follows these four steps</p>
+
+          <div class="sound-flow stagger-children">
+            <div class="flow-card card" style="border-top: 4px solid #ff5252;">
+              <div class="flow-number" style="background: #ff5252;">1</div>
+              <div class="flow-icon">&#128266;</div>
+              <div class="flow-title" style="color: #ff5252;">Object Vibrates</div>
+              <p class="flow-desc">A drum skin, guitar string, or vocal cords move rapidly back and forth.</p>
+            </div>
+
+            <div class="flow-arrow">&#10132;</div>
+
+            <div class="flow-card card" style="border-top: 4px solid #ffab40;">
+              <div class="flow-number" style="background: #ffab40;">2</div>
+              <div class="flow-icon">&#9898;&#9899;&#9898;</div>
+              <div class="flow-title" style="color: #ffab40;">Pushes Nearby Air</div>
+              <p class="flow-desc">The vibrating object pushes and pulls on air particles right next to it.</p>
+            </div>
+
+            <div class="flow-arrow">&#10132;</div>
+
+            <div class="flow-card card" style="border-top: 4px solid #69f0ae;">
+              <div class="flow-number" style="background: #69f0ae;">3</div>
+              <div class="flow-icon">&#127754;</div>
+              <div class="flow-title" style="color: #69f0ae;">Pattern Travels Outward</div>
+              <p class="flow-desc">The push-pull pattern ripples outward, carrying energy away from the source.</p>
+            </div>
+
+            <div class="flow-arrow">&#10132;</div>
+
+            <div class="flow-card card" style="border-top: 4px solid #4fc3f7;">
+              <div class="flow-number" style="background: #4fc3f7;">4</div>
+              <div class="flow-icon">&#8596;</div>
+              <div class="flow-title" style="color: #4fc3f7;">Longitudinal Wave!</div>
+              <p class="flow-desc">Particles move in the <em>same direction</em> the wave travels. That's a longitudinal wave.</p>
+            </div>
+          </div>
+
+          <div class="card card-highlight animate-on-enter" style="text-align: center; border-left-color: #ff5252; padding: 14px 24px; margin-top: 20px;">
+            <p style="font-size: 1.5rem; font-weight: 700; color: #ff5252; margin: 0;">Sound NEEDS a medium (solid, liquid, or gas) to travel through!</p>
+          </div>
+
+          <!-- Follow the Vibration Animator -->
+          <div class="vibration-animator animate-on-enter">
+            <h4>Follow the Vibration</h4>
+            <div class="vibration-steps">
+              <div class="vibration-step" id="vib-step-1">
+                <div class="step-icon">🥁</div>
+                <div class="step-label">Object Vibrates</div>
+              </div>
+              <div class="vibration-arrow" id="vib-arrow-1">→</div>
+              <div class="vibration-step" id="vib-step-2">
+                <div class="step-icon">💨</div>
+                <div class="step-label">Pushes Air</div>
+              </div>
+              <div class="vibration-arrow" id="vib-arrow-2">→</div>
+              <div class="vibration-step" id="vib-step-3">
+                <div class="step-icon">🌊</div>
+                <div class="step-label">Pattern Travels</div>
+              </div>
+              <div class="vibration-arrow" id="vib-arrow-3">→</div>
+              <div class="vibration-step" id="vib-step-4">
+                <div class="step-icon">👂</div>
+                <div class="step-label">You Hear It!</div>
+              </div>
+            </div>
+            <div class="vibration-controls">
+              <button class="btn btn-primary" id="vibration-play-btn" style="padding: 12px 32px;">Watch Sound Travel</button>
+              <button class="btn btn-secondary" id="vibration-reset-btn" style="padding: 12px 32px; display: none;">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 3: SOUND VOCABULARY ==================== -->
+        <div class="slide slide-top" data-title="Sound Vocabulary">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 8px;">Sound Vocabulary</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.15rem; margin-bottom: 24px;">Click each card to reveal the definition</p>
+
+          <div class="vocab-grid stagger-children">
+            <!-- Vibration -->
+            <div class="vocab-fact-card" onclick="this.classList.toggle('revealed');" style="border-top: 3px solid #ff5252;">
+              <div class="vfc-icon">&#128296;</div>
+              <div class="vfc-term" style="color: #ff5252;">Vibration</div>
+              <div class="vfc-prompt">Tap to reveal</div>
+              <div class="vfc-definition">
+                A rapid <strong style="color: #ffd740;">back-and-forth motion</strong>. All sounds start with something vibrating!
+                <div class="vocab-audio-player">
+                  <button class="vocab-audio-btn" onclick="playVocabSound('vibration'); event.stopPropagation();" title="Hear a vibrating sound">▶</button>
+                  <span class="vocab-audio-label">Listen</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Compression -->
+            <div class="vocab-fact-card" onclick="this.classList.toggle('revealed');" style="border-top: 3px solid #4fc3f7;">
+              <div class="vfc-icon">&#9899;&#9899;&#9899;</div>
+              <div class="vfc-term" style="color: #4fc3f7;">Compression</div>
+              <div class="vfc-prompt">Tap to reveal</div>
+              <div class="vfc-definition">
+                Where air particles are <strong style="color: #4fc3f7;">pushed together</strong>. Think of a crowd squeezing into a doorway.
+                <div class="vocab-audio-player">
+                  <button class="vocab-audio-btn" onclick="playVocabSound('compression'); event.stopPropagation();" title="Hear compression">▶</button>
+                  <span class="vocab-audio-label">Listen</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rarefaction -->
+            <div class="vocab-fact-card" onclick="this.classList.toggle('revealed');" style="border-top: 3px solid #b388ff;">
+              <div class="vfc-icon">&#9898; &nbsp; &#9898; &nbsp; &#9898;</div>
+              <div class="vfc-term" style="color: #b388ff;">Rarefaction</div>
+              <div class="vfc-prompt">Tap to reveal</div>
+              <div class="vfc-definition">
+                Where air particles are <strong style="color: #b388ff;">spread apart</strong>. The opposite of compression &mdash; like a crowd spreading out.
+                <div class="vocab-audio-player">
+                  <button class="vocab-audio-btn" onclick="playVocabSound('rarefaction'); event.stopPropagation();" title="Hear rarefaction">▶</button>
+                  <span class="vocab-audio-label">Listen</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Longitudinal Wave -->
+            <div class="vocab-fact-card" onclick="this.classList.toggle('revealed');" style="border-top: 3px solid #69f0ae;">
+              <div class="vfc-icon">&#8596;</div>
+              <div class="vfc-term" style="color: #69f0ae;">Longitudinal Wave</div>
+              <div class="vfc-prompt">Tap to reveal</div>
+              <div class="vfc-definition">
+                A wave where particles move <strong style="color: #69f0ae;">back and forth</strong> in the <em>same direction</em> the wave travels. Sound is this type!
+                <div class="vocab-audio-player">
+                  <button class="vocab-audio-btn" onclick="playVocabSound('longitudinal'); event.stopPropagation();" title="Hear a wave">▶</button>
+                  <span class="vocab-audio-label">Listen</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Medium -->
+            <div class="vocab-fact-card" onclick="this.classList.toggle('revealed');" style="border-top: 3px solid #ffab40;">
+              <div class="vfc-icon">&#127754;</div>
+              <div class="vfc-term" style="color: #ffab40;">Medium</div>
+              <div class="vfc-prompt">Tap to reveal</div>
+              <div class="vfc-definition">
+                The <strong style="color: #ffab40;">material</strong> a wave travels through. Can be a solid, liquid, or gas. No medium = no sound!
+                <div class="vocab-audio-player">
+                  <button class="vocab-audio-btn" onclick="playVocabSound('medium'); event.stopPropagation();" title="Hear different mediums">▶</button>
+                  <span class="vocab-audio-label">Listen</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 4: WAVE COMPARISON ==================== -->
+        <div class="slide slide-top" data-title="Wave Comparison">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 16px;">Transverse vs. Longitudinal Waves</h2>
+
+          <div class="wave-compare-container animate-on-enter">
+            <!-- Transverse -->
+            <div class="wave-compare-box card" style="border: 2px solid #b388ff;">
+              <h3 style="color: #b388ff;">Transverse Wave</h3>
+              <div class="wave-anim-area">
+                <div class="transverse-particles">
+                  <div class="t-particle" style="animation-delay: 0s;"></div>
+                  <div class="t-particle" style="animation-delay: -0.2s;"></div>
+                  <div class="t-particle" style="animation-delay: -0.4s;"></div>
+                  <div class="t-particle" style="animation-delay: -0.6s;"></div>
+                  <div class="t-particle" style="animation-delay: -0.8s;"></div>
+                  <div class="t-particle" style="animation-delay: -1.0s;"></div>
+                  <div class="t-particle" style="animation-delay: -1.2s;"></div>
+                  <div class="t-particle" style="animation-delay: -1.4s;"></div>
+                  <div class="t-particle" style="animation-delay: -1.6s;"></div>
+                  <div class="t-particle" style="animation-delay: -1.8s;"></div>
+                </div>
+              </div>
+              <div class="wave-direction-label">
+                <span style="color: #b388ff;">&#8594; Wave direction</span>
+                <span style="margin: 0 6px; opacity: 0.3;">|</span>
+                <span style="color: #b388ff;">&#8597; Particle motion</span>
+              </div>
+              <p style="font-size: 1.05rem; color: var(--text-secondary); margin-top: 8px;">Particles move <strong style="color: #b388ff;">up and down</strong> (perpendicular)</p>
+              <p style="font-size: 0.95rem; color: var(--text-secondary); margin: 0;">Examples: Light waves, waves on a rope</p>
+            </div>
+
+            <!-- Longitudinal -->
+            <div class="wave-compare-box card" style="border: 2px solid #4fc3f7;">
+              <h3 style="color: #4fc3f7;">Longitudinal Wave</h3>
+              <div class="wave-anim-area">
+                <div class="longitudinal-particles">
+                  <div class="l-particle" style="animation-delay: 0s;"></div>
+                  <div class="l-particle" style="animation-delay: -0.2s;"></div>
+                  <div class="l-particle" style="animation-delay: -0.4s;"></div>
+                  <div class="l-particle" style="animation-delay: -0.6s;"></div>
+                  <div class="l-particle" style="animation-delay: -0.8s;"></div>
+                  <div class="l-particle" style="animation-delay: -1.0s;"></div>
+                  <div class="l-particle" style="animation-delay: -1.2s;"></div>
+                  <div class="l-particle" style="animation-delay: -1.4s;"></div>
+                  <div class="l-particle" style="animation-delay: -1.6s;"></div>
+                  <div class="l-particle" style="animation-delay: -1.8s;"></div>
+                </div>
+              </div>
+              <div class="wave-direction-label">
+                <span style="color: #4fc3f7;">&#8594; Wave direction</span>
+                <span style="margin: 0 6px; opacity: 0.3;">|</span>
+                <span style="color: #4fc3f7;">&#8596; Particle motion</span>
+              </div>
+              <p style="font-size: 1.05rem; color: var(--text-secondary); margin-top: 8px;">Particles move <strong style="color: #4fc3f7;">back and forth</strong> (parallel)</p>
+              <p style="font-size: 0.95rem; color: var(--text-secondary); margin: 0;">Examples: <strong style="color: #ffd740;">Sound waves!</strong> Slinky push-pull</p>
+            </div>
+          </div>
+
+          <!-- Compare table -->
+          <table class="compare-table animate-on-enter" style="max-width: 900px; margin: 0 auto;">
+            <thead>
+              <tr>
+                <th style="width: 30%;">Feature</th>
+                <th style="width: 35%; color: #b388ff;">Transverse</th>
+                <th style="width: 35%; color: #4fc3f7;">Longitudinal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Particle motion</td>
+                <td>Perpendicular (side-to-side)</td>
+                <td>Parallel (back-and-forth)</td>
+              </tr>
+              <tr>
+                <td>Creates</td>
+                <td>Crests &amp; troughs</td>
+                <td>Compressions &amp; rarefactions</td>
+              </tr>
+              <tr>
+                <td>Example</td>
+                <td>Light, rope wave</td>
+                <td><strong style="color: #ffd740;">Sound</strong>, slinky</td>
+              </tr>
+              <tr>
+                <td>Needs medium?</td>
+                <td>Not always (light travels through vacuum)</td>
+                <td>Yes! Always needs a medium</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ==================== SLIDE 5: SOUND PARTICLE SIMULATOR ==================== -->
+        <div class="slide slide-top" data-title="Sound Particles">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 8px;">Sound Particle Simulator</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 12px;">Watch how air particles carry sound energy through compression and rarefaction</p>
+
+          <div class="sim-container animate-on-enter" style="flex: 1;">
+            <div class="sim-canvas-wrapper">
+              <canvas id="sound-particles-canvas"></canvas>
+            </div>
+
+            <div class="sim-controls">
+              <div style="display: flex; gap: 12px; align-items: center;">
+                <button class="btn btn-primary" id="sim-toggle-btn" style="min-width: 140px; padding: 12px 24px;">Start Wave</button>
+                <button class="btn btn-secondary" id="sim-remove-air-btn" style="padding: 12px 24px; color: #ff5252; border-color: #ff5252;">Remove the Air</button>
+                <button class="btn btn-secondary" id="sim-add-air-btn" style="padding: 12px 24px; color: #69f0ae; border-color: #69f0ae; display: none;">Add Air Back</button>
+              </div>
+
+              <div class="sim-control-group" style="min-width: 250px;">
+                <label>Wave Speed: <span class="value-display" id="speed-value">Medium</span></label>
+                <input type="range" id="sim-speed-slider" min="1" max="5" value="3" step="1">
+              </div>
+
+              <div style="display: flex; gap: 24px; align-items: center; margin-left: auto;">
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <div style="width: 16px; height: 16px; border-radius: 50%; background: #4fc3f7;"></div>
+                  <span style="font-size: 0.95rem; color: var(--text-secondary);">Air Particles</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <div style="width: 16px; height: 16px; border-radius: 4px; background: #ff5252;"></div>
+                  <span style="font-size: 0.95rem; color: var(--text-secondary);">Vibrating Source</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 6: SPEED OF SOUND ==================== -->
+        <div class="slide slide-centered" data-title="Speed of Sound">
+          <div style="max-width: 900px; width: 100%;">
+            <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 8px;">Speed of Sound Race</h2>
+            <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.15rem; margin-bottom: 28px;">Sound travels at different speeds through different materials. Which medium wins?</p>
+
+            <div class="race-container animate-on-enter">
+              <div class="race-track">
+                <!-- Air -->
+                <div class="race-lane">
+                  <div class="race-label" style="color: #4fc3f7;">Air</div>
+                  <div class="race-bar-track">
+                    <div class="race-bar" id="race-bar-air" style="background: linear-gradient(90deg, #4fc3f7, #00b8d4);">
+                      <span>343 m/s</span>
+                    </div>
+                  </div>
+                  <div class="race-speed" id="race-speed-air"></div>
+                </div>
+                <!-- Water -->
+                <div class="race-lane">
+                  <div class="race-label" style="color: #69f0ae;">Water</div>
+                  <div class="race-bar-track">
+                    <div class="race-bar" id="race-bar-water" style="background: linear-gradient(90deg, #69f0ae, #00c853);">
+                      <span>1,480 m/s</span>
+                    </div>
+                  </div>
+                  <div class="race-speed" id="race-speed-water"></div>
+                </div>
+                <!-- Steel -->
+                <div class="race-lane">
+                  <div class="race-label" style="color: #ffab40;">Steel</div>
+                  <div class="race-bar-track">
+                    <div class="race-bar" id="race-bar-steel" style="background: linear-gradient(90deg, #ffab40, #ff6d00);">
+                      <span>5,120 m/s</span>
+                    </div>
+                  </div>
+                  <div class="race-speed" id="race-speed-steel"></div>
+                </div>
+              </div>
+
+              <div style="text-align: center; margin-top: 24px;">
+                <button class="btn btn-primary" id="race-btn" style="padding: 16px 48px; font-size: 1.3rem;">Race!</button>
+                <button class="btn btn-secondary" id="race-reset-btn" style="padding: 16px 36px; font-size: 1.1rem; margin-left: 16px; display: none;">Reset</button>
+              </div>
+
+              <div id="race-result" style="text-align: center; margin-top: 20px; opacity: 0; transition: opacity 0.5s ease;">
+                <div class="card card-highlight" style="border-left-color: #ffab40; display: inline-block; padding: 16px 32px;">
+                  <p style="font-size: 1.3rem; margin: 0;"><strong style="color: #ffab40;">Denser materials</strong> carry sound faster because particles are closer together and pass vibrations more quickly!</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Speed of Sound Calculator -->
+            <div class="inline-widget animate-on-enter">
+              <h4 class="widget-title">How Far Does Sound Travel?</h4>
+              <div class="widget-controls">
+                <label>Time (seconds):</label>
+                <input type="number" id="time-sound" value="5" min="1" max="60">
+                <button onclick="calculateSoundDistance()">Calculate</button>
+              </div>
+              <div class="widget-display">
+                <div class="widget-result">Through air: <span id="air-dist">1,715 m</span></div>
+                <div class="widget-result-secondary">Through water: <span id="water-dist">7,400 m</span></div>
+                <div class="widget-result-secondary">Through steel: <span id="steel-dist">25,600 m</span></div>
+              </div>
+              <div class="widget-explanation">
+                Sound travels faster through denser materials because particles are closer together!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 7: SOUND MYTHS ==================== -->
+        <div class="slide slide-top" data-title="Sound in Movies">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 4px;">Sound Myths in Movies</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.15rem; margin-bottom: 24px;">Hollywood gets science wrong ALL the time. Can you bust these myths?</p>
+
+          <div class="myth-grid stagger-children">
+            <!-- Myth 1: Explosions in space -->
+            <div class="myth-card" onclick="this.classList.toggle('revealed');">
+              <div class="myth-icon">&#128165;</div>
+              <div class="myth-question">Can you hear explosions in space?</div>
+              <div class="myth-tap">Click to bust this myth!</div>
+              <div class="myth-answer">
+                <div style="font-size: 2rem; margin-bottom: 8px;">&#10060; NO!</div>
+                <p style="color: var(--text-secondary); margin: 0;">Space is a <strong style="color: #ff5252;">vacuum</strong>. No air particles means no sound waves can form. Those booming explosions in Star Wars? Totally fake!</p>
+              </div>
+            </div>
+
+            <!-- Myth 2: Lightsabers -->
+            <div class="myth-card" onclick="this.classList.toggle('revealed');">
+              <div class="myth-icon">&#9876;&#65039;</div>
+              <div class="myth-question">Would a lightsaber make that swoosh noise in space?</div>
+              <div class="myth-tap">Click to bust this myth!</div>
+              <div class="myth-answer">
+                <div style="font-size: 2rem; margin-bottom: 8px;">&#10060; NO!</div>
+                <p style="color: var(--text-secondary); margin: 0;">Without air, there's <strong style="color: #ff5252;">nothing to vibrate</strong>. A lightsaber fight in space would be completely silent (but still look cool).</p>
+              </div>
+            </div>
+
+            <!-- Myth 3: Screaming heard from spaceship -->
+            <div class="myth-card" onclick="this.classList.toggle('revealed');">
+              <div class="myth-icon">&#128640;</div>
+              <div class="myth-question">Could you hear someone scream from outside a spaceship?</div>
+              <div class="myth-tap">Click to bust this myth!</div>
+              <div class="myth-answer">
+                <div style="font-size: 2rem; margin-bottom: 8px;">&#10060; NO!</div>
+                <p style="color: var(--text-secondary); margin: 0;">Even if someone screamed as loud as possible, the sound waves <strong style="color: #ff5252;">stop at the vacuum</strong>. As the movie <em>Alien</em> says: "In space, no one can hear you scream."</p>
+              </div>
+            </div>
+
+            <!-- Myth 4: Spaceships making noise -->
+            <div class="myth-card" onclick="this.classList.toggle('revealed');">
+              <div class="myth-icon">&#128760;</div>
+              <div class="myth-question">Do spaceships make a "whoosh" sound as they fly past in space?</div>
+              <div class="myth-tap">Click to bust this myth!</div>
+              <div class="myth-answer">
+                <div style="font-size: 2rem; margin-bottom: 8px;">&#10060; NO!</div>
+                <p style="color: var(--text-secondary); margin: 0;">Even with engines firing, <strong style="color: #ff5252;">no medium means no sound</strong>. Real spacecraft in orbit are completely silent to outside observers!</p>
+              </div>
+            </div>
+
+            <!-- Myth 5: Megaphones in vacuum -->
+            <div class="myth-card" onclick="this.classList.toggle('revealed');">
+              <div class="myth-icon">&#128226;</div>
+              <div class="myth-question">Would a megaphone help you be heard in a vacuum?</div>
+              <div class="myth-tap">Click to bust this myth!</div>
+              <div class="myth-answer">
+                <div style="font-size: 2rem; margin-bottom: 8px;">&#10060; NO!</div>
+                <p style="color: var(--text-secondary); margin: 0;">A megaphone amplifies sound by directing air vibrations. <strong style="color: #ff5252;">No air = nothing to amplify</strong>. It's useless in a vacuum!</p>
+              </div>
+            </div>
+
+            <!-- Myth 6: Sound breaking glass (resonance intro) -->
+            <div class="myth-card" onclick="this.classList.toggle('revealed');">
+              <div class="myth-icon">&#127866;</div>
+              <div class="myth-question">Can an opera singer really shatter a glass with their voice?</div>
+              <div class="myth-tap">Click to bust this myth!</div>
+              <div class="myth-answer">
+                <div style="font-size: 2rem; margin-bottom: 8px;">&#9989; YES!</div>
+                <p style="color: var(--text-secondary); margin: 0;">This one is TRUE! When the sound frequency matches the glass's <strong style="color: #69f0ae;">natural vibration (resonance)</strong>, the vibrations build up until the glass shatters. It's rare but possible!</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card animate-on-enter" style="text-align: center; margin-top: 24px; max-width: 700px; margin-left: auto; margin-right: auto; border: 2px solid var(--accent-green); background: rgba(105, 240, 174, 0.06);">
+            <p style="font-size: 1.3rem; margin: 0; color: var(--accent-green); font-weight: 600;">The one movie that got it RIGHT: <em>Alien</em> (1979)</p>
+            <p style="font-size: 1.1rem; color: var(--text-secondary); margin: 8px 0 0 0;">"In space, no one can hear you scream." &mdash; That's real science!</p>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 8: HANDS-ON ACTIVITY ==================== -->
+        <div class="slide slide-top" data-title="Hands-On">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 8px;">Feel the Vibrations!</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.15rem; margin-bottom: 24px;">Try these activities and observe: what creates the sound?</p>
+
+          <div class="card-grid card-grid-3 stagger-children" style="max-width: 1100px; margin: 0 auto; flex: 0;">
+            <!-- Activity 1: Tuning Fork -->
+            <div class="card" style="border-top: 4px solid #4fc3f7; text-align: center; padding: 28px 24px;">
+              <div style="font-size: 3.5rem; margin-bottom: 12px;">&#127925;</div>
+              <h3 style="color: #4fc3f7; font-size: 1.5rem; margin-bottom: 10px;">Tuning Fork + Water</h3>
+              <div style="font-size: 1.1rem; color: var(--text-primary); line-height: 1.5;">
+                <p>Strike a tuning fork on your palm, then <strong style="color: #ffd740;">dip it in water</strong>.</p>
+                <p style="color: var(--text-secondary);">Watch the water splash! The fork is vibrating so fast you can barely see it &mdash; but the water proves it.</p>
+              </div>
+              <div style="margin-top: 14px; padding: 10px; background: rgba(79, 195, 247, 0.1); border-radius: 8px; font-size: 1rem; color: #4fc3f7; font-weight: 600;">
+                Look for: tiny splashes and ripples
+              </div>
+            </div>
+
+            <!-- Activity 2: Hum & Feel -->
+            <div class="card" style="border-top: 4px solid #b388ff; text-align: center; padding: 28px 24px;">
+              <div style="font-size: 3.5rem; margin-bottom: 12px;">&#127908;</div>
+              <h3 style="color: #b388ff; font-size: 1.5rem; margin-bottom: 10px;">Hum &amp; Feel</h3>
+              <div style="font-size: 1.1rem; color: var(--text-primary); line-height: 1.5;">
+                <p>Place your hand gently on your throat and <strong style="color: #ffd740;">hum a note</strong>.</p>
+                <p style="color: var(--text-secondary);">Feel the vibrations? Your vocal cords are vibrating, pushing air particles to create sound waves!</p>
+              </div>
+              <div style="margin-top: 14px; padding: 10px; background: rgba(179, 136, 255, 0.1); border-radius: 8px; font-size: 1rem; color: #b388ff; font-weight: 600;">
+                Try humming high and low &mdash; feel the difference!
+              </div>
+            </div>
+
+            <!-- Activity 3: Rubber Band Guitar -->
+            <div class="card" style="border-top: 4px solid #69f0ae; text-align: center; padding: 28px 24px;">
+              <div style="font-size: 3.5rem; margin-bottom: 12px;">&#127928;</div>
+              <h3 style="color: #69f0ae; font-size: 1.5rem; margin-bottom: 10px;">Rubber Band Guitar</h3>
+              <div style="font-size: 1.1rem; color: var(--text-primary); line-height: 1.5;">
+                <p>Stretch a rubber band over the opening of a box. <strong style="color: #ffd740;">Pluck it!</strong></p>
+                <p style="color: var(--text-secondary);">Watch the rubber band vibrate back and forth. You can SEE and HEAR the vibrations at the same time!</p>
+              </div>
+              <div style="margin-top: 14px; padding: 10px; background: rgba(105, 240, 174, 0.1); border-radius: 8px; font-size: 1rem; color: #69f0ae; font-weight: 600;">
+                Watch the blur of the vibrating band
+              </div>
+            </div>
+          </div>
+
+          <!-- Discussion -->
+          <div class="discussion-prompt animate-on-enter" style="margin-top: 28px; max-width: 700px;">
+            <div class="discussion-icon">&#128172;</div>
+            <div class="discussion-question">What do ALL of these activities have in common?</div>
+            <div class="discussion-hint">
+              <span class="reveal-trigger" onclick="this.classList.toggle('open'); this.nextElementSibling.classList.toggle('open');">Click to reveal answer</span>
+              <div class="reveal-content">
+                <div style="padding: 12px 0; font-size: 1.1rem; color: var(--text-secondary);">
+                  They all involve something <strong style="color: #ffd740;">vibrating</strong>! Every sound starts with a vibration. The vibrating object pushes air particles, creating a sound wave.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 9: KNOWLEDGE CHECK ==================== -->
+        <div class="slide slide-top" data-title="Knowledge Check">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 24px;">Knowledge Check</h2>
+
+          <div style="display: flex; gap: 24px; flex: 1; max-height: calc(100% - 80px);">
+            <!-- Polls -->
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 16px;">
+              <div id="quiz-sound-cause" class="animate-on-enter"></div>
+              <div id="quiz-sound-type" class="animate-on-enter"></div>
+            </div>
+
+            <!-- Discussion -->
+            <div style="flex: 1; display: flex; flex-direction: column;">
+              <div id="discussion-space-sound" class="animate-on-enter" style="flex: 1;"></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /slides-container -->
+    </main>
+
+    <!-- ===== BOTTOM NAV ===== -->
+    <div class="bottom-nav">
+      <div class="bottom-nav-section left">
+        <span style="color: var(--accent-purple);">MS-PS4-1</span>
+      </div>
+      <div class="bottom-nav-section center" style="display: flex; align-items: center; gap: 16px;">
+        <button class="btn btn-nav" id="prev-btn">&#9664; Back</button>
+        <span style="color: var(--text-secondary);">Day 3 of 10</span>
+        <button class="btn btn-nav" id="next-btn">Next &#9654;</button>
+      </div>
+      <div class="bottom-nav-section right">
+        <span style="color: var(--text-secondary); font-size: 0.9rem;">Press T for teacher notes</span>
+      </div>
+    </div>
+
+  </div><!-- /app-container -->
+
+  <!-- ===== TEACHER NOTES ===== -->
+  <button class="teacher-notes-toggle">T</button>
+  <div class="teacher-notes-panel">
+    <h3>Teacher Notes &mdash; Day 3</h3>
+
+    <div class="note-item">
+      <div class="note-timing">Timing Guide</div>
+      Hook: ~3 min | How Sound Travels + Animator: ~6 min | Vocabulary + Audio: ~6 min | Wave Comparison: ~5 min | Simulation: ~8 min | Speed Race + Calculator: ~6 min | Movie Myths (6 myths): ~6 min | Hands-On: ~10 min | Quiz: ~4 min
+    </div>
+
+    <div class="note-item">
+      <div class="note-materials" style="color: var(--accent-green); font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Materials Needed</div>
+      <ul style="margin: 8px 0 0 16px; font-size: 0.95rem; line-height: 1.6;">
+        <li>Tuning fork</li>
+        <li>Cup of water</li>
+        <li>Rubber bands (various sizes)</li>
+        <li>Small open box or tissue box</li>
+        <li>Optional: ruler on desk edge (twang it!)</li>
+      </ul>
+    </div>
+
+    <div class="note-item">
+      <div style="color: #ff5252; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Key Misconception</div>
+      Students may think sound travels "through" air like a ball flying across a room. <strong>Emphasize that particles vibrate IN PLACE and pass energy to their neighbors.</strong> The air doesn't travel &mdash; the energy does!
+    </div>
+
+    <div class="note-item">
+      <div style="color: #ffd740; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Demo Tip</div>
+      The tuning fork in water is the showstopper. Strike it <em>hard</em> and immediately touch the prongs to the water surface. The dramatic splash is unforgettable!
+    </div>
+
+    <div class="note-item">
+      <div style="color: #b388ff; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Simulation Tips</div>
+      <ul style="margin: 8px 0 0 16px; font-size: 0.95rem; line-height: 1.6;">
+        <li>Start the wave, let students observe compression/rarefaction zones</li>
+        <li>Then press "Remove the Air" &mdash; the wave stops! This proves sound needs a medium</li>
+        <li>Ask: "What happened? Why did the wave stop?"</li>
+        <li>Adjust speed slider to see the effect more clearly</li>
+      </ul>
+    </div>
+
+    <div class="note-item">
+      <div style="color: #ffab40; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Speed Race Slide</div>
+      Click "Race!" to animate the bars. Steel wins because its particles are packed tightly together. Great segue: "Why do you think sound moves faster through solids?"
+    </div>
+
+    <div class="note-item">
+      <div style="color: #4fc3f7; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Movie Myths Slide (6 Myths Now!)</div>
+      Students LOVE this one. Now includes 6 myths covering:
+      <ul style="margin: 8px 0 0 16px; font-size: 0.95rem; line-height: 1.6;">
+        <li>Space explosions, lightsabers, screaming - all about vacuum</li>
+        <li>Spaceships making whoosh sounds - no medium</li>
+        <li>Megaphones in vacuum - can't amplify nothing!</li>
+        <li>Opera singer breaking glass - <strong>TRUE!</strong> Great intro to resonance (preview for later lessons)</li>
+      </ul>
+    </div>
+
+    <div class="note-item">
+      <div style="color: #ffd740; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">New: Vibration Animator (Slide 2)</div>
+      Click "Watch Sound Travel" to see the 4-step sound creation process animate. Perfect visual reinforcement of the flow diagram. Great for visual learners!
+    </div>
+
+    <div class="note-item">
+      <div style="color: #4fc3f7; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">New: Vocab Audio Players (Slide 3)</div>
+      Each vocabulary card now has a "Listen" button that plays a synthesized sound example. Multi-sensory learning! Students can hear vibrations, compressions, etc.
+    </div>
+
+    <div class="note-item">
+      <div style="color: #69f0ae; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">New: Distance Calculator (Slide 6)</div>
+      After the speed race, students can calculate how far sound travels in different materials over time. Try asking: "How long would it take for sound to travel 1 km through water?"
+    </div>
+
+    <div class="note-item">
+      <div style="color: #69f0ae; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">Standards Alignment</div>
+      <ul style="margin: 8px 0 0 16px; font-size: 0.95rem; line-height: 1.6;">
+        <li><strong>4-PS4-1 (MASTERY):</strong> Wave patterns in sound - compressions/rarefactions, longitudinal motion, vibration as source</li>
+        <li><strong>MS-PS4-2 (HIGH-LEVEL):</strong> Wave properties and interactions - speed through different mediums, medium effects, resonance preview</li>
+      </ul>
+      <p style="margin: 8px 0 0 0; font-size: 0.95rem;">The new widgets provide interactive exploration of both standards: animator shows wave creation, calculator demonstrates medium effects.</p>
+    </div>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="../js/main.js"></script>
+  <script src="../js/simulations/sound-particles.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+      /* ---- Sound Particle Simulation (lazy init on slide enter) ---- */
+      let soundSim = null;
+      document.addEventListener('slidechanged', function(e) {
+        if (e.detail.title === 'Sound Particles' && !soundSim) {
+          soundSim = new SoundParticlesSim('sound-particles-canvas');
+        }
+        // Activate/deactivate based on current slide
+        if (soundSim) {
+          if (e.detail.title === 'Sound Particles') {
+            soundSim.activate();
+          } else {
+            soundSim.deactivate();
+          }
+        }
+      });
+
+      /* ---- Speed of Sound Race (Slide 6) ---- */
+      const raceBtn = document.getElementById('race-btn');
+      const raceResetBtn = document.getElementById('race-reset-btn');
+      const raceResult = document.getElementById('race-result');
+      let raceStarted = false;
+
+      if (raceBtn) {
+        raceBtn.addEventListener('click', function() {
+          if (raceStarted) return;
+          raceStarted = true;
+          raceBtn.style.display = 'none';
+          raceResetBtn.style.display = 'inline-flex';
+
+          // Max speed = 5120 m/s (steel). Bars are proportional.
+          const maxSpeed = 5120;
+          const airPct = (343 / maxSpeed) * 100;
+          const waterPct = (1480 / maxSpeed) * 100;
+          const steelPct = 100;
+
+          document.getElementById('race-bar-air').style.width = airPct + '%';
+          document.getElementById('race-bar-water').style.width = waterPct + '%';
+          document.getElementById('race-bar-steel').style.width = steelPct + '%';
+
+          // Show result after animation
+          setTimeout(function() {
+            if (raceResult) raceResult.style.opacity = '1';
+          }, 2800);
+        });
+      }
+
+      if (raceResetBtn) {
+        raceResetBtn.addEventListener('click', function() {
+          raceStarted = false;
+          raceBtn.style.display = 'inline-flex';
+          raceResetBtn.style.display = 'none';
+          document.getElementById('race-bar-air').style.width = '0';
+          document.getElementById('race-bar-water').style.width = '0';
+          document.getElementById('race-bar-steel').style.width = '0';
+          if (raceResult) raceResult.style.opacity = '0';
+        });
+      }
+
+      /* ---- Initialize Quizzes (Slide 9) ---- */
+      QuizManager.createPoll(
+        'quiz-sound-cause',
+        'Sound is caused by ___',
+        ['Light', 'Vibrations', 'Heat', 'Magnets'],
+        1,
+        'Every sound begins with something vibrating &mdash; a drum skin, a guitar string, your vocal cords!'
+      );
+
+      QuizManager.createPoll(
+        'quiz-sound-type',
+        'Sound waves are ___',
+        ['Transverse', 'Longitudinal', 'Electromagnetic', 'Invisible'],
+        1,
+        'In a sound wave, air particles move back and forth in the same direction the wave travels. That makes it a longitudinal wave!'
+      );
+
+      QuizManager.createDiscussion(
+        'discussion-space-sound',
+        'Can sound travel through outer space? Why or why not?',
+        'Space is a <strong>vacuum</strong> &mdash; there are no air particles to vibrate! Sound needs a <strong>medium</strong> like air, water, or a solid to travel through. No medium = no sound.'
+      );
+
+      /* ---- Vibration Animator (Slide 2) ---- */
+      const vibPlayBtn = document.getElementById('vibration-play-btn');
+      const vibResetBtn = document.getElementById('vibration-reset-btn');
+      let vibAnimationRunning = false;
+
+      if (vibPlayBtn) {
+        vibPlayBtn.addEventListener('click', function() {
+          if (vibAnimationRunning) return;
+          vibAnimationRunning = true;
+          vibPlayBtn.style.display = 'none';
+          vibResetBtn.style.display = 'inline-flex';
+
+          // Animate through each step
+          let currentStep = 0;
+          const steps = ['vib-step-1', 'vib-step-2', 'vib-step-3', 'vib-step-4'];
+          const arrows = ['vib-arrow-1', 'vib-arrow-2', 'vib-arrow-3'];
+
+          function animateStep() {
+            if (currentStep < steps.length) {
+              // Activate current step
+              document.getElementById(steps[currentStep]).classList.add('active');
+
+              // Activate arrow before this step
+              if (currentStep > 0) {
+                document.getElementById(arrows[currentStep - 1]).classList.add('active');
+              }
+
+              currentStep++;
+              setTimeout(animateStep, 800);
+            }
+          }
+
+          animateStep();
+        });
+      }
+
+      if (vibResetBtn) {
+        vibResetBtn.addEventListener('click', function() {
+          vibAnimationRunning = false;
+          vibPlayBtn.style.display = 'inline-flex';
+          vibResetBtn.style.display = 'none';
+
+          // Remove all active classes
+          document.querySelectorAll('.vibration-step, .vibration-arrow').forEach(el => {
+            el.classList.remove('active');
+          });
+        });
+      }
+
+    });
+
+    /* ---- Speed of Sound Calculator (Slide 6) ---- */
+    function calculateSoundDistance() {
+      var time = parseFloat(document.getElementById('time-sound').value) || 5;
+      var airSpeed = 343; // m/s
+      var waterSpeed = 1480; // m/s
+      var steelSpeed = 5120; // m/s
+
+      document.getElementById('air-dist').textContent = Math.round(airSpeed * time).toLocaleString() + ' m';
+      document.getElementById('water-dist').textContent = Math.round(waterSpeed * time).toLocaleString() + ' m';
+      document.getElementById('steel-dist').textContent = Math.round(steelSpeed * time).toLocaleString() + ' m';
+    }
+
+    /* ---- Vocabulary Audio Players (Slide 3) ---- */
+    // Using Web Audio API to generate example sounds
+    let audioContext = null;
+
+    function getAudioContext() {
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      return audioContext;
+    }
+
+    function playVocabSound(type) {
+      const ctx = getAudioContext();
+      const now = ctx.currentTime;
+
+      if (type === 'vibration') {
+        // Rapid oscillating tone
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.frequency.setValueAtTime(440, now);
+        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+
+        osc.start(now);
+        osc.stop(now + 0.5);
+      } else if (type === 'compression') {
+        // Short punch-like sound
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.frequency.setValueAtTime(220, now);
+        gain.gain.setValueAtTime(0.4, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+
+        osc.start(now);
+        osc.stop(now + 0.2);
+      } else if (type === 'rarefaction') {
+        // Fading, spreading sound
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.frequency.setValueAtTime(330, now);
+        osc.frequency.exponentialRampToValueAtTime(165, now + 0.6);
+        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
+
+        osc.start(now);
+        osc.stop(now + 0.6);
+      } else if (type === 'longitudinal') {
+        // Wave-like oscillating pattern
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.frequency.setValueAtTime(440, now);
+        gain.gain.setValueAtTime(0, now);
+
+        // Create wave pattern with gain
+        for (let i = 0; i < 3; i++) {
+          gain.gain.setValueAtTime(0.3, now + i * 0.3);
+          gain.gain.setValueAtTime(0.05, now + i * 0.3 + 0.15);
+        }
+
+        osc.start(now);
+        osc.stop(now + 1);
+      } else if (type === 'medium') {
+        // Three different tones representing different mediums
+        for (let i = 0; i < 3; i++) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          const frequencies = [330, 440, 550];
+          osc.frequency.setValueAtTime(frequencies[i], now + i * 0.4);
+          gain.gain.setValueAtTime(0.2, now + i * 0.4);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.4 + 0.3);
+
+          osc.start(now + i * 0.4);
+          osc.stop(now + i * 0.4 + 0.3);
+        }
+      }
+    }
+  </script>
+</body>
+</html>

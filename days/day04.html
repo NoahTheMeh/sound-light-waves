@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 4: Pitch & Volume | Sound & Light Waves</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    /* ---- Slide 1: Review ---- */
+    .review-title {
+      font-size: 2.6rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #00e5ff, #b388ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .fill-blank-box {
+      background: linear-gradient(135deg, rgba(79, 195, 247, 0.10), rgba(179, 136, 255, 0.10));
+      border: 2px solid rgba(79, 195, 247, 0.25);
+      border-radius: var(--border-radius);
+      padding: 28px 40px;
+      max-width: 850px;
+      margin: 0 auto 32px;
+      text-align: center;
+    }
+
+    .fill-blank-box p {
+      font-size: 1.7rem;
+      color: var(--text-primary);
+      margin: 0;
+      line-height: 1.8;
+    }
+
+    .fill-blank-box .blank {
+      display: inline-block;
+      min-width: 140px;
+      border-bottom: 3px dashed var(--accent-cyan);
+      margin: 0 4px;
+      color: transparent;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .fill-blank-box .blank.revealed {
+      color: var(--accent-cyan);
+      border-bottom-style: solid;
+    }
+
+    .review-poll-label {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent-purple);
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    /* ---- Slide 2 & 3: Pitch / Volume concept cards ---- */
+    .property-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 28px 32px;
+      border: 2px solid rgba(255,255,255,0.06);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .property-card h3 {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .property-card.pitch-card {
+      border-top: 4px solid var(--accent-cyan);
+    }
+
+    .property-card.pitch-card h3 {
+      color: var(--accent-cyan);
+    }
+
+    .property-card.volume-card {
+      border-top: 4px solid var(--accent-orange);
+    }
+
+    .property-card.volume-card h3 {
+      color: var(--accent-orange);
+    }
+
+    .wave-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 16px 0 20px;
+    }
+
+    .wave-compare-item {
+      background: rgba(0,0,0,0.25);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .wave-compare-item .wave-label {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .wave-compare-item .wave-label.high { color: var(--accent-cyan); }
+    .wave-compare-item .wave-label.low { color: var(--accent-purple); }
+    .wave-compare-item .wave-label.loud { color: var(--accent-orange); }
+    .wave-compare-item .wave-label.quiet { color: var(--accent-blue); }
+
+    .wave-diagram {
+      width: 100%;
+      height: 60px;
+    }
+
+    .example-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      margin: 8px 0;
+      padding: 6px 0;
+    }
+
+    .example-row .example-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .key-term-inline {
+      background: rgba(79, 195, 247, 0.12);
+      border: 1px solid rgba(79, 195, 247, 0.3);
+      border-radius: 8px;
+      padding: 12px 18px;
+      margin-top: 16px;
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .key-term-inline .term-label {
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    /* ---- Inline Widgets ---- */
+    .inline-widget {
+      background: rgba(0,0,0,0.3);
+      border-radius: var(--border-radius);
+      border: 2px solid rgba(0, 229, 255, 0.15);
+      padding: 20px 24px;
+      margin: 20px auto;
+      max-width: 700px;
+    }
+
+    .widget-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      text-align: center;
+      margin: 0 0 16px;
+    }
+
+    .widget-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .widget-controls label {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .widget-controls input[type="range"] {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .widget-controls span {
+      font-size: 1rem;
+      color: var(--accent-cyan);
+      font-family: 'Cascadia Code', 'Fira Code', monospace;
+      min-width: 80px;
+      text-align: center;
+    }
+
+    .widget-display {
+      margin: 16px 0;
+    }
+
+    .widget-display canvas {
+      width: 100%;
+      border-radius: 8px;
+      background: rgba(10, 15, 30, 0.95);
+    }
+
+    .widget-explanation {
+      text-align: center;
+      font-size: 1.1rem;
+      color: var(--accent-green);
+      font-weight: 600;
+      padding: 10px;
+      background: rgba(105, 240, 174, 0.08);
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+
+    .widget-compact {
+      max-width: 600px;
+    }
+
+    .widget-choices {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .widget-choice-btn {
+      padding: 12px 24px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: 2px solid rgba(0, 229, 255, 0.3);
+      border-radius: 8px;
+      cursor: pointer;
+      background: rgba(0, 229, 255, 0.1);
+      color: var(--accent-cyan);
+      transition: var(--transition);
+      font-family: var(--font-body);
+    }
+
+    .widget-choice-btn:hover {
+      background: rgba(0, 229, 255, 0.25);
+      border-color: var(--accent-cyan);
+      transform: translateY(-2px);
+    }
+
+    .widget-choice-btn.correct {
+      background: rgba(105, 240, 174, 0.2);
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+    }
+
+    .widget-choice-btn.incorrect {
+      background: rgba(255, 82, 82, 0.2);
+      border-color: #ff5252;
+      color: #ff5252;
+    }
+
+    .widget-feedback {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .widget-feedback.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .widget-feedback.correct {
+      background: rgba(105, 240, 174, 0.15);
+      border: 2px solid var(--accent-green);
+      color: var(--accent-green);
+    }
+
+    .widget-feedback.incorrect {
+      background: rgba(255, 82, 82, 0.15);
+      border: 2px solid #ff5252;
+      color: #ff5252;
+    }
+
+    /* Decibel Scale Widget */
+    .decibel-scale {
+      background: rgba(0,0,0,0.3);
+      border-radius: var(--border-radius);
+      border: 2px solid rgba(255, 171, 64, 0.2);
+      padding: 24px;
+      margin: 20px auto;
+      max-width: 800px;
+    }
+
+    .decibel-scale-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent-orange);
+      text-align: center;
+      margin: 0 0 20px;
+    }
+
+    .decibel-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 8px;
+      border-left: 4px solid transparent;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .decibel-item:hover {
+      background: rgba(255,255,255,0.06);
+      transform: translateX(4px);
+    }
+
+    .decibel-db {
+      font-size: 1.3rem;
+      font-weight: 700;
+      font-family: 'Cascadia Code', 'Fira Code', monospace;
+      min-width: 70px;
+      text-align: right;
+    }
+
+    .decibel-bar-container {
+      flex: 1;
+      height: 20px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .decibel-bar {
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.5s ease;
+    }
+
+    .decibel-label {
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      min-width: 180px;
+    }
+
+    .decibel-icon {
+      font-size: 1.4rem;
+      width: 30px;
+      text-align: center;
+    }
+
+    .energy-callout {
+      background: linear-gradient(135deg, rgba(255, 171, 64, 0.12), rgba(255, 128, 171, 0.08));
+      border: 2px solid var(--accent-orange);
+      border-radius: 8px;
+      padding: 14px 20px;
+      margin-top: 16px;
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent-orange);
+    }
+
+    /* ---- Slide 4: Tone Generator ---- */
+    .tone-sim-container {
+      background: rgba(0,0,0,0.3);
+      border-radius: var(--border-radius);
+      border: 2px solid rgba(0, 229, 255, 0.15);
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 300px;
+    }
+
+    .tone-canvas-wrapper {
+      flex: 1;
+      position: relative;
+      min-height: 220px;
+    }
+
+    .tone-canvas-wrapper canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+    }
+
+    .tone-controls {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 16px;
+    }
+
+    .tone-control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .tone-control-group label {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .tone-control-group .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tone-control-group .slider-row input[type="range"] {
+      flex: 1;
+    }
+
+    .tone-control-group .value-display {
+      font-size: 1rem;
+      color: #00e5ff;
+      font-family: 'Cascadia Code', 'Fira Code', monospace;
+      min-width: 80px;
+      text-align: right;
+    }
+
+    .tone-play-btn {
+      padding: 16px 40px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      border: none;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: var(--transition);
+      min-width: 180px;
+      text-align: center;
+    }
+
+    .tone-play-btn.stopped {
+      background: linear-gradient(135deg, #69f0ae, #00e5ff);
+      color: #0a1628;
+    }
+
+    .tone-play-btn.stopped:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(105, 240, 174, 0.4);
+    }
+
+    .tone-play-btn.playing {
+      background: linear-gradient(135deg, #ff5252, #ff80ab);
+      color: #fff;
+      animation: pulse 1.5s ease infinite;
+    }
+
+    .tone-play-btn.playing:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 82, 82, 0.4);
+    }
+
+    .tone-pitch-label {
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px 16px;
+      border-radius: 20px;
+      min-width: 120px;
+    }
+
+    .tone-pitch-label.low {
+      background: rgba(179, 136, 255, 0.2);
+      color: #b388ff;
+    }
+    .tone-pitch-label.medium {
+      background: rgba(79, 195, 247, 0.2);
+      color: #4fc3f7;
+    }
+    .tone-pitch-label.high {
+      background: rgba(255, 171, 64, 0.2);
+      color: #ffab40;
+    }
+
+    /* ---- Slide 5: Guess the Pitch ---- */
+    .pitch-challenge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto 24px;
+    }
+
+    .pitch-challenge-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid rgba(255,255,255,0.08);
+      transition: var(--transition);
+    }
+
+    .pitch-challenge-card:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 229, 255, 0.15);
+    }
+
+    .pitch-challenge-card.selected {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 20px rgba(105, 240, 174, 0.3);
+    }
+
+    .pitch-challenge-card .card-label {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .pitch-challenge-card canvas {
+      width: 100%;
+      height: 80px;
+      border-radius: 8px;
+      background: rgba(0,0,0,0.3);
+    }
+
+    .pitch-challenge-card .play-tone-btn {
+      margin-top: 12px;
+      padding: 10px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(79, 195, 247, 0.2));
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      transition: var(--transition);
+      font-family: var(--font-body);
+    }
+
+    .pitch-challenge-card .play-tone-btn:hover {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.35), rgba(79, 195, 247, 0.35));
+      transform: translateY(-1px);
+    }
+
+    .challenge-result {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      padding: 16px;
+      border-radius: var(--border-radius);
+      max-width: 600px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .challenge-result.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .challenge-result.correct {
+      background: rgba(105, 240, 174, 0.15);
+      border: 2px solid var(--accent-green);
+      color: var(--accent-green);
+    }
+
+    /* ---- Slide 6: Animal Hearing ---- */
+    .animal-hearing-container {
+      background: rgba(0,0,0,0.3);
+      border-radius: var(--border-radius);
+      border: 2px solid rgba(79, 195, 247, 0.15);
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 300px;
+    }
+
+    .animal-canvas-wrapper {
+      flex: 1;
+      position: relative;
+      min-height: 280px;
+    }
+
+    .animal-canvas-wrapper canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+    }
+
+    .animal-hearing-hint {
+      text-align: center;
+      padding-top: 12px;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 12px;
+    }
+
+    /* ---- Slide 7: Hands-On ---- */
+    .activity-title {
+      font-size: 1.5rem;
+      text-align: center;
+      margin-bottom: 20px;
+      color: var(--accent-orange);
+      font-weight: 600;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 850px;
+      margin: 0 auto 24px;
+    }
+
+    .step-list li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 1.25rem;
+      padding: 14px 20px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 10px;
+      border-left: 4px solid var(--accent-orange);
+    }
+
+    .step-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-orange), var(--accent-yellow));
+      color: #0a1628;
+      font-weight: 800;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      flex: 1;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .step-text .step-highlight {
+      font-weight: 700;
+    }
+
+    .step-text .step-result {
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .connection-box {
+      background: linear-gradient(135deg, rgba(105, 240, 174, 0.10), rgba(0, 229, 255, 0.08));
+      border: 2px solid var(--accent-green);
+      border-radius: var(--border-radius);
+      padding: 20px 28px;
+      max-width: 850px;
+      margin: 0 auto 20px;
+    }
+
+    .connection-box .connection-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent-green);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .connection-box p {
+      font-size: 1.15rem;
+      margin: 0;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    /* ---- Slide 8: Music Preview ---- */
+    .piano-visual {
+      max-width: 900px;
+      margin: 0 auto 24px;
+      background: rgba(0,0,0,0.3);
+      border-radius: var(--border-radius);
+      padding: 24px 32px;
+      border: 2px solid rgba(255,215,64,0.2);
+    }
+
+    .piano-keys {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .piano-key {
+      width: 80px;
+      background: linear-gradient(180deg, #f0f4ff 0%, #d0d8e8 100%);
+      border-radius: 0 0 8px 8px;
+      padding: 60px 6px 12px;
+      text-align: center;
+      border: 2px solid rgba(255,255,255,0.15);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .piano-key:hover {
+      background: linear-gradient(180deg, #fff 0%, #e0e8f8 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(255, 215, 64, 0.3);
+    }
+
+    .piano-key:active {
+      transform: translateY(1px);
+    }
+
+    .piano-key .key-note {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1a2340;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .piano-key .key-freq {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #4a5a7a;
+      font-family: 'Cascadia Code', 'Fira Code', monospace;
+    }
+
+    .music-insight {
+      text-align: center;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--accent-yellow);
+      padding: 14px;
+      background: rgba(255, 215, 64, 0.08);
+      border: 2px solid rgba(255, 215, 64, 0.25);
+      border-radius: var(--border-radius);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .music-teaser {
+      text-align: center;
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      background: rgba(179, 136, 255, 0.08);
+      border: 1px solid rgba(179, 136, 255, 0.2);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .music-teaser strong {
+      -webkit-text-fill-color: var(--accent-purple);
+    }
+
+    /* ---- Slide 9: Knowledge Check ---- */
+    .quiz-section {
+      margin-bottom: 24px;
+    }
+
+    .quiz-section-number {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+      <div class="nav-left">
+        <a href="../index.html" class="nav-brand">Sound &amp; Light Waves</a>
+        <span class="nav-day-title">Day 4: Pitch &amp; Volume</span>
+      </div>
+      <div class="nav-center">
+        <span class="nav-section-indicator"></span>
+        <div class="nav-section-dots"></div>
+      </div>
+      <div class="nav-right">
+        <span class="nav-slide-title"></span>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="slides-container">
+
+        <!-- ==================== SLIDE 1: QUICK REVIEW ==================== -->
+        <div class="slide slide-centered" data-title="Quick Review">
+          <h1 class="review-title">Quick Review from Yesterday</h1>
+
+          <div class="fill-blank-box animate-on-enter">
+            <p>Sound is caused by <span class="blank" onclick="this.classList.add('revealed')">vibrations</span> and needs a <span class="blank" onclick="this.classList.add('revealed')">medium</span> to travel.</p>
+          </div>
+
+          <div style="max-width: 700px; margin: 0 auto;">
+            <div class="review-poll-label animate-on-enter">Quick Poll</div>
+            <div id="review-poll" class="animate-on-enter"></div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 2: PITCH ==================== -->
+        <div class="slide slide-top" data-title="Pitch">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 16px;">What Is Pitch?</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 20px;">Pitch is how HIGH or LOW a sound is</p>
+
+          <div class="property-card pitch-card animate-on-enter">
+            <h3>Pitch = Frequency</h3>
+
+            <div class="wave-compare">
+              <div class="wave-compare-item">
+                <span class="wave-label high">High Frequency = High Pitch</span>
+                <svg class="wave-diagram" viewBox="0 0 200 60" preserveAspectRatio="none">
+                  <path d="M0,30 Q5,2 10,30 Q15,58 20,30 Q25,2 30,30 Q35,58 40,30 Q45,2 50,30 Q55,58 60,30 Q65,2 70,30 Q75,58 80,30 Q85,2 90,30 Q95,58 100,30 Q105,2 110,30 Q115,58 120,30 Q125,2 130,30 Q135,58 140,30 Q145,2 150,30 Q155,58 160,30 Q165,2 170,30 Q175,58 180,30 Q185,2 190,30 Q195,58 200,30" fill="none" stroke="#00e5ff" stroke-width="2.5"/>
+                </svg>
+                <span style="font-size: 1rem; color: var(--text-secondary);">Many waves packed together</span>
+              </div>
+              <div class="wave-compare-item">
+                <span class="wave-label low">Low Frequency = Low Pitch</span>
+                <svg class="wave-diagram" viewBox="0 0 200 60" preserveAspectRatio="none">
+                  <path d="M0,30 Q25,2 50,30 Q75,58 100,30 Q125,2 150,30 Q175,58 200,30" fill="none" stroke="#b388ff" stroke-width="2.5"/>
+                </svg>
+                <span style="font-size: 1rem; color: var(--text-secondary);">Waves spread far apart</span>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 32px; margin: 16px 0;">
+              <div style="flex: 1;">
+                <div class="example-row">
+                  <span class="example-icon">&#128038;</span>
+                  <span><strong style="-webkit-text-fill-color: #00e5ff;">High pitch:</strong> bird chirping, whistle, flute</span>
+                </div>
+              </div>
+              <div style="flex: 1;">
+                <div class="example-row">
+                  <span class="example-icon">&#129688;</span>
+                  <span><strong style="-webkit-text-fill-color: #b388ff;">Low pitch:</strong> bass drum, thunder, tuba</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="key-term-inline">
+              <span class="term-label">Frequency</span> = how many waves pass a point each second, measured in <strong style="-webkit-text-fill-color: #ffd740;">Hertz (Hz)</strong>. More Hz = higher pitch!
+            </div>
+          </div>
+
+          <div class="inline-widget animate-on-enter">
+            <h4 class="widget-title">Explore Frequency</h4>
+            <div class="widget-controls">
+              <label>Frequency:</label>
+              <input type="range" id="freq-preview-slider" min="100" max="2000" value="440" step="10">
+              <span id="freq-preview-display">440 Hz</span>
+            </div>
+            <div class="widget-display">
+              <canvas id="freq-wave-preview" width="400" height="100"></canvas>
+            </div>
+            <div class="widget-controls">
+              <button class="btn btn-primary" onclick="playFreqTone()">Play Tone</button>
+            </div>
+            <div class="widget-explanation">
+              Higher frequency = more waves per second = higher pitch!
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 3: VOLUME ==================== -->
+        <div class="slide slide-top" data-title="Volume">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 16px;">What Is Volume?</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 20px;">Volume is how LOUD or QUIET a sound is</p>
+
+          <div class="property-card volume-card animate-on-enter">
+            <h3>Volume = Amplitude</h3>
+
+            <div class="wave-compare">
+              <div class="wave-compare-item">
+                <span class="wave-label loud">High Amplitude = LOUD</span>
+                <svg class="wave-diagram" viewBox="0 0 200 60" preserveAspectRatio="none">
+                  <path d="M0,30 Q12.5,2 25,30 Q37.5,58 50,30 Q62.5,2 75,30 Q87.5,58 100,30 Q112.5,2 125,30 Q137.5,58 150,30 Q162.5,2 175,30 Q187.5,58 200,30" fill="none" stroke="#ffab40" stroke-width="2.5"/>
+                </svg>
+                <span style="font-size: 1rem; color: var(--text-secondary);">Tall waves = lots of energy</span>
+              </div>
+              <div class="wave-compare-item">
+                <span class="wave-label quiet">Low Amplitude = Quiet</span>
+                <svg class="wave-diagram" viewBox="0 0 200 60" preserveAspectRatio="none">
+                  <path d="M0,30 Q12.5,22 25,30 Q37.5,38 50,30 Q62.5,22 75,30 Q87.5,38 100,30 Q112.5,22 125,30 Q137.5,38 150,30 Q162.5,22 175,30 Q187.5,38 200,30" fill="none" stroke="#4fc3f7" stroke-width="2.5"/>
+                </svg>
+                <span style="font-size: 1rem; color: var(--text-secondary);">Short waves = less energy</span>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 32px; margin: 16px 0;">
+              <div style="flex: 1;">
+                <div class="example-row">
+                  <span class="example-icon">&#128266;</span>
+                  <span><strong style="-webkit-text-fill-color: #ffab40;">Loud:</strong> shouting, concert speaker, fire truck siren</span>
+                </div>
+              </div>
+              <div style="flex: 1;">
+                <div class="example-row">
+                  <span class="example-icon">&#128264;</span>
+                  <span><strong style="-webkit-text-fill-color: #4fc3f7;">Quiet:</strong> whispering, leaves rustling, tip-toeing</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="energy-callout">
+              More Amplitude = More Energy = LOUDER!
+            </div>
+          </div>
+
+          <div class="decibel-scale animate-on-enter">
+            <h4 class="decibel-scale-title">Decibel Reference Scale</h4>
+            <div id="decibel-items">
+              <!-- Will be populated by JavaScript -->
+            </div>
+            <div style="text-align: center; margin-top: 16px; font-size: 0.95rem; color: var(--text-secondary);">
+              Click any item to highlight it! <strong style="-webkit-text-fill-color: #ff5252;">Above 85 dB can damage hearing.</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 4: TONE GENERATOR ==================== -->
+        <div class="slide slide-top" data-title="Tone Generator">
+          <h2>Tone Generator</h2>
+          <p style="font-size: 1.1rem; color: var(--text-secondary); text-align: center; margin-bottom: 12px;">Adjust frequency and volume, then press Play to hear the tone and see the wave!</p>
+
+          <div class="tone-sim-container">
+            <div class="tone-canvas-wrapper">
+              <canvas id="tone-generator-canvas"></canvas>
+            </div>
+            <div class="tone-controls">
+              <div class="tone-control-group">
+                <label>Frequency (Pitch)</label>
+                <div class="slider-row">
+                  <input type="range" id="freq-slider" min="100" max="2000" value="440" step="1">
+                  <span class="value-display" id="freq-value">440 Hz</span>
+                </div>
+              </div>
+              <div class="tone-control-group">
+                <label>Volume (Amplitude)</label>
+                <div class="slider-row">
+                  <input type="range" id="vol-slider" min="0" max="100" value="50" step="1">
+                  <span class="value-display" id="vol-value">50%</span>
+                </div>
+              </div>
+              <button class="tone-play-btn stopped" id="tone-play-btn">&#9654; Play</button>
+              <span class="tone-pitch-label medium" id="pitch-label">Medium pitch</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 5: GUESS THE PITCH ==================== -->
+        <div class="slide slide-top" data-title="Guess the Pitch">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 8px;">Guess the Pitch!</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.15rem; margin-bottom: 20px;">Look at the waves below. Which one has the HIGHEST pitch? Click to hear each one!</p>
+
+          <div class="pitch-challenge-grid stagger-children">
+            <!-- Wave A: Low frequency -->
+            <div class="pitch-challenge-card" id="pitch-card-a" onclick="selectPitchCard('a')">
+              <div class="card-label" style="color: var(--accent-purple);">Wave A</div>
+              <canvas id="pitch-wave-a" height="80"></canvas>
+              <button class="play-tone-btn" onclick="event.stopPropagation(); playPitchTone(200)">&#9654; Play Wave A</button>
+            </div>
+
+            <!-- Wave B: Medium frequency -->
+            <div class="pitch-challenge-card" id="pitch-card-b" onclick="selectPitchCard('b')">
+              <div class="card-label" style="color: var(--accent-cyan);">Wave B</div>
+              <canvas id="pitch-wave-b" height="80"></canvas>
+              <button class="play-tone-btn" onclick="event.stopPropagation(); playPitchTone(600)">&#9654; Play Wave B</button>
+            </div>
+
+            <!-- Wave C: High frequency -->
+            <div class="pitch-challenge-card" id="pitch-card-c" onclick="selectPitchCard('c')">
+              <div class="card-label" style="color: var(--accent-orange);">Wave C</div>
+              <canvas id="pitch-wave-c" height="80"></canvas>
+              <button class="play-tone-btn" onclick="event.stopPropagation(); playPitchTone(1200)">&#9654; Play Wave C</button>
+            </div>
+          </div>
+
+          <div style="text-align: center; margin-bottom: 16px;">
+            <button class="btn btn-primary" onclick="revealPitchAnswer()" style="padding: 14px 40px; font-size: 1.2rem;">Reveal Answer</button>
+          </div>
+
+          <div class="challenge-result" id="pitch-result">
+            <div>Wave C has the highest pitch!</div>
+            <div style="font-size: 1.1rem; color: var(--text-secondary); margin-top: 8px;">
+              More waves packed together = higher frequency = higher pitch. Wave C at 1200 Hz has the most waves!
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 6: ANIMAL HEARING ==================== -->
+        <div class="slide slide-top" data-title="Animal Hearing">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 8px;">Animal Hearing Ranges</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.15rem; margin-bottom: 16px;">Different animals can hear different frequencies. Click on an animal to highlight its range!</p>
+
+          <div class="animal-hearing-container animate-on-enter">
+            <div class="animal-canvas-wrapper">
+              <canvas id="animal-hearing-canvas"></canvas>
+            </div>
+            <div class="animal-hearing-hint">Click on any animal name to highlight its hearing range. Humans can only hear 20&ndash;20,000 Hz!</div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 7: HANDS-ON ACTIVITY ==================== -->
+        <div class="slide slide-top" data-title="Rubber Band Guitar">
+          <h2>Hands-On: Rubber Band Guitar</h2>
+          <p class="activity-title">Build a simple instrument and explore pitch &amp; volume!</p>
+
+          <div class="inline-widget widget-compact animate-on-enter">
+            <h4 class="widget-title">Predict: Stretch the Rubber Band</h4>
+            <p style="text-align:center; margin-bottom:12px; font-size: 1.1rem; color: var(--text-secondary);">If I stretch a rubber band tighter, the pitch will:</p>
+            <div class="widget-choices">
+              <button class="widget-choice-btn" onclick="checkPitchPrediction('higher')">Go Higher</button>
+              <button class="widget-choice-btn" onclick="checkPitchPrediction('lower')">Go Lower</button>
+              <button class="widget-choice-btn" onclick="checkPitchPrediction('same')">Stay the Same</button>
+            </div>
+            <div class="widget-feedback" id="pitch-prediction-feedback"></div>
+          </div>
+
+          <ol class="step-list stagger-children">
+            <li class="animate-on-enter">
+              <span class="step-number">1</span>
+              <span class="step-text">Stretch different rubber bands over an open box (tissue box or shoebox)</span>
+            </li>
+            <li class="animate-on-enter">
+              <span class="step-number">2</span>
+              <span class="step-text">Pluck a <span class="step-highlight">THICK</span> rubber band &mdash; <span class="step-result">low pitch!</span> (vibrates slowly = low frequency)</span>
+            </li>
+            <li class="animate-on-enter">
+              <span class="step-number">3</span>
+              <span class="step-text">Pluck a <span class="step-highlight">THIN</span> rubber band &mdash; <span class="step-result">high pitch!</span> (vibrates quickly = high frequency)</span>
+            </li>
+            <li class="animate-on-enter">
+              <span class="step-number">4</span>
+              <span class="step-text">Pluck <span class="step-highlight">HARD</span> &mdash; <span class="step-result">loud!</span> (bigger vibration = high amplitude)</span>
+            </li>
+            <li class="animate-on-enter">
+              <span class="step-number">5</span>
+              <span class="step-text">Pluck <span class="step-highlight">GENTLY</span> &mdash; <span class="step-result">quiet!</span> (smaller vibration = low amplitude)</span>
+            </li>
+          </ol>
+
+          <div class="connection-box animate-on-enter">
+            <div class="connection-label">Science Connection</div>
+            <p>The rubber band IS the wave source. <strong>Thick bands vibrate slower</strong> (lower frequency = lower pitch). <strong>Thin bands vibrate faster</strong> (higher frequency = higher pitch). Plucking harder increases <strong>amplitude</strong>, not frequency &mdash; so it gets louder but the pitch stays the same!</p>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 8: MUSIC PREVIEW ==================== -->
+        <div class="slide slide-top" data-title="Music Preview">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 8px;">Frequency in Music</h2>
+          <p class="animate-on-enter" style="text-align: center; color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 20px;">Every musical note is just a specific frequency! Click a key to hear it.</p>
+
+          <div class="piano-visual animate-on-enter">
+            <div class="piano-keys" id="piano-keys">
+              <div class="piano-key" onclick="playPianoNote(262)" data-note="C4">
+                <span class="key-note">C</span>
+                <span class="key-freq">262 Hz</span>
+              </div>
+              <div class="piano-key" onclick="playPianoNote(294)" data-note="D4">
+                <span class="key-note">D</span>
+                <span class="key-freq">294 Hz</span>
+              </div>
+              <div class="piano-key" onclick="playPianoNote(330)" data-note="E4">
+                <span class="key-note">E</span>
+                <span class="key-freq">330 Hz</span>
+              </div>
+              <div class="piano-key" onclick="playPianoNote(349)" data-note="F4">
+                <span class="key-note">F</span>
+                <span class="key-freq">349 Hz</span>
+              </div>
+              <div class="piano-key" onclick="playPianoNote(392)" data-note="G4">
+                <span class="key-note">G</span>
+                <span class="key-freq">392 Hz</span>
+              </div>
+              <div class="piano-key" onclick="playPianoNote(440)" data-note="A4">
+                <span class="key-note">A</span>
+                <span class="key-freq">440 Hz</span>
+              </div>
+              <div class="piano-key" onclick="playPianoNote(494)" data-note="B4">
+                <span class="key-note">B</span>
+                <span class="key-freq">494 Hz</span>
+              </div>
+              <div class="piano-key" onclick="playPianoNote(523)" data-note="C5">
+                <span class="key-note">C</span>
+                <span class="key-freq">523 Hz</span>
+              </div>
+            </div>
+
+            <div style="text-align: center; font-size: 1.15rem; color: var(--text-secondary); margin-top: 12px;">
+              <span style="color: var(--accent-cyan); font-weight: 700;">Middle C = 262 Hz</span> &nbsp; | &nbsp;
+              <span style="color: var(--accent-orange); font-weight: 700;">A = 440 Hz</span> (the tuning standard!) &nbsp; | &nbsp;
+              <span style="color: var(--accent-purple); font-weight: 700;">High C = 523 Hz</span> (double the frequency!)
+            </div>
+          </div>
+
+          <div class="music-insight animate-on-enter">
+            Every note is a specific frequency! Going up one octave = doubling the frequency.
+          </div>
+
+          <div class="music-teaser animate-on-enter">
+            <strong>Coming on Day 9:</strong> We will explore how instruments create different notes and build our own musical scales!
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 9: KNOWLEDGE CHECK ==================== -->
+        <div class="slide slide-top" data-title="Knowledge Check">
+          <h2 class="animate-on-enter" style="text-align: center; margin-bottom: 20px;">Knowledge Check</h2>
+
+          <div style="display: flex; gap: 24px; flex: 1; max-height: calc(100% - 80px);">
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 16px;">
+              <div class="quiz-section animate-on-enter">
+                <div class="quiz-section-number">Question 1</div>
+                <div id="quiz-1"></div>
+              </div>
+
+              <div class="quiz-section animate-on-enter">
+                <div class="quiz-section-number">Question 2</div>
+                <div id="quiz-2"></div>
+              </div>
+            </div>
+
+            <div style="flex: 1; display: flex; flex-direction: column;">
+              <div class="quiz-section animate-on-enter" style="flex: 1;">
+                <div class="quiz-section-number">Discussion</div>
+                <div id="quiz-3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /slides-container -->
+    </div><!-- /main-content -->
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+      <div class="bottom-nav-section left">
+        <button class="btn btn-secondary btn-nav" id="prev-btn">&larr; Previous</button>
+      </div>
+      <div class="bottom-nav-section center">Day 4 of 10</div>
+      <div class="bottom-nav-section right">
+        <button class="btn btn-primary btn-nav" id="next-btn">Next &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Teacher Notes Toggle -->
+    <button class="teacher-notes-toggle">T</button>
+    <div class="teacher-notes-panel">
+      <h3>Teacher Notes &mdash; Day 4</h3>
+
+      <div class="note-item">
+        <div class="note-timing">Timing Guide</div>
+        Review: ~3 min | Pitch: ~5 min | Volume: ~5 min | Tone Generator: ~10 min | Guess the Pitch: ~5 min | Animal Hearing: ~5 min | Hands-On: ~10 min | Music Preview: ~3 min | Quiz: ~4 min
+      </div>
+
+      <div class="note-item">
+        <div class="note-materials">Materials Needed</div>
+        Rubber bands (various thicknesses), open box or tissue box
+      </div>
+
+      <div class="note-item">
+        <strong style="-webkit-text-fill-color: #ffd740;">Simulation Tip:</strong> The tone generator is really engaging! Let students suggest frequencies. Try: <strong style="-webkit-text-fill-color: #00e5ff;">440 Hz</strong> (A note), <strong style="-webkit-text-fill-color: #00e5ff;">262 Hz</strong> (middle C). WARNING: Keep volume reasonable &mdash; high frequencies can be unpleasant! Max volume is capped at 30% for safety.
+      </div>
+
+      <div class="note-item">
+        <strong style="-webkit-text-fill-color: #ffd740;">Pitch Challenge:</strong> Have the class vote before revealing. Ask students what they notice about the wave shapes. More compressed waves = higher frequency = higher pitch.
+      </div>
+
+      <div class="note-item">
+        <strong style="-webkit-text-fill-color: #4fc3f7;">Animal Hearing:</strong> Click each animal in the chart to highlight its range. Ask: "Why do you think dogs can hear higher frequencies than humans?" and "Why would bats need to hear ultrasound?"
+      </div>
+
+      <div class="note-item">
+        <strong style="-webkit-text-fill-color: #69f0ae;">Piano Keys:</strong> Click the piano keys to play actual tones! Great for showing that higher notes = higher frequency. Point out that high C (523 Hz) is exactly double middle C (262 Hz) &mdash; that is what an octave is!
+      </div>
+
+      <div class="note-item">
+        <strong style="-webkit-text-fill-color: #b388ff;">Standards Alignment:</strong> MS-PS4-1 &mdash; Use mathematical representations to describe a simple model for waves that includes how the amplitude of a wave is related to the energy in a wave. Frequency and amplitude relationship.
+      </div>
+    </div>
+
+  </div><!-- /app-container -->
+
+  <script src="../js/main.js"></script>
+  <script src="../js/simulations/tone-generator.js"></script>
+  <script>
+    /* ===========================================================
+       DAY 4 INITIALIZATION
+       =========================================================== */
+
+    // ---- Tone Generator Sim (lazy init on slide) ----
+    let toneSim = null;
+
+    document.addEventListener('slidechanged', function(e) {
+      if (e.detail.title === 'Tone Generator' && !toneSim) {
+        toneSim = new ToneGeneratorSim('tone-generator-canvas');
+        wireUpToneControls();
+      }
+    });
+
+    function wireUpToneControls() {
+      // Frequency slider
+      const freqSlider = document.getElementById('freq-slider');
+      const freqValue = document.getElementById('freq-value');
+      const pitchLabel = document.getElementById('pitch-label');
+
+      freqSlider.addEventListener('input', function() {
+        const freq = parseInt(this.value);
+        toneSim.setFrequency(freq);
+        freqValue.textContent = freq + ' Hz';
+
+        if (freq < 300) {
+          pitchLabel.textContent = 'Low pitch';
+          pitchLabel.className = 'tone-pitch-label low';
+        } else if (freq <= 800) {
+          pitchLabel.textContent = 'Medium pitch';
+          pitchLabel.className = 'tone-pitch-label medium';
+        } else {
+          pitchLabel.textContent = 'High pitch';
+          pitchLabel.className = 'tone-pitch-label high';
+        }
+      });
+
+      // Volume slider
+      const volSlider = document.getElementById('vol-slider');
+      const volValue = document.getElementById('vol-value');
+
+      volSlider.addEventListener('input', function() {
+        const vol = parseInt(this.value);
+        toneSim.setVolume(vol / 100);
+        volValue.textContent = vol + '%';
+      });
+
+      // Play / Stop button
+      const playBtn = document.getElementById('tone-play-btn');
+      playBtn.addEventListener('click', function() {
+        toneSim.toggle();
+        if (toneSim.isPlaying) {
+          this.innerHTML = '&#9724; Stop';
+          this.className = 'tone-play-btn playing';
+        } else {
+          this.innerHTML = '&#9654; Play';
+          this.className = 'tone-play-btn stopped';
+        }
+      });
+    }
+
+    // ---- Guess the Pitch: draw wave canvases ----
+    function drawPitchWave(canvasId, numWaves, color) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const parent = canvas.parentElement;
+      const rect = parent.getBoundingClientRect();
+      const w = rect.width || canvas.offsetWidth || 260;
+      const h = 80;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      // Background
+      ctx.fillStyle = 'rgba(10, 15, 30, 0.95)';
+      ctx.fillRect(0, 0, w, h);
+
+      // Center line
+      const cy = h / 2;
+      ctx.beginPath();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+      ctx.lineWidth = 1;
+      ctx.moveTo(0, cy);
+      ctx.lineTo(w, cy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Wave
+      const amp = h * 0.35;
+      ctx.beginPath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.5;
+      ctx.lineJoin = 'round';
+      for (let x = 0; x <= w; x++) {
+        const t = x / w;
+        const y = cy + Math.sin(t * numWaves * Math.PI * 2) * amp;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Glow
+      ctx.globalAlpha = 0.2;
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      for (let x = 0; x <= w; x++) {
+        const t = x / w;
+        const y = cy + Math.sin(t * numWaves * Math.PI * 2) * amp;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.globalAlpha = 1.0;
+    }
+
+    // Draw waves when pitch slide is reached
+    let pitchWavesDrawn = false;
+    document.addEventListener('slidechanged', function(e) {
+      if (e.detail.title === 'Guess the Pitch' && !pitchWavesDrawn) {
+        setTimeout(function() {
+          drawPitchWave('pitch-wave-a', 2, '#b388ff');   // Low: 2 waves
+          drawPitchWave('pitch-wave-b', 6, '#00e5ff');   // Medium: 6 waves
+          drawPitchWave('pitch-wave-c', 14, '#ffab40');  // High: 14 waves
+          pitchWavesDrawn = true;
+        }, 100);
+      }
+    });
+
+    // Pitch challenge audio
+    let pitchAudioCtx = null;
+    let pitchOscillator = null;
+
+    function playPitchTone(freq) {
+      // Stop any currently playing tone
+      if (pitchOscillator) {
+        try { pitchOscillator.stop(); pitchOscillator.disconnect(); } catch(e) {}
+        pitchOscillator = null;
+      }
+
+      if (!pitchAudioCtx) {
+        pitchAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (pitchAudioCtx.state === 'suspended') pitchAudioCtx.resume();
+
+      const osc = pitchAudioCtx.createOscillator();
+      const gain = pitchAudioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, pitchAudioCtx.currentTime);
+      gain.gain.setValueAtTime(0.2, pitchAudioCtx.currentTime);
+      // Fade out after 1.5 seconds
+      gain.gain.setTargetAtTime(0, pitchAudioCtx.currentTime + 1.5, 0.1);
+
+      osc.connect(gain);
+      gain.connect(pitchAudioCtx.destination);
+      osc.start();
+      osc.stop(pitchAudioCtx.currentTime + 2);
+      pitchOscillator = osc;
+    }
+
+    function selectPitchCard(letter) {
+      document.querySelectorAll('.pitch-challenge-card').forEach(function(c) {
+        c.classList.remove('selected');
+      });
+      document.getElementById('pitch-card-' + letter).classList.add('selected');
+    }
+
+    function revealPitchAnswer() {
+      var result = document.getElementById('pitch-result');
+      result.classList.add('visible', 'correct');
+      // Highlight wave C as the correct answer
+      document.getElementById('pitch-card-c').style.borderColor = '#69f0ae';
+      document.getElementById('pitch-card-c').style.boxShadow = '0 0 25px rgba(105, 240, 174, 0.4)';
+    }
+
+    // ---- Animal Hearing Chart ----
+    let animalChartDrawn = false;
+    let animalHighlight = -1;
+
+    const animalData = [
+      { name: 'Elephant',  icon: '\uD83D\uDC18', min: 16,    max: 12000,   color: '#b388ff' },
+      { name: 'Human',     icon: '\uD83E\uDDD1', min: 20,    max: 20000,   color: '#4fc3f7' },
+      { name: 'Dog',       icon: '\uD83D\uDC36', min: 67,    max: 45000,   color: '#ffab40' },
+      { name: 'Cat',       icon: '\uD83D\uDC31', min: 48,    max: 85000,   color: '#ff80ab' },
+      { name: 'Bat',       icon: '\uD83E\uDD87', min: 2000,  max: 110000,  color: '#69f0ae' },
+      { name: 'Dolphin',   icon: '\uD83D\uDC2C', min: 150,   max: 150000,  color: '#00e5ff' }
+    ];
+
+    function drawAnimalChart() {
+      var canvas = document.getElementById('animal-hearing-canvas');
+      if (!canvas) return;
+      var parent = canvas.parentElement;
+      var rect = parent.getBoundingClientRect();
+      var w = rect.width || 800;
+      var h = rect.height || 350;
+      if (w < 10 || h < 10) return;
+
+      var dpr = window.devicePixelRatio || 1;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      var ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      // Background
+      ctx.fillStyle = 'rgba(10, 15, 30, 0.95)';
+      ctx.fillRect(0, 0, w, h);
+
+      // Layout
+      var leftPad = 140;
+      var rightPad = 40;
+      var topPad = 50;
+      var bottomPad = 60;
+      var chartW = w - leftPad - rightPad;
+      var chartH = h - topPad - bottomPad;
+      var barHeight = Math.min(36, (chartH / animalData.length) - 12);
+      var barGap = (chartH - barHeight * animalData.length) / (animalData.length + 1);
+
+      // Log scale: 10 Hz to 200000 Hz
+      var logMin = Math.log10(10);
+      var logMax = Math.log10(200000);
+
+      function freqToX(freq) {
+        var logF = Math.log10(Math.max(freq, 10));
+        return leftPad + ((logF - logMin) / (logMax - logMin)) * chartW;
+      }
+
+      // Title
+      ctx.fillStyle = '#f0f4ff';
+      ctx.font = '700 20px "Segoe UI", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText('Hearing Frequency Ranges (Hz)', w / 2, 10);
+
+      // Grid lines and frequency labels
+      var freqMarkers = [10, 100, 1000, 10000, 100000];
+      var freqLabels = ['10', '100', '1K', '10K', '100K'];
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+
+      for (var f = 0; f < freqMarkers.length; f++) {
+        var gx = freqToX(freqMarkers[f]);
+        // Grid line
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+        ctx.lineWidth = 1;
+        ctx.moveTo(gx, topPad);
+        ctx.lineTo(gx, topPad + chartH);
+        ctx.stroke();
+        // Label
+        ctx.fillStyle = 'rgba(255,255,255,0.5)';
+        ctx.font = '600 13px "Cascadia Code", "Fira Code", monospace';
+        ctx.fillText(freqLabels[f] + ' Hz', gx, topPad + chartH + 8);
+      }
+
+      // Human hearing zone highlight
+      var humanMinX = freqToX(20);
+      var humanMaxX = freqToX(20000);
+      ctx.fillStyle = 'rgba(79, 195, 247, 0.06)';
+      ctx.fillRect(humanMinX, topPad, humanMaxX - humanMinX, chartH);
+      ctx.fillStyle = 'rgba(79, 195, 247, 0.3)';
+      ctx.font = '600 12px "Segoe UI", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText('Human Hearing Range', (humanMinX + humanMaxX) / 2, topPad - 2);
+
+      // Draw bars
+      for (var i = 0; i < animalData.length; i++) {
+        var animal = animalData[i];
+        var barY = topPad + barGap + i * (barHeight + barGap);
+        var x1 = freqToX(animal.min);
+        var x2 = freqToX(animal.max);
+        var isHighlighted = (animalHighlight === i);
+
+        // Label
+        ctx.fillStyle = isHighlighted ? animal.color : 'rgba(255,255,255,0.8)';
+        ctx.font = (isHighlighted ? '700' : '600') + ' 15px "Segoe UI", system-ui, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(animal.icon + ' ' + animal.name, leftPad - 12, barY + barHeight / 2);
+
+        // Bar background
+        ctx.fillStyle = 'rgba(255,255,255,0.04)';
+        ctx.beginPath();
+        ctx.roundRect(leftPad, barY, chartW, barHeight, 4);
+        ctx.fill();
+
+        // Bar
+        var barAlpha = isHighlighted ? 0.9 : 0.5;
+        ctx.fillStyle = animal.color;
+        ctx.globalAlpha = barAlpha;
+        ctx.beginPath();
+        ctx.roundRect(x1, barY, x2 - x1, barHeight, 4);
+        ctx.fill();
+        ctx.globalAlpha = 1.0;
+
+        // Bar glow when highlighted
+        if (isHighlighted) {
+          ctx.shadowColor = animal.color;
+          ctx.shadowBlur = 15;
+          ctx.fillStyle = animal.color;
+          ctx.globalAlpha = 0.3;
+          ctx.beginPath();
+          ctx.roundRect(x1, barY, x2 - x1, barHeight, 4);
+          ctx.fill();
+          ctx.globalAlpha = 1.0;
+          ctx.shadowBlur = 0;
+
+          // Range label
+          ctx.fillStyle = '#f0f4ff';
+          ctx.font = '700 13px "Cascadia Code", "Fira Code", monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          var rangeText = animal.min.toLocaleString() + ' - ' + animal.max.toLocaleString() + ' Hz';
+          ctx.fillText(rangeText, (x1 + x2) / 2, barY - 4);
+        }
+      }
+
+      animalChartDrawn = true;
+    }
+
+    // Handle clicks on animal chart
+    function handleAnimalChartClick(e) {
+      var canvas = document.getElementById('animal-hearing-canvas');
+      if (!canvas) return;
+      var rect = canvas.getBoundingClientRect();
+      var clickY = e.clientY - rect.top;
+      var h = rect.height;
+      var topPad = 50;
+      var bottomPad = 60;
+      var chartH = h - topPad - bottomPad;
+      var barHeight = Math.min(36, (chartH / animalData.length) - 12);
+      var barGap = (chartH - barHeight * animalData.length) / (animalData.length + 1);
+
+      for (var i = 0; i < animalData.length; i++) {
+        var barY = topPad + barGap + i * (barHeight + barGap);
+        if (clickY >= barY - 5 && clickY <= barY + barHeight + 5) {
+          animalHighlight = (animalHighlight === i) ? -1 : i;
+          drawAnimalChart();
+          return;
+        }
+      }
+    }
+
+    document.addEventListener('slidechanged', function(e) {
+      if (e.detail.title === 'Animal Hearing') {
+        setTimeout(function() {
+          drawAnimalChart();
+          var canvas = document.getElementById('animal-hearing-canvas');
+          if (canvas && !canvas._clickBound) {
+            canvas.addEventListener('click', handleAnimalChartClick);
+            canvas._clickBound = true;
+          }
+        }, 100);
+      }
+    });
+
+    // Redraw on resize if on Animal Hearing slide
+    window.addEventListener('resize', function() {
+      if (animalChartDrawn) {
+        var slide = document.querySelector('[data-title="Animal Hearing"]');
+        if (slide && slide.classList.contains('active')) {
+          drawAnimalChart();
+        }
+      }
+    });
+
+    // ---- Piano Keys (Music Preview) ----
+    let pianoAudioCtx = null;
+
+    function playPianoNote(freq) {
+      if (!pianoAudioCtx) {
+        pianoAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (pianoAudioCtx.state === 'suspended') pianoAudioCtx.resume();
+
+      var osc = pianoAudioCtx.createOscillator();
+      var gain = pianoAudioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, pianoAudioCtx.currentTime);
+      gain.gain.setValueAtTime(0.25, pianoAudioCtx.currentTime);
+      // Piano-like envelope: quick attack, sustain, then fade
+      gain.gain.setTargetAtTime(0.2, pianoAudioCtx.currentTime + 0.05, 0.1);
+      gain.gain.setTargetAtTime(0, pianoAudioCtx.currentTime + 0.8, 0.15);
+
+      osc.connect(gain);
+      gain.connect(pianoAudioCtx.destination);
+      osc.start();
+      osc.stop(pianoAudioCtx.currentTime + 1.5);
+    }
+
+    // ===========================================================
+    // INLINE WIDGETS
+    // ===========================================================
+
+    // ---- Frequency Preview Widget (Slide 2) ----
+    let freqPreviewCtx = null;
+    let freqPreviewAudio = null;
+    let freqPreviewOsc = null;
+
+    function initFreqPreviewWidget() {
+      const slider = document.getElementById('freq-preview-slider');
+      const display = document.getElementById('freq-preview-display');
+      const canvas = document.getElementById('freq-wave-preview');
+
+      if (!slider || !canvas) return;
+
+      slider.addEventListener('input', function() {
+        const freq = parseInt(this.value);
+        display.textContent = freq + ' Hz';
+        drawFreqPreviewWave(freq);
+      });
+
+      // Draw initial wave
+      drawFreqPreviewWave(440);
+    }
+
+    function drawFreqPreviewWave(frequency) {
+      const canvas = document.getElementById('freq-wave-preview');
+      if (!canvas) return;
+
+      const w = 400;
+      const h = 100;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      // Background
+      ctx.fillStyle = 'rgba(10, 15, 30, 0.95)';
+      ctx.fillRect(0, 0, w, h);
+
+      // Center line
+      const cy = h / 2;
+      ctx.beginPath();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+      ctx.lineWidth = 1;
+      ctx.moveTo(0, cy);
+      ctx.lineTo(w, cy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Calculate number of waves based on frequency (more freq = more waves)
+      const numWaves = Math.max(2, Math.min(20, frequency / 100));
+      const amp = h * 0.35;
+
+      // Draw wave
+      ctx.beginPath();
+      ctx.strokeStyle = '#00e5ff';
+      ctx.lineWidth = 2.5;
+      ctx.lineJoin = 'round';
+
+      for (let x = 0; x <= w; x++) {
+        const t = x / w;
+        const y = cy + Math.sin(t * numWaves * Math.PI * 2) * amp;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Glow
+      ctx.globalAlpha = 0.3;
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      for (let x = 0; x <= w; x++) {
+        const t = x / w;
+        const y = cy + Math.sin(t * numWaves * Math.PI * 2) * amp;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.globalAlpha = 1.0;
+
+      // Label
+      ctx.fillStyle = '#00e5ff';
+      ctx.font = '600 13px "Cascadia Code", "Fira Code", monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(frequency + ' Hz', w - 8, 16);
+    }
+
+    function playFreqTone() {
+      const freq = parseInt(document.getElementById('freq-preview-slider').value);
+
+      // Stop any existing tone
+      if (freqPreviewOsc) {
+        try { freqPreviewOsc.stop(); freqPreviewOsc.disconnect(); } catch(e) {}
+        freqPreviewOsc = null;
+      }
+
+      // Create audio context if needed
+      if (!freqPreviewAudio) {
+        freqPreviewAudio = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (freqPreviewAudio.state === 'suspended') freqPreviewAudio.resume();
+
+      // Play tone
+      const osc = freqPreviewAudio.createOscillator();
+      const gain = freqPreviewAudio.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, freqPreviewAudio.currentTime);
+      gain.gain.setValueAtTime(0.2, freqPreviewAudio.currentTime);
+      gain.gain.setTargetAtTime(0, freqPreviewAudio.currentTime + 1.2, 0.15);
+
+      osc.connect(gain);
+      gain.connect(freqPreviewAudio.destination);
+      osc.start();
+      osc.stop(freqPreviewAudio.currentTime + 1.5);
+      freqPreviewOsc = osc;
+    }
+
+    // ---- Decibel Scale Widget (Slide 3) ----
+    const decibelData = [
+      { db: 0, label: 'Threshold of Hearing', icon: '🤫', color: '#4fc3f7' },
+      { db: 10, label: 'Breathing', icon: '💨', color: '#4fc3f7' },
+      { db: 20, label: 'Whisper', icon: '🗣️', color: '#69f0ae' },
+      { db: 30, label: 'Library', icon: '📚', color: '#69f0ae' },
+      { db: 40, label: 'Quiet Room', icon: '🏠', color: '#69f0ae' },
+      { db: 60, label: 'Normal Conversation', icon: '👥', color: '#ffd740' },
+      { db: 70, label: 'Vacuum Cleaner', icon: '🧹', color: '#ffd740' },
+      { db: 85, label: 'Heavy Traffic', icon: '🚗', color: '#ffab40' },
+      { db: 100, label: 'Motorcycle', icon: '🏍️', color: '#ff5252' },
+      { db: 110, label: 'Rock Concert', icon: '🎸', color: '#ff5252' },
+      { db: 120, label: 'Thunder', icon: '⚡', color: '#ff5252' },
+      { db: 140, label: 'Jet Engine', icon: '✈️', color: '#b388ff' }
+    ];
+
+    function initDecibelScale() {
+      const container = document.getElementById('decibel-items');
+      if (!container) return;
+
+      decibelData.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'decibel-item';
+        div.style.borderLeftColor = item.color;
+
+        const widthPercent = Math.min(100, (item.db / 140) * 100);
+
+        div.innerHTML = `
+          <div class="decibel-icon">${item.icon}</div>
+          <div class="decibel-db" style="color: ${item.color}">${item.db} dB</div>
+          <div class="decibel-bar-container">
+            <div class="decibel-bar" style="width: ${widthPercent}%; background: ${item.color};"></div>
+          </div>
+          <div class="decibel-label">${item.label}</div>
+        `;
+
+        div.addEventListener('click', function() {
+          document.querySelectorAll('.decibel-item').forEach(d => {
+            d.style.background = 'rgba(255,255,255,0.03)';
+            d.style.borderLeftWidth = '4px';
+          });
+          this.style.background = 'rgba(255,255,255,0.08)';
+          this.style.borderLeftWidth = '6px';
+        });
+
+        container.appendChild(div);
+      });
+    }
+
+    // ---- Rubber Band Prediction Widget (Slide 7) ----
+    function checkPitchPrediction(answer) {
+      const feedback = document.getElementById('pitch-prediction-feedback');
+      const buttons = document.querySelectorAll('.widget-choice-btn');
+
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        btn.style.pointerEvents = 'none';
+      });
+
+      if (answer === 'higher') {
+        feedback.className = 'widget-feedback visible correct';
+        feedback.innerHTML = `
+          <div style="font-size: 1.3rem; margin-bottom: 6px;">✓ Correct!</div>
+          <div style="font-size: 1rem;">Stretching a rubber band tighter makes it vibrate <strong>faster</strong>, which means <strong>higher frequency = higher pitch!</strong></div>
+        `;
+
+        buttons.forEach(btn => {
+          if (btn.textContent === 'Go Higher') {
+            btn.classList.add('correct');
+          }
+        });
+      } else {
+        feedback.className = 'widget-feedback visible incorrect';
+        feedback.innerHTML = `
+          <div style="font-size: 1.3rem; margin-bottom: 6px;">Not quite!</div>
+          <div style="font-size: 1rem;">A tighter rubber band vibrates <strong>faster</strong>, which creates <strong>higher frequency = higher pitch.</strong> Try the experiment to hear it!</div>
+        `;
+
+        buttons.forEach(btn => {
+          if (btn.textContent === answer.charAt(0).toUpperCase() + answer.slice(1) ||
+              (answer === 'same' && btn.textContent === 'Stay the Same') ||
+              (answer === 'lower' && btn.textContent === 'Go Lower')) {
+            btn.classList.add('incorrect');
+          } else if (btn.textContent === 'Go Higher') {
+            btn.classList.add('correct');
+          }
+        });
+      }
+    }
+
+    // ---- Initialize widgets when their slides are reached ----
+    document.addEventListener('slidechanged', function(e) {
+      if (e.detail.title === 'Pitch') {
+        setTimeout(initFreqPreviewWidget, 100);
+      }
+      if (e.detail.title === 'Volume') {
+        setTimeout(initDecibelScale, 100);
+      }
+    });
+
+    // ---- DOMContentLoaded: Quizzes ----
+    document.addEventListener('DOMContentLoaded', function() {
+
+      // Review poll
+      QuizManager.createPoll(
+        'review-poll',
+        'Sound is a ___ wave.',
+        ['Transverse', 'Longitudinal', 'Electromagnetic', 'Light'],
+        1,
+        'Sound is a longitudinal wave! The air particles compress and stretch in the same direction the wave travels.'
+      );
+
+      // Knowledge Check - Question 1
+      QuizManager.createPoll(
+        'quiz-1',
+        'A high-pitched sound has:',
+        ['High amplitude', 'High frequency', 'Low frequency', 'Low amplitude'],
+        1,
+        'High pitch = high frequency. The more waves per second, the higher the pitch sounds!'
+      );
+
+      // Knowledge Check - Question 2
+      QuizManager.createPoll(
+        'quiz-2',
+        'You pluck a guitar string harder. What changes?',
+        ['Pitch goes up', 'Volume goes up', 'Both change', 'Neither changes'],
+        1,
+        'Plucking harder increases amplitude which means more energy = louder sound. The pitch stays the same because the frequency doesn\'t change!'
+      );
+
+      // Knowledge Check - Discussion
+      QuizManager.createDiscussion(
+        'quiz-3',
+        'A dog whistle is "silent" to humans but dogs hear it clearly. Using what you learned about frequency, why?',
+        'Dog whistles produce sound at a frequency <strong>above 20,000 Hz</strong> &mdash; too high for human ears to detect. But dogs can hear frequencies up to <strong>45,000 Hz</strong>, so they hear it just fine! This connects to the Animal Hearing chart we explored.'
+      );
+    });
+  </script>
+</body>
+</html>

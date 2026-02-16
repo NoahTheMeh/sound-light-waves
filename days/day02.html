@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 2: Wave Anatomy | Sound & Light</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    /* ---- Slide 1: Quick Review ---- */
+    .review-blank {
+      display: inline-block;
+      min-width: 120px;
+      border-bottom: 3px dashed var(--accent-cyan);
+      margin: 0 4px;
+      text-align: center;
+      color: var(--accent-yellow);
+      font-weight: 700;
+    }
+    .review-blank.hidden { color: transparent; }
+
+    /* ---- Slide 2: SVG Wave Diagram ---- */
+    .wave-diagram-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex: 1;
+      padding: 8px 0;
+    }
+    .wave-diagram-wrap svg {
+      width: 100%;
+      max-width: 960px;
+      height: auto;
+    }
+
+    /* ---- Slide 3: Vocabulary Fact Cards ---- */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+    }
+    .vocab-grid .fact-card {
+      min-height: 110px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .vocab-grid .fact-card .fact-title {
+      font-size: 1.5rem;
+    }
+    .vocab-grid .fact-card .fact-detail {
+      font-size: 1.15rem;
+      color: var(--text-primary);
+    }
+    .vocab-grid .fact-card.revealed {
+      border-color: var(--accent-cyan);
+      background: rgba(0,229,255,0.06);
+    }
+    .vocab-span-2 { grid-column: span 2; }
+
+    /* ---- Slide 4: Energy & Amplitude ---- */
+    .energy-demo {
+      display: flex;
+      gap: 32px;
+      align-items: stretch;
+      flex: 1;
+    }
+    .energy-visual {
+      flex: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .energy-compare {
+      display: flex;
+      gap: 20px;
+      flex: 1;
+    }
+    .energy-compare .compare-box {
+      flex: 1;
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid rgba(255,255,255,0.06);
+    }
+    .compare-box svg { width: 100%; max-width: 280px; height: 100px; }
+    .compare-box .compare-label {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .compare-box.low .compare-label { color: var(--accent-blue); }
+    .compare-box.high .compare-label { color: var(--accent-orange); }
+
+    .energy-interactive {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      border: 2px solid rgba(255,255,255,0.06);
+    }
+    .energy-interactive label {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .energy-interactive input[type="range"] { flex: 1; }
+    .energy-bar-wrap {
+      width: 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .energy-bar-track {
+      width: 36px;
+      height: 80px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    .energy-bar-fill {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      border-radius: 8px;
+      transition: height 0.2s ease, background 0.2s ease;
+    }
+    .energy-bar-label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .energy-canvas-wrap {
+      flex: 1;
+      min-height: 80px;
+      position: relative;
+    }
+    .energy-canvas-wrap canvas {
+      width: 100%;
+      height: 80px;
+      border-radius: 8px;
+    }
+
+    .energy-callout {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .energy-callout .callout-box {
+      text-align: center;
+      padding: 32px 40px;
+      background: rgba(255,215,64,0.08);
+      border: 3px solid var(--accent-yellow);
+      border-radius: var(--border-radius);
+    }
+    .energy-callout .callout-box p {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent-yellow);
+    }
+    .energy-callout .callout-box .sub {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      font-weight: 400;
+    }
+
+    /* ---- Slide 4: Inline Widget Styles ---- */
+    .inline-widget {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 24px 28px;
+      border: 2px solid rgba(255,255,255,0.06);
+      margin-top: 20px;
+    }
+    .inline-widget.widget-compact {
+      padding: 20px 24px;
+    }
+    .widget-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin: 0 0 12px 0;
+    }
+    .widget-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .widget-controls label {
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+    .widget-controls input[type="number"] {
+      width: 80px;
+      padding: 8px 12px;
+      font-size: 1.1rem;
+      background: rgba(255,255,255,0.05);
+      border: 2px solid rgba(255,255,255,0.15);
+      border-radius: 6px;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .widget-controls input[type="number"]:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+    }
+    .widget-controls button {
+      padding: 8px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      background: var(--accent-cyan);
+      border: none;
+      border-radius: 6px;
+      color: var(--bg-dark);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .widget-controls button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,229,255,0.3);
+    }
+    .widget-feedback {
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+    .widget-feedback.correct {
+      background: rgba(105,240,174,0.15);
+      color: var(--accent-green);
+    }
+    .widget-feedback.incorrect {
+      background: rgba(255,171,64,0.15);
+      color: var(--accent-orange);
+    }
+    .widget-explanation {
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: rgba(255,215,64,0.08);
+      border-left: 4px solid var(--accent-yellow);
+      border-radius: 6px;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ---- Slide 6: Measurement Challenge ---- */
+    .measure-challenge-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      flex: 1;
+    }
+    .measure-toggle-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+    .measure-toggle-btn {
+      padding: 12px 32px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      background: var(--bg-card);
+      border: 2px solid rgba(255,255,255,0.12);
+      border-radius: var(--border-radius);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .measure-toggle-btn:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-2px);
+    }
+    .measure-toggle-btn.active {
+      background: rgba(0,229,255,0.15);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+    .measure-tools-toggle {
+      padding: 12px 32px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      background: var(--accent-yellow);
+      border: none;
+      border-radius: var(--border-radius);
+      color: var(--bg-dark);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .measure-tools-toggle:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255,215,64,0.3);
+    }
+    #grid.hidden {
+      display: none;
+    }
+    #axis-labels.hidden {
+      display: none;
+    }
+    .measure-canvas-container {
+      flex: 1;
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 32px;
+      border: 2px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .measure-canvas-container svg {
+      width: 100%;
+      max-width: 960px;
+      height: auto;
+    }
+    .measure-reveal-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 20px 32px;
+      border: 2px solid rgba(255,255,255,0.06);
+    }
+    .measure-answer {
+      font-size: 1.2rem;
+      color: var(--accent-green);
+      font-weight: 600;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.3s ease, max-height 0.4s ease;
+    }
+    .measure-answer.visible {
+      opacity: 1;
+      max-height: 100px;
+    }
+    .measure-reveal-btn {
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      background: var(--accent-orange);
+      border: none;
+      border-radius: var(--border-radius);
+      color: var(--bg-dark);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .measure-reveal-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255,171,64,0.3);
+    }
+
+    /* ---- Slide 7: Real-World Waves ---- */
+    .rw-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      flex: 1;
+      align-items: start;
+    }
+    .rw-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 28px 24px;
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid rgba(255,255,255,0.06);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .rw-card:hover { border-color: var(--accent-blue); }
+    .rw-card .rw-icon { font-size: 2.5rem; }
+    .rw-card .rw-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+    .rw-card .rw-vs {
+      font-size: 1.1rem;
+      color: var(--text-primary);
+    }
+    .rw-card .rw-detail {
+      font-size: 1.05rem;
+      color: var(--accent-green);
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s ease, opacity 0.3s ease;
+    }
+    .rw-card.revealed .rw-detail {
+      max-height: 200px;
+      opacity: 1;
+    }
+    .rw-card.revealed {
+      border-color: var(--accent-green);
+      background: rgba(105,240,174,0.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <nav class="top-nav">
+      <div class="nav-left">
+        <a href="../index.html" class="nav-brand">Sound &amp; Light Waves</a>
+        <span class="nav-day-title">Day 2 &mdash; Wave Anatomy</span>
+      </div>
+      <div class="nav-center">
+        <div class="nav-section-dots"></div>
+        <span class="nav-section-indicator"></span>
+      </div>
+      <div class="nav-right">
+        <span class="nav-slide-title"></span>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <div class="slides-container">
+
+        <!-- ========== SLIDE 1: Quick Review ========== -->
+        <div class="slide slide-top" data-title="Quick Review">
+          <h2>Quick Review</h2>
+          <p class="text-large" style="margin-bottom: 16px;">Yesterday we learned:</p>
+
+          <div class="card card-highlight" style="margin-bottom: 20px; cursor: pointer;" id="review-reveal-card">
+            <p class="text-large" style="margin-bottom: 0;">
+              &ldquo;Waves transfer
+              <span class="review-blank hidden" id="review-blank-1">energy</span>
+              without transferring
+              <span class="review-blank hidden" id="review-blank-2">matter</span>.&rdquo;
+            </p>
+            <p style="margin-top: 12px; margin-bottom: 0; font-size: 1.1rem; color: var(--accent-blue); cursor: pointer;">Click to reveal the answer</p>
+          </div>
+
+          <h3 style="margin-top: 8px; margin-bottom: 12px;">Pop Quiz</h3>
+          <div id="review-poll"></div>
+        </div>
+
+        <!-- ========== SLIDE 2: Wave Parts Diagram ========== -->
+        <div class="slide slide-top" data-title="Wave Parts">
+          <h2>The Parts of a Wave</h2>
+          <div class="wave-diagram-wrap">
+            <svg viewBox="0 0 960 360" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arrowUp" markerWidth="10" markerHeight="10" refX="5" refY="10" orient="auto">
+                  <path d="M0,10 L5,0 L10,10" fill="#ffab40" stroke="none"/>
+                </marker>
+                <marker id="arrowDown" markerWidth="10" markerHeight="10" refX="5" refY="0" orient="auto">
+                  <path d="M0,0 L5,10 L10,0" fill="#ffab40" stroke="none"/>
+                </marker>
+                <marker id="arrowLeft" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+                  <path d="M10,0 L0,5 L10,10" fill="#ffab40" stroke="none"/>
+                </marker>
+                <marker id="arrowRight" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto">
+                  <path d="M0,0 L10,5 L0,10" fill="#ffab40" stroke="none"/>
+                </marker>
+              </defs>
+
+              <!-- Rest Position dashed line -->
+              <line x1="30" y1="180" x2="930" y2="180" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-dasharray="12,7"/>
+              <text x="935" y="186" fill="rgba(255,255,255,0.5)" font-size="15" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="end">Rest Position</text>
+
+              <!-- Sine Wave -->
+              <path d="M 30 180
+                       C 90 180, 115 55, 170 55
+                       C 225 55, 250 180, 310 180
+                       C 370 180, 395 305, 450 305
+                       C 505 305, 530 180, 590 180
+                       C 650 180, 675 55, 730 55
+                       C 785 55, 810 180, 870 180"
+                    fill="none" stroke="#00e5ff" stroke-width="4" stroke-linecap="round"/>
+
+              <!-- CREST label (first peak) -->
+              <circle cx="170" cy="55" r="7" fill="#00e5ff"/>
+              <line x1="170" y1="48" x2="170" y2="18" stroke="#00e5ff" stroke-width="1.5"/>
+              <rect x="112" y="0" width="116" height="26" rx="6" fill="rgba(0,229,255,0.2)" stroke="#00e5ff" stroke-width="1"/>
+              <text x="170" y="18" fill="#00e5ff" font-size="16" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">CREST</text>
+
+              <!-- Second crest dot -->
+              <circle cx="730" cy="55" r="7" fill="#00e5ff"/>
+
+              <!-- TROUGH label -->
+              <circle cx="450" cy="305" r="7" fill="#b388ff"/>
+              <line x1="450" y1="312" x2="450" y2="342" stroke="#b388ff" stroke-width="1.5"/>
+              <rect x="385" y="330" width="130" height="26" rx="6" fill="rgba(179,136,255,0.2)" stroke="#b388ff" stroke-width="1"/>
+              <text x="450" y="348" fill="#b388ff" font-size="16" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">TROUGH</text>
+
+              <!-- AMPLITUDE arrow (rest to second crest) -->
+              <line x1="730" y1="180" x2="730" y2="62" stroke="#ffab40" stroke-width="2.5" marker-start="url(#arrowDown)" marker-end="url(#arrowUp)"/>
+              <rect x="744" y="100" width="146" height="30" rx="6" fill="rgba(255,171,64,0.15)" stroke="#ffab40" stroke-width="1"/>
+              <text x="817" y="120" fill="#ffab40" font-size="16" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">AMPLITUDE</text>
+
+              <!-- WAVELENGTH arrow (crest to crest) -->
+              <line x1="170" y1="40" x2="730" y2="40" stroke="#ffab40" stroke-width="2.5" marker-start="url(#arrowLeft)" marker-end="url(#arrowRight)"/>
+              <rect x="375" y="22" width="170" height="30" rx="6" fill="rgba(255,171,64,0.15)" stroke="#ffab40" stroke-width="1"/>
+              <text x="460" y="42" fill="#ffab40" font-size="16" font-weight="700" text-anchor="middle" font-family="Segoe UI, sans-serif">WAVELENGTH</text>
+
+              <!-- Dashed tick lines from wavelength arrow to crests -->
+              <line x1="170" y1="40" x2="170" y2="48" stroke="rgba(255,171,64,0.4)" stroke-width="1" stroke-dasharray="4,3"/>
+              <line x1="730" y1="40" x2="730" y2="48" stroke="rgba(255,171,64,0.4)" stroke-width="1" stroke-dasharray="4,3"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- ========== SLIDE 3: Key Vocabulary ========== -->
+        <div class="slide slide-top" data-title="Vocabulary">
+          <h2>Key Vocabulary</h2>
+          <p class="text-secondary" style="margin-bottom: 16px; font-size: 1.15rem;">Click each term to reveal its definition.</p>
+
+          <div class="vocab-grid stagger-children">
+            <div class="fact-card animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <div class="fact-title">Crest</div>
+              <div class="fact-detail">The <strong>highest point</strong> of a wave above the rest position.</div>
+            </div>
+            <div class="fact-card animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <div class="fact-title">Trough</div>
+              <div class="fact-detail">The <strong>lowest point</strong> of a wave below the rest position.</div>
+            </div>
+            <div class="fact-card animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <div class="fact-title">Rest Position</div>
+              <div class="fact-detail">The <strong>middle line</strong> where the medium sits when undisturbed.</div>
+            </div>
+            <div class="fact-card animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <div class="fact-title">Amplitude</div>
+              <div class="fact-detail">The <strong>height</strong> from the rest position to the crest (or trough). Bigger = more energy!</div>
+            </div>
+            <div class="fact-card animate-on-enter vocab-span-2" onclick="this.classList.toggle('revealed')">
+              <div class="fact-title">Wavelength</div>
+              <div class="fact-detail">The <strong>distance</strong> from one crest to the next crest (or trough to trough) &mdash; one complete wave cycle.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== SLIDE 4: Energy & Amplitude ========== -->
+        <div class="slide slide-top" data-title="Energy & Amplitude">
+          <h2>Energy &amp; Amplitude</h2>
+
+          <div class="energy-demo">
+            <div class="energy-visual">
+              <!-- Side-by-side comparison -->
+              <div class="energy-compare">
+                <div class="compare-box low">
+                  <div class="compare-label">Small Amplitude</div>
+                  <svg viewBox="0 0 280 100">
+                    <line x1="0" y1="50" x2="280" y2="50" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" stroke-dasharray="6,4"/>
+                    <path d="M0 50 C20 50,30 35,50 35 C70 35,80 50,100 50 C120 50,130 65,150 65 C170 65,180 50,200 50 C220 50,230 35,250 35 C270 35,280 50,280 50" fill="none" stroke="#4fc3f7" stroke-width="3" stroke-linecap="round"/>
+                    <text x="140" y="92" fill="rgba(255,255,255,0.5)" font-size="13" font-weight="600" text-anchor="middle" font-family="Segoe UI, sans-serif">Low Energy</text>
+                  </svg>
+                </div>
+                <div class="compare-box high">
+                  <div class="compare-label">Big Amplitude</div>
+                  <svg viewBox="0 0 280 100">
+                    <line x1="0" y1="50" x2="280" y2="50" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" stroke-dasharray="6,4"/>
+                    <path d="M0 50 C20 50,30 10,50 10 C70 10,80 50,100 50 C120 50,130 90,150 90 C170 90,180 50,200 50 C220 50,230 10,250 10 C270 10,280 50,280 50" fill="none" stroke="#ffab40" stroke-width="3" stroke-linecap="round"/>
+                    <text x="140" y="92" fill="rgba(255,255,255,0.5)" font-size="13" font-weight="600" text-anchor="middle" font-family="Segoe UI, sans-serif">High Energy</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Interactive slider + energy bar -->
+              <div class="energy-interactive">
+                <label>Shake Harder: </label>
+                <input type="range" id="energy-amp-slider" min="10" max="140" value="40" step="1">
+                <div class="energy-canvas-wrap">
+                  <canvas id="energy-preview-canvas"></canvas>
+                </div>
+                <div class="energy-bar-wrap">
+                  <div class="energy-bar-track">
+                    <div class="energy-bar-fill" id="energy-bar-fill" style="height: 29%; background: var(--accent-blue);"></div>
+                  </div>
+                  <div class="energy-bar-label">Energy</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="energy-callout">
+              <div class="callout-box">
+                <p>More Amplitude<br>= More Energy!</p>
+                <p class="sub">Shaking harder puts more energy into the wave, making it taller.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Wave Calculator Widget -->
+          <div class="inline-widget widget-compact">
+            <h4 class="widget-title">Quick Wave Calculator</h4>
+            <div class="widget-controls">
+              <label>If amplitude doubles, energy is multiplied by:</label>
+              <input type="number" id="energy-calc" min="1" max="10" placeholder="?">
+              <button onclick="checkEnergyAnswer()">Check</button>
+            </div>
+            <div class="widget-feedback" id="energy-feedback"></div>
+            <div class="widget-explanation" style="display:none;" id="energy-explain">
+              Energy grows with amplitude<sup>2</sup>! If amplitude doubles (×2), energy quadruples (×4). This is because energy depends on both the height and the motion of the wave.
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== SLIDE 5: Wave Lab Simulation ========== -->
+        <div class="slide slide-top" data-title="Wave Lab">
+          <h2>Wave Lab</h2>
+          <div class="sim-container" style="flex: 1;">
+            <div class="sim-canvas-wrapper">
+              <canvas id="wave-lab-canvas"></canvas>
+            </div>
+            <div class="sim-controls">
+              <div class="sim-control-group" style="flex: 1;">
+                <label>Amplitude: <span class="value-display" id="amp-value">80</span> px</label>
+                <input type="range" id="amp-slider" min="10" max="140" value="80" step="1">
+              </div>
+              <div class="sim-control-group" style="flex: 1;">
+                <label>Wavelength: <span class="value-display" id="wl-value">200</span> px</label>
+                <input type="range" id="wl-slider" min="80" max="400" value="200" step="1">
+              </div>
+              <div style="display: flex; gap: 12px; align-items: flex-end;">
+                <button class="btn btn-primary" id="compare-btn" style="padding: 10px 24px; font-size: 1rem;">Compare</button>
+                <button class="btn btn-secondary" id="reset-btn" style="padding: 10px 24px; font-size: 1rem;">Reset</button>
+              </div>
+            </div>
+            <p style="text-align: center; margin-top: 10px; margin-bottom: 0; font-size: 1.15rem; color: var(--accent-yellow); font-weight: 600;">More Amplitude = More Energy</p>
+          </div>
+        </div>
+
+        <!-- ========== SLIDE 6: Measurement Challenge ========== -->
+        <div class="slide slide-top" data-title="Measurement Challenge">
+          <h2>Wave Measurement Challenge</h2>
+          <p class="text-secondary" style="margin-bottom: 16px; font-size: 1.1rem;">Select a wave, measure it using the grid, then reveal the answer!</p>
+
+          <div class="measure-challenge-container">
+            <!-- Toggle Buttons -->
+            <div class="measure-toggle-buttons">
+              <button class="measure-toggle-btn active" data-wave="A">Wave A</button>
+              <button class="measure-toggle-btn" data-wave="B">Wave B</button>
+              <button class="measure-toggle-btn" data-wave="C">Wave C</button>
+              <button class="measure-tools-toggle" id="measure-tools-toggle">Show Measurement Tools</button>
+            </div>
+
+            <!-- Single Large SVG Canvas -->
+            <div class="measure-canvas-container">
+              <svg id="measure-svg" viewBox="0 0 960 550" xmlns="http://www.w3.org/2000/svg">
+                <!-- Background Grid (every 30 units) -->
+                <g id="grid" opacity="0.15">
+                  <!-- Vertical lines every 30 units -->
+                  <line x1="80" y1="30" x2="80" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="110" y1="30" x2="110" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="140" y1="30" x2="140" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="170" y1="30" x2="170" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="200" y1="30" x2="200" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="230" y1="30" x2="230" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="260" y1="30" x2="260" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="290" y1="30" x2="290" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="320" y1="30" x2="320" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="350" y1="30" x2="350" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="380" y1="30" x2="380" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="410" y1="30" x2="410" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="440" y1="30" x2="440" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="470" y1="30" x2="470" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="500" y1="30" x2="500" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="530" y1="30" x2="530" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="560" y1="30" x2="560" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="590" y1="30" x2="590" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="620" y1="30" x2="620" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="650" y1="30" x2="650" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="680" y1="30" x2="680" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="710" y1="30" x2="710" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="740" y1="30" x2="740" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="770" y1="30" x2="770" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="800" y1="30" x2="800" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="830" y1="30" x2="830" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="860" y1="30" x2="860" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="890" y1="30" x2="890" y2="470" stroke="white" stroke-width="1"/>
+                  <line x1="920" y1="30" x2="920" y2="470" stroke="white" stroke-width="1"/>
+                  <!-- Horizontal lines every 30 units -->
+                  <line x1="40" y1="50" x2="920" y2="50" stroke="white" stroke-width="1"/>
+                  <line x1="40" y1="80" x2="920" y2="80" stroke="white" stroke-width="1"/>
+                  <line x1="40" y1="110" x2="920" y2="110" stroke="white" stroke-width="1"/>
+                  <line x1="40" y1="140" x2="920" y2="140" stroke="white" stroke-width="1"/>
+                  <line x1="40" y1="170" x2="920" y2="170" stroke="white" stroke-width="1"/>
+                  <line x1="40" y1="200" x2="920" y2="200" stroke="white" stroke-width="1"/>
+                  <line x1="40" y1="230" x2="920" y2="230" stroke="white" stroke-width="1"/>
+                  <line x1="40" y1="260" x2="920" y2="260" stroke="white" stroke-width="1"/>
+                  <line x1="40" y1="290" x2="920" y2="290" stroke="white" stroke-width="1"/>
+                  <line x1="40" y1="320" x2="920" y2="320" stroke="white" stroke-width="1"/>
+                  <line x1="40" y1="350" x2="920" y2="350" stroke="white" stroke-width="1"/>
+                  <line x1="40" y1="380" x2="920" y2="380" stroke="white" stroke-width="1"/>
+                  <line x1="40" y1="410" x2="920" y2="410" stroke="white" stroke-width="1"/>
+                  <line x1="40" y1="440" x2="920" y2="440" stroke="white" stroke-width="1"/>
+                  <line x1="40" y1="470" x2="920" y2="470" stroke="white" stroke-width="1"/>
+                </g>
+
+                <!-- Axis Labels -->
+                <g id="axis-labels" opacity="0.5">
+                  <!-- Horizontal axis ticks every 120 units -->
+                  <line x1="80" y1="475" x2="80" y2="485" stroke="white" stroke-width="2"/>
+                  <text x="80" y="500" fill="white" font-size="15" text-anchor="middle" font-family="Segoe UI, sans-serif">0</text>
+                  <line x1="200" y1="475" x2="200" y2="485" stroke="white" stroke-width="2"/>
+                  <text x="200" y="500" fill="white" font-size="15" text-anchor="middle" font-family="Segoe UI, sans-serif">60</text>
+                  <line x1="320" y1="475" x2="320" y2="485" stroke="white" stroke-width="2"/>
+                  <text x="320" y="500" fill="white" font-size="15" text-anchor="middle" font-family="Segoe UI, sans-serif">120</text>
+                  <line x1="440" y1="475" x2="440" y2="485" stroke="white" stroke-width="2"/>
+                  <text x="440" y="500" fill="white" font-size="15" text-anchor="middle" font-family="Segoe UI, sans-serif">180</text>
+                  <line x1="560" y1="475" x2="560" y2="485" stroke="white" stroke-width="2"/>
+                  <text x="560" y="500" fill="white" font-size="15" text-anchor="middle" font-family="Segoe UI, sans-serif">240</text>
+                  <line x1="680" y1="475" x2="680" y2="485" stroke="white" stroke-width="2"/>
+                  <text x="680" y="500" fill="white" font-size="15" text-anchor="middle" font-family="Segoe UI, sans-serif">300</text>
+                  <line x1="800" y1="475" x2="800" y2="485" stroke="white" stroke-width="2"/>
+                  <text x="800" y="500" fill="white" font-size="15" text-anchor="middle" font-family="Segoe UI, sans-serif">360</text>
+                  <line x1="920" y1="475" x2="920" y2="485" stroke="white" stroke-width="2"/>
+                  <text x="920" y="500" fill="white" font-size="15" text-anchor="middle" font-family="Segoe UI, sans-serif">420</text>
+
+                  <!-- Vertical axis ticks every 30 units -->
+                  <line x1="45" y1="110" x2="55" y2="110" stroke="white" stroke-width="2"/>
+                  <text x="35" y="115" fill="white" font-size="15" text-anchor="end" font-family="Segoe UI, sans-serif">60</text>
+                  <line x1="45" y1="140" x2="55" y2="140" stroke="white" stroke-width="2"/>
+                  <text x="35" y="145" fill="white" font-size="15" text-anchor="end" font-family="Segoe UI, sans-serif">50</text>
+                  <line x1="45" y1="170" x2="55" y2="170" stroke="white" stroke-width="2"/>
+                  <text x="35" y="175" fill="white" font-size="15" text-anchor="end" font-family="Segoe UI, sans-serif">40</text>
+                  <line x1="45" y1="200" x2="55" y2="200" stroke="white" stroke-width="2"/>
+                  <text x="35" y="205" fill="white" font-size="15" text-anchor="end" font-family="Segoe UI, sans-serif">30</text>
+                  <line x1="45" y1="230" x2="55" y2="230" stroke="white" stroke-width="2"/>
+                  <text x="35" y="235" fill="white" font-size="15" text-anchor="end" font-family="Segoe UI, sans-serif">20</text>
+                  <line x1="45" y1="260" x2="55" y2="260" stroke="white" stroke-width="2"/>
+                  <text x="35" y="265" fill="white" font-size="15" text-anchor="end" font-family="Segoe UI, sans-serif">0</text>
+                  <line x1="45" y1="290" x2="55" y2="290" stroke="white" stroke-width="2"/>
+                  <text x="35" y="295" fill="white" font-size="15" text-anchor="end" font-family="Segoe UI, sans-serif">-20</text>
+                  <line x1="45" y1="320" x2="55" y2="320" stroke="white" stroke-width="2"/>
+                  <text x="35" y="325" fill="white" font-size="15" text-anchor="end" font-family="Segoe UI, sans-serif">-30</text>
+                  <line x1="45" y1="350" x2="55" y2="350" stroke="white" stroke-width="2"/>
+                  <text x="35" y="355" fill="white" font-size="15" text-anchor="end" font-family="Segoe UI, sans-serif">-40</text>
+                  <line x1="45" y1="380" x2="55" y2="380" stroke="white" stroke-width="2"/>
+                  <text x="35" y="385" fill="white" font-size="15" text-anchor="end" font-family="Segoe UI, sans-serif">-50</text>
+                </g>
+
+                <!-- Rest Position Line -->
+                <line x1="80" y1="260" x2="920" y2="260" stroke="rgba(255,255,255,0.3)" stroke-width="2.5" stroke-dasharray="12,7"/>
+                <text x="925" y="266" fill="rgba(255,255,255,0.5)" font-size="17" font-weight="600" text-anchor="start" font-family="Segoe UI, sans-serif">Rest</text>
+
+                <!-- Wave Path (will be updated by JavaScript) -->
+                <path id="wave-path" d="" fill="none" stroke="#00e5ff" stroke-width="5" stroke-linecap="round"/>
+
+                <!-- Wave Label -->
+                <text id="wave-label" x="80" y="450" fill="rgba(255,255,255,0.6)" font-size="22" font-weight="700" font-family="Segoe UI, sans-serif">Wave A</text>
+              </svg>
+            </div>
+
+            <!-- Reveal Answer Section -->
+            <div class="measure-reveal-section">
+              <div class="measure-answer" id="measure-answer">
+                <!-- Answer text will be inserted here -->
+              </div>
+              <button class="measure-reveal-btn" id="measure-reveal-btn">Reveal Answer</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== SLIDE 7: Real-World Waves ========== -->
+        <div class="slide slide-top" data-title="Real-World Waves">
+          <h2>Real-World Waves</h2>
+          <p class="text-secondary" style="margin-bottom: 16px; font-size: 1.1rem;">Click each card to see the wave connection!</p>
+
+          <div class="rw-grid stagger-children">
+            <div class="rw-card animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <div class="rw-icon">&#127754;</div>
+              <div class="rw-title">Amplitude</div>
+              <div class="rw-vs">Tsunami vs. Pond Ripple</div>
+              <div class="rw-detail">A tsunami has <strong>huge amplitude</strong> (tall wave = massive energy). A pond ripple has tiny amplitude (small wave = little energy).</div>
+            </div>
+            <div class="rw-card animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <div class="rw-icon">&#127928;</div>
+              <div class="rw-title">Wavelength</div>
+              <div class="rw-vs">Bass Guitar vs. Piccolo</div>
+              <div class="rw-detail">Bass notes have <strong>long wavelengths</strong> (deep, low sounds). A piccolo makes <strong>short wavelengths</strong> (high, squeaky sounds).</div>
+            </div>
+            <div class="rw-card animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <div class="rw-icon">&#128241;</div>
+              <div class="rw-title">Amplitude</div>
+              <div class="rw-vs">Earthquake vs. Vibrating Phone</div>
+              <div class="rw-detail">An earthquake sends waves with <strong>enormous amplitude</strong> &mdash; enough energy to move buildings! Your phone vibrating? Tiny amplitude, tiny energy.</div>
+            </div>
+            <div class="rw-card animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <div class="rw-icon">&#127759;</div>
+              <div class="rw-title">Amplitude</div>
+              <div class="rw-vs">Major Earthquake vs. Minor Tremor</div>
+              <div class="rw-detail">A <strong>magnitude 8 earthquake</strong> has waves with much larger amplitude than a magnitude 3 tremor. The bigger amplitude carries far more destructive energy through the ground!</div>
+            </div>
+            <div class="rw-card animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <div class="rw-icon">&#127928;</div>
+              <div class="rw-title">Amplitude</div>
+              <div class="rw-vs">Loud Guitar vs. Quiet Guitar</div>
+              <div class="rw-detail">When you <strong>pluck a guitar string hard</strong>, the string vibrates with big amplitude &mdash; creating loud sound! A gentle pluck makes small amplitude waves, so it sounds quiet.</div>
+            </div>
+            <div class="rw-card animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <div class="rw-icon">&#128242;</div>
+              <div class="rw-title">Amplitude</div>
+              <div class="rw-vs">Strong Signal vs. Weak Signal</div>
+              <div class="rw-detail"><strong>Radio signals</strong> use waves too! A strong signal has <strong>big amplitude</strong> (clear sound), while a weak signal has small amplitude (static and fading).</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== SLIDE 8: Hands-On: Rope Waves ========== -->
+        <div class="slide slide-top" data-title="Rope Waves">
+          <h2>Hands-On: Rope Waves</h2>
+          <p class="text-secondary" style="margin-bottom: 16px;">Grab a long rope with a partner and try each challenge!</p>
+
+          <div class="card-grid card-grid-2 stagger-children">
+            <div class="card card-highlight animate-on-enter" style="border-left-color: var(--accent-green);">
+              <h3 style="color: var(--accent-green); margin-bottom: 8px;">Challenge 1</h3>
+              <p class="text-large" style="margin-bottom: 6px;">Make a wave with <strong>BIG amplitude!</strong></p>
+              <p class="text-secondary" style="font-size: 1.05rem;">Shake the rope up and down HARD. Watch how tall the wave gets!</p>
+            </div>
+            <div class="card card-highlight animate-on-enter" style="border-left-color: var(--accent-blue);">
+              <h3 style="color: var(--accent-blue); margin-bottom: 8px;">Challenge 2</h3>
+              <p class="text-large" style="margin-bottom: 6px;">Now make one with <strong>SMALL amplitude</strong></p>
+              <p class="text-secondary" style="font-size: 1.05rem;">Gentle, small shakes. See how the wave is shorter and has less energy.</p>
+            </div>
+            <div class="card card-highlight animate-on-enter" style="border-left-color: var(--accent-orange);">
+              <h3 style="color: var(--accent-orange); margin-bottom: 8px;">Challenge 3</h3>
+              <p class="text-large" style="margin-bottom: 6px;">Make a wave with <strong>LONG wavelength</strong></p>
+              <p class="text-secondary" style="font-size: 1.05rem;">Slow, wide shakes. The peaks are far apart from each other.</p>
+            </div>
+            <div class="card card-highlight animate-on-enter" style="border-left-color: var(--accent-purple);">
+              <h3 style="color: var(--accent-purple); margin-bottom: 8px;">Challenge 4</h3>
+              <p class="text-large" style="margin-bottom: 6px;">Now <strong>SHORT wavelength!</strong></p>
+              <p class="text-secondary" style="font-size: 1.05rem;">Fast, tight shakes. The peaks are bunched close together!</p>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 20px; text-align: center; border: 2px dashed var(--accent-cyan);">
+            <p class="text-large" style="margin: 0; color: var(--accent-cyan);">Draw what you see! Sketch each wave in your notebook and label the amplitude and wavelength.</p>
+          </div>
+        </div>
+
+        <!-- ========== SLIDE 9: Knowledge Check ========== -->
+        <div class="slide slide-top" data-title="Knowledge Check">
+          <h2>Knowledge Check</h2>
+
+          <div style="display: flex; flex-direction: column; gap: 24px; flex: 1;">
+            <!-- Quiz 1 -->
+            <div id="quiz-crest"></div>
+
+            <!-- Quiz 2 -->
+            <div id="quiz-energy"></div>
+
+            <!-- Discussion -->
+            <div id="discussion-shake"></div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <div class="bottom-nav">
+      <div class="bottom-nav-section left">
+        <span style="color: var(--accent-purple);">4-PS4-1 &bull; MS-PS4-1</span>
+      </div>
+      <div class="bottom-nav-section center" style="display: flex; align-items: center; gap: 16px;">
+        <button class="btn btn-nav" id="prev-btn">&#9664; Back</button>
+        <span style="color: var(--text-secondary);">Day 2 of 10</span>
+        <button class="btn btn-nav" id="next-btn">Next &#9654;</button>
+      </div>
+      <div class="bottom-nav-section right">
+        <span style="color: var(--text-secondary); font-size: 0.9rem;">Press T for teacher notes</span>
+      </div>
+    </div>
+  </div>
+
+  <button class="teacher-notes-toggle">T</button>
+  <div class="teacher-notes-panel">
+    <h3>Teacher Notes</h3>
+    <div class="note-item">
+      <div class="note-timing">Timing Guide (9 slides, ~45 min)</div>
+      Slide 1 Review: ~3 min | Slide 2 Diagram: ~3 min | Slide 3 Vocabulary: ~5 min | Slide 4 Energy: ~5 min | Slide 5 Wave Lab: ~10 min | Slide 6 Challenge: ~4 min | Slide 7 Real-World: ~4 min | Slide 8 Rope Activity: ~8 min | Slide 9 Quiz: ~3 min
+    </div>
+    <div class="note-item">
+      <div class="note-materials" style="color: var(--accent-green);">Materials Needed</div>
+      Long jump rope or thick rope, markers + paper for each student
+    </div>
+    <div class="note-item">
+      <div class="note-timing" style="color: var(--accent-cyan);">Slides 2-3: Wave Parts &amp; Vocab</div>
+      Show the diagram first (Slide 2) and let students study it. Then move to Slide 3 to check understanding. Click each card and ask students to explain BEFORE revealing the definition.
+    </div>
+    <div class="note-item">
+      <div class="note-timing" style="color: var(--accent-cyan);">Slide 4: Energy &amp; Amplitude</div>
+      Use the slider interactively. Ask: "What happens to the energy bar as I increase amplitude?" Reinforce the key idea: bigger wave = more energy. This is the single most important takeaway from Day 2.
+    </div>
+    <div class="note-item">
+      <div class="note-timing" style="color: var(--accent-cyan);">Slide 5: Wave Lab</div>
+      The simulation is great for visual learners. Spend time adjusting sliders and asking students to predict what will happen BEFORE you move the slider. "If I increase the amplitude, what do you think will change?" Use Compare mode to freeze one wave and overlay another.
+    </div>
+    <div class="note-item">
+      <div class="note-timing" style="color: var(--accent-cyan);">Slide 6: Measurement Challenge</div>
+      Before clicking to reveal, ask students to call out their estimates. Celebrate close guesses. This builds measurement intuition.
+    </div>
+    <div class="note-item">
+      <div class="note-timing" style="color: var(--accent-cyan);">Key Misconception</div>
+      Students often confuse amplitude with wavelength. Use the rope activity (Slide 8) to reinforce: shaking harder changes amplitude; shaking faster changes wavelength.
+    </div>
+    <div class="note-item">
+      <div class="note-timing" style="color: var(--accent-purple);">Standards Alignment</div>
+      4-PS4-1: Develop a model of waves to describe patterns in terms of amplitude and wavelength.<br>
+      MS-PS4-1: Use mathematical representations to describe a simple model for waves.
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/simulations/wave-lab.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+      /* ---- Slide 1: Review reveal ---- */
+      var reviewCard = document.getElementById('review-reveal-card');
+      if (reviewCard) {
+        reviewCard.addEventListener('click', function() {
+          document.getElementById('review-blank-1').classList.remove('hidden');
+          document.getElementById('review-blank-2').classList.remove('hidden');
+        });
+      }
+
+      /* ---- Slide 1: Review poll ---- */
+      QuizManager.createPoll(
+        'review-poll',
+        'What is a wave?',
+        [
+          'Moving matter',
+          'A repeating pattern that transfers energy',
+          'A type of water',
+          'A sound'
+        ],
+        1,
+        'A wave is a repeating disturbance that transfers energy from one place to another without transferring matter.'
+      );
+
+      /* ---- Slide 4: Energy preview mini-canvas ---- */
+      var energySlider = document.getElementById('energy-amp-slider');
+      var energyBarFill = document.getElementById('energy-bar-fill');
+      var energyCanvas = document.getElementById('energy-preview-canvas');
+      var energyCtx = energyCanvas ? energyCanvas.getContext('2d') : null;
+      var energyPhase = 0;
+      var energyAmp = 40;
+      var energyAnimId = null;
+
+      function resizeEnergyCanvas() {
+        if (!energyCanvas) return;
+        var wrap = energyCanvas.parentElement;
+        if (!wrap) return;
+        var rect = wrap.getBoundingClientRect();
+        var dpr = window.devicePixelRatio || 1;
+        var w = rect.width || 300;
+        var h = 80;
+        energyCanvas.width = w * dpr;
+        energyCanvas.height = h * dpr;
+        energyCanvas.style.width = w + 'px';
+        energyCanvas.style.height = h + 'px';
+        energyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawEnergyWave() {
+        if (!energyCtx) return;
+        var w = energyCanvas.width / (window.devicePixelRatio || 1);
+        var h = 80;
+        var cy = h / 2;
+        energyCtx.clearRect(0, 0, w, h);
+        // rest line
+        energyCtx.save();
+        energyCtx.setLineDash([6, 4]);
+        energyCtx.strokeStyle = 'rgba(255,255,255,0.15)';
+        energyCtx.lineWidth = 1;
+        energyCtx.beginPath();
+        energyCtx.moveTo(0, cy);
+        energyCtx.lineTo(w, cy);
+        energyCtx.stroke();
+        energyCtx.setLineDash([]);
+        energyCtx.restore();
+        // wave
+        var scaledAmp = energyAmp * (cy - 4) / 140;
+        energyCtx.strokeStyle = '#00e5ff';
+        energyCtx.lineWidth = 3;
+        energyCtx.lineCap = 'round';
+        energyCtx.beginPath();
+        for (var x = 0; x <= w; x++) {
+          var y = cy - scaledAmp * Math.sin((2 * Math.PI / 160) * x + energyPhase);
+          if (x === 0) energyCtx.moveTo(x, y);
+          else energyCtx.lineTo(x, y);
+        }
+        energyCtx.stroke();
+      }
+
+      function animateEnergy(ts) {
+        energyPhase += 0.03;
+        drawEnergyWave();
+        energyAnimId = requestAnimationFrame(animateEnergy);
+      }
+
+      if (energySlider) {
+        energySlider.addEventListener('input', function() {
+          energyAmp = parseInt(this.value, 10);
+          var pct = Math.round((energyAmp - 10) / 130 * 100);
+          if (energyBarFill) {
+            energyBarFill.style.height = pct + '%';
+            if (pct < 33) energyBarFill.style.background = 'var(--accent-blue)';
+            else if (pct < 66) energyBarFill.style.background = 'var(--accent-green)';
+            else energyBarFill.style.background = 'var(--accent-orange)';
+          }
+        });
+      }
+
+      /* Start/stop energy preview based on slide visibility */
+      document.addEventListener('slidechanged', function(e) {
+        if (e.detail.title === 'Energy & Amplitude') {
+          resizeEnergyCanvas();
+          if (!energyAnimId) energyAnimId = requestAnimationFrame(animateEnergy);
+        } else {
+          if (energyAnimId) {
+            cancelAnimationFrame(energyAnimId);
+            energyAnimId = null;
+          }
+        }
+      });
+
+      /* ---- Slide 5: Wave Lab simulation ---- */
+      var waveLab = null;
+      document.addEventListener('slidechanged', function(e) {
+        if (e.detail.title === 'Wave Lab') {
+          if (!waveLab) {
+            waveLab = new WaveLabSim('wave-lab-canvas');
+          } else {
+            waveLab.activate();
+          }
+        } else {
+          if (waveLab) waveLab.deactivate();
+        }
+      });
+
+      /* ---- Slide 9: Knowledge Check quizzes ---- */
+      QuizManager.createPoll(
+        'quiz-crest',
+        'The highest point of a wave is called the ___',
+        ['Amplitude', 'Crest', 'Trough', 'Wavelength'],
+        1,
+        'The crest is the highest point of a wave. Amplitude is the height measurement, not the point itself!'
+      );
+
+      QuizManager.createPoll(
+        'quiz-energy',
+        'Which wave has more energy? Wave A has amplitude of 2 cm. Wave B has amplitude of 8 cm.',
+        ['Wave A', 'Wave B'],
+        1,
+        'Higher amplitude means more energy! Wave B has 4 times the amplitude of Wave A.'
+      );
+
+      QuizManager.createDiscussion(
+        'discussion-shake',
+        'If you shake a rope harder, what happens to the wave?',
+        'The amplitude increases! Shaking harder puts more energy into the wave, making it taller. The wavelength stays about the same unless you also change how fast you shake.'
+      );
+
+      /* ---- Slide 6: Measurement Challenge Interactive ---- */
+      var measureWaves = {
+        'A': {
+          // Amplitude: 60 units (260 ± 60), Wavelength: 120 units - larger amplitude for easier measurement
+          path: 'M80 260 Q140 200,200 260 Q260 320,320 260 Q380 200,440 260 Q500 320,560 260 Q620 200,680 260 Q740 320,800 260 Q860 200,920 260',
+          answer: 'Amplitude = <strong>60 units</strong> (rest to crest) | Wavelength = <strong>120 units</strong> (crest to crest)'
+        },
+        'B': {
+          // Amplitude: 90 units (260 ± 90), Wavelength: 200 units - large amplitude, long wavelength
+          path: 'M80 260 Q180 170,280 260 Q380 350,480 260 Q580 170,680 260 Q780 350,880 260',
+          answer: 'Amplitude = <strong>90 units</strong> (rest to crest) | Wavelength = <strong>200 units</strong> (crest to crest)'
+        },
+        'C': {
+          // Amplitude: 30 units (260 ± 30), Wavelength: 60 units - smaller wave for variety
+          path: 'M80 260 Q110 230,140 260 Q170 290,200 260 Q230 230,260 260 Q290 290,320 260 Q350 230,380 260 Q410 290,440 260 Q470 230,500 260 Q530 290,560 260 Q590 230,620 260 Q650 290,680 260 Q710 230,740 260 Q770 290,800 260 Q830 230,860 260 Q890 290,920 260',
+          answer: 'Amplitude = <strong>30 units</strong> (rest to crest) | Wavelength = <strong>60 units</strong> (crest to crest)'
+        }
+      };
+
+      var currentWave = 'A';
+      var answerRevealed = false;
+
+      function updateWaveDisplay(waveKey) {
+        var wave = measureWaves[waveKey];
+
+        // Update wave path
+        document.getElementById('wave-path').setAttribute('d', wave.path);
+
+        // Update wave label
+        document.getElementById('wave-label').textContent = 'Wave ' + waveKey;
+
+        // Hide answer when switching waves
+        var answerEl = document.getElementById('measure-answer');
+        answerEl.classList.remove('visible');
+        answerRevealed = false;
+      }
+
+      // Toggle button click handlers
+      var toggleButtons = document.querySelectorAll('.measure-toggle-btn');
+      toggleButtons.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          // Remove active class from all buttons
+          toggleButtons.forEach(function(b) { b.classList.remove('active'); });
+          // Add active class to clicked button
+          this.classList.add('active');
+          // Update wave display
+          currentWave = this.getAttribute('data-wave');
+          updateWaveDisplay(currentWave);
+        });
+      });
+
+      // Reveal answer button
+      var revealBtn = document.getElementById('measure-reveal-btn');
+      var answerEl = document.getElementById('measure-answer');
+      if (revealBtn && answerEl) {
+        revealBtn.addEventListener('click', function() {
+          if (!answerRevealed) {
+            answerEl.innerHTML = measureWaves[currentWave].answer;
+            answerEl.classList.add('visible');
+            answerRevealed = true;
+          } else {
+            answerEl.classList.remove('visible');
+            answerRevealed = false;
+          }
+        });
+      }
+
+      // Initialize with Wave A
+      updateWaveDisplay('A');
+
+      /* ---- Slide 6: Measurement Tools Toggle ---- */
+      var measureToolsToggle = document.getElementById('measure-tools-toggle');
+      var grid = document.getElementById('grid');
+      var axisLabels = document.getElementById('axis-labels');
+      var toolsVisible = true;
+
+      if (measureToolsToggle) {
+        measureToolsToggle.addEventListener('click', function() {
+          toolsVisible = !toolsVisible;
+          if (toolsVisible) {
+            grid.classList.remove('hidden');
+            axisLabels.classList.remove('hidden');
+            this.textContent = 'Hide Measurement Tools';
+          } else {
+            grid.classList.add('hidden');
+            axisLabels.classList.add('hidden');
+            this.textContent = 'Show Measurement Tools';
+          }
+        });
+      }
+
+    });
+
+    /* ---- Slide 4: Wave Calculator Widget (global function) ---- */
+    function checkEnergyAnswer() {
+      var input = document.getElementById('energy-calc');
+      var feedback = document.getElementById('energy-feedback');
+      var explain = document.getElementById('energy-explain');
+      var answer = parseInt(input.value);
+
+      if (answer === 4) {
+        feedback.className = 'widget-feedback correct';
+        feedback.textContent = '✓ Correct! Energy = amplitude²';
+        explain.style.display = 'block';
+      } else if (answer === 2) {
+        feedback.className = 'widget-feedback incorrect';
+        feedback.textContent = 'Not quite! Energy grows faster than amplitude. Think about squaring.';
+        explain.style.display = 'none';
+      } else {
+        feedback.className = 'widget-feedback incorrect';
+        feedback.textContent = 'Try again. Think about amplitude² (amplitude squared).';
+        explain.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 5: Light Waves | Sound & Light Waves</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    /* ---- Slide 1: Hook ---- */
+    .hook-question {
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .hook-question strong {
+      -webkit-text-fill-color: var(--accent-yellow);
+    }
+
+    .hook-question:first-child {
+      background: linear-gradient(135deg, rgba(179, 136, 255, 0.1), rgba(0, 229, 255, 0.05));
+      border-radius: var(--border-radius);
+      padding: 20px 32px;
+      border: 1px solid rgba(179, 136, 255, 0.2);
+    }
+
+    .hook-question:nth-child(2) {
+      background: linear-gradient(135deg, rgba(255, 215, 64, 0.1), rgba(255, 171, 64, 0.05));
+      border-radius: var(--border-radius);
+      padding: 20px 32px;
+      border: 1px solid rgba(255, 215, 64, 0.2);
+    }
+
+    .hook-sense-cards {
+      display: flex;
+      gap: 60px;
+      justify-content: center;
+      margin: 32px 0;
+    }
+
+    .sense-card {
+      width: 200px;
+      height: 200px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+
+    .sense-card:hover {
+      transform: scale(1.08);
+    }
+
+    .sense-card .sense-icon {
+      font-size: 5rem;
+      line-height: 1;
+    }
+
+    .sense-card-sound {
+      background: linear-gradient(135deg, rgba(179, 136, 255, 0.25), rgba(179, 136, 255, 0.08));
+      border: 2px solid rgba(179, 136, 255, 0.5);
+      color: #b388ff;
+      box-shadow: 0 0 30px rgba(179, 136, 255, 0.15);
+    }
+
+    .sense-card-light {
+      background: linear-gradient(135deg, rgba(255, 215, 64, 0.25), rgba(255, 171, 64, 0.08));
+      border: 2px solid rgba(255, 215, 64, 0.5);
+      color: #ffd740;
+      box-shadow: 0 0 30px rgba(255, 215, 64, 0.15);
+    }
+
+    /* ---- Slide 2: Light Is a Wave ---- */
+    .light-wave-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+      max-width: 950px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .light-wave-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 1.35rem;
+      padding: 16px 22px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      border-left: 4px solid var(--accent-yellow);
+    }
+
+    .light-wave-points li .point-icon {
+      font-size: 1.7rem;
+      flex-shrink: 0;
+      width: 40px;
+      text-align: center;
+    }
+
+    /* ---- Slide 3: Comparison ---- */
+    .speed-highlight {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-family: 'Cascadia Code', 'Fira Code', monospace;
+    }
+
+    .speed-sound {
+      background: rgba(179, 136, 255, 0.15);
+      color: #b388ff;
+    }
+
+    .speed-light {
+      background: rgba(255, 215, 64, 0.15);
+      color: #ffd740;
+    }
+
+    /* ---- Slide 4: Speed of Light ---- */
+    .speed-facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      max-width: 1100px;
+      margin: 24px auto 0;
+    }
+
+    .speed-fact-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 24px;
+      border: 2px solid rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .speed-fact-card:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-2px);
+    }
+
+    .speed-fact-card .speed-fact-icon {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .speed-fact-card .speed-fact-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+
+    .speed-fact-card .speed-fact-detail {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s ease, opacity 0.3s ease;
+    }
+
+    .speed-fact-card.revealed .speed-fact-detail {
+      max-height: 200px;
+      opacity: 1;
+      margin-top: 8px;
+    }
+
+    /* ---- Light Travel Time Calculator Widget ---- */
+    .inline-widget {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 24px 28px;
+      border: 2px solid rgba(0, 229, 255, 0.3);
+      max-width: 800px;
+      margin: 20px auto 0;
+    }
+
+    .widget-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin: 0 0 16px 0;
+      text-align: center;
+    }
+
+    .widget-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .widget-controls label {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .widget-controls select {
+      padding: 8px 16px;
+      font-size: 1rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(0, 229, 255, 0.3);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: 600;
+    }
+
+    .widget-controls select:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .widget-controls select:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.1);
+    }
+
+    .widget-display {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .widget-result {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-yellow);
+      text-align: center;
+      padding: 12px;
+      background: rgba(255, 215, 64, 0.08);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 215, 64, 0.2);
+    }
+
+    .widget-result span {
+      color: var(--accent-cyan);
+      font-family: 'Cascadia Code', 'Fira Code', monospace;
+    }
+
+    .widget-result-secondary {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-align: center;
+      padding: 10px;
+      background: rgba(179, 136, 255, 0.08);
+      border-radius: 8px;
+      border: 1px solid rgba(179, 136, 255, 0.2);
+    }
+
+    .widget-result-secondary span {
+      color: #b388ff;
+      font-weight: 700;
+    }
+
+    .widget-explanation {
+      text-align: center;
+      font-size: 1.05rem;
+      color: var(--accent-green);
+      font-weight: 600;
+      padding: 10px;
+      background: rgba(102, 255, 178, 0.08);
+      border-radius: 8px;
+      border: 1px solid rgba(102, 255, 178, 0.2);
+    }
+
+    /* ---- Wavelength Explorer Widget ---- */
+    .wavelength-widget {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 24px 28px;
+      border: 2px solid rgba(255, 215, 64, 0.3);
+      max-width: 900px;
+      margin: 20px auto 0;
+    }
+
+    .wavelength-slider-container {
+      margin-bottom: 16px;
+    }
+
+    .wavelength-slider {
+      width: 100%;
+      height: 40px;
+      border-radius: 20px;
+      background: linear-gradient(90deg, #8b00ff, #4b0082, #0000ff, #0077ff, #00ff00, #ffff00, #ff7700, #ff0000);
+      position: relative;
+      cursor: pointer;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .wavelength-marker {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 20px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 3px solid #000;
+      border-radius: 4px;
+      cursor: grab;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      transition: transform 0.1s ease;
+    }
+
+    .wavelength-marker:active {
+      cursor: grabbing;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .wavelength-display {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .wavelength-info-box {
+      padding: 12px 16px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .wavelength-info-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .wavelength-info-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      font-family: 'Cascadia Code', 'Fira Code', monospace;
+    }
+
+    .wavelength-preview {
+      height: 80px;
+      border-radius: 8px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      margin-bottom: 12px;
+    }
+
+    /* ---- EM Spectrum Quiz Widget ---- */
+    .em-quiz-widget {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 24px 28px;
+      border: 2px solid rgba(179, 136, 255, 0.3);
+      max-width: 900px;
+      margin: 20px auto 0;
+    }
+
+    .em-quiz-scenario {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      border-left: 4px solid var(--accent-purple);
+    }
+
+    .em-quiz-question {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent-yellow);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .em-quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .em-quiz-option {
+      padding: 14px 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .em-quiz-option:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .em-quiz-option.selected {
+      border-color: var(--accent-blue);
+      background: rgba(100, 181, 246, 0.15);
+    }
+
+    .em-quiz-option.correct {
+      border-color: var(--accent-green);
+      background: rgba(102, 255, 178, 0.15);
+    }
+
+    .em-quiz-option.incorrect {
+      border-color: var(--accent-red);
+      background: rgba(255, 82, 82, 0.15);
+    }
+
+    .em-quiz-feedback {
+      padding: 14px 20px;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-align: center;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .em-quiz-feedback.correct {
+      background: rgba(102, 255, 178, 0.15);
+      border: 2px solid var(--accent-green);
+      color: var(--accent-green);
+      display: block;
+    }
+
+    .em-quiz-feedback.incorrect {
+      background: rgba(255, 82, 82, 0.15);
+      border: 2px solid var(--accent-red);
+      color: var(--accent-red);
+      display: block;
+    }
+
+    .em-quiz-controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .em-quiz-btn {
+      padding: 10px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: 2px solid var(--accent-purple);
+      background: rgba(179, 136, 255, 0.15);
+      color: var(--accent-purple);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .em-quiz-btn:hover {
+      background: rgba(179, 136, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .em-quiz-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .em-quiz-score {
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-top: 16px;
+      padding: 12px;
+      background: rgba(0, 229, 255, 0.08);
+      border-radius: 8px;
+      border: 2px solid rgba(0, 229, 255, 0.2);
+    }
+
+    /* ---- Slide 5: EM Spectrum ---- */
+    .spectrum-visual {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto 12px;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .spectrum-section {
+      flex: 1;
+      padding: 10px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border-right: 1px solid rgba(255, 255, 255, 0.15);
+      transition: flex 0.3s ease;
+      min-width: 0;
+    }
+
+    .spectrum-section:last-child {
+      border-right: none;
+    }
+
+    .spectrum-section.visible-section {
+      flex: 2.5;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      position: relative;
+    }
+
+    .spectrum-section .section-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+
+    .spectrum-section .section-example {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.3;
+    }
+
+    .spectrum-radio    { background: #3a7bd5; }
+    .spectrum-micro    { background: #00897b; }
+    .spectrum-infrared { background: #c62828; }
+    .spectrum-visible  {
+      background: linear-gradient(90deg, #ff0000, #ff7700, #ffff00, #00ff00, #0077ff, #0000ff, #4b0082, #8b00ff);
+    }
+    .spectrum-uv       { background: #6a1b9a; }
+    .spectrum-xray     { background: #1565c0; }
+    .spectrum-gamma    { background: #4a148c; }
+
+    .wavelength-arrow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: 4px auto 10px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.5);
+      font-weight: 600;
+    }
+
+    .spectrum-insight {
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--accent-yellow);
+      padding: 12px;
+      background: rgba(255, 215, 64, 0.08);
+      border: 2px solid rgba(255, 215, 64, 0.2);
+      border-radius: var(--border-radius);
+      max-width: 800px;
+      margin: 8px auto 0;
+    }
+
+    /* ---- Slide 6: ROY G BIV ---- */
+    .roygbiv-strip {
+      display: flex;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto 12px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .roygbiv-color {
+      flex: 1;
+      padding: 18px 4px;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 700;
+      color: rgba(0, 0, 0, 0.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .roygbiv-color .color-wl {
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0.7;
+    }
+
+    .roygbiv-red     { background: #ff0000; color: #fff; }
+    .roygbiv-orange  { background: #ff7700; }
+    .roygbiv-yellow  { background: #ffff00; }
+    .roygbiv-green   { background: #00cc00; }
+    .roygbiv-blue    { background: #0066ff; color: #fff; }
+    .roygbiv-indigo  { background: #4b0082; color: #fff; }
+    .roygbiv-violet  { background: #8b00ff; color: #fff; }
+
+    .wavelength-note {
+      display: flex;
+      justify-content: space-between;
+      max-width: 1100px;
+      margin: 2px auto 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .wavelength-note .long-wl {
+      color: #ff5252;
+    }
+
+    .wavelength-note .short-wl {
+      color: #b388ff;
+    }
+
+    /* ---- Slide 7: Sim instruction ---- */
+    .sim-instruction {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    /* ---- Slide 8: Beyond Visible ---- */
+    .beyond-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .beyond-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .beyond-card:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-2px);
+    }
+
+    .beyond-card .beyond-icon {
+      font-size: 2.8rem;
+      margin-bottom: 8px;
+    }
+
+    .beyond-card .beyond-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .beyond-card .beyond-use {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .beyond-card .beyond-fun {
+      font-size: 1rem;
+      color: var(--accent-green);
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s ease, opacity 0.3s ease;
+      line-height: 1.4;
+    }
+
+    .beyond-card.revealed .beyond-fun {
+      max-height: 200px;
+      opacity: 1;
+      margin-top: 8px;
+    }
+
+    .beyond-card-radio   { border-top: 4px solid #3a7bd5; }
+    .beyond-card-radio   .beyond-name { color: #5ca0f2; }
+    .beyond-card-micro   { border-top: 4px solid #00897b; }
+    .beyond-card-micro   .beyond-name { color: #4db6ac; }
+    .beyond-card-ir      { border-top: 4px solid #c62828; }
+    .beyond-card-ir      .beyond-name { color: #ef5350; }
+    .beyond-card-uv      { border-top: 4px solid #6a1b9a; }
+    .beyond-card-uv      .beyond-name { color: #ab47bc; }
+    .beyond-card-xray    { border-top: 4px solid #1565c0; }
+    .beyond-card-xray    .beyond-name { color: #42a5f5; }
+    .beyond-card-gamma   { border-top: 4px solid #4a148c; }
+    .beyond-card-gamma   .beyond-name { color: #9c27b0; }
+
+    /* ---- Slide 9: Hands-On ---- */
+    .activity-section {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 24px 28px;
+      border: 2px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 20px;
+    }
+
+    .activity-section h3 {
+      margin-bottom: 12px;
+    }
+
+    .activity-section .activity-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .activity-label-prism { color: var(--accent-yellow); }
+    .activity-label-ir { color: var(--accent-red); }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.15rem;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 8px;
+      border-left: 4px solid var(--accent-orange);
+    }
+
+    .step-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-orange), var(--accent-yellow));
+      color: #0a1628;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      flex: 1;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .step-text .step-highlight {
+      font-weight: 700;
+    }
+
+    .step-text .step-result {
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    /* ---- Slide 10: Knowledge Check ---- */
+    .quiz-section {
+      margin-bottom: 20px;
+    }
+
+    .quiz-section-number {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+      <div class="nav-left">
+        <a href="../index.html" class="nav-brand">Sound &amp; Light Waves</a>
+        <span class="nav-day-title">Day 5: Light Waves</span>
+      </div>
+      <div class="nav-center">
+        <span class="nav-section-indicator"></span>
+        <div class="nav-section-dots"></div>
+      </div>
+      <div class="nav-right">
+        <span class="nav-slide-title"></span>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="slides-container">
+
+        <!-- ==================== SLIDE 1: HOOK ==================== -->
+        <div class="slide slide-centered" data-title="Hook">
+          <div style="max-width: 800px; margin: 0 auto;">
+            <div class="hook-question animate-on-enter" style="margin-bottom: 20px;">
+              We can <strong>HEAR</strong> sound... but can we "hear" light?
+            </div>
+            <div class="hook-question animate-on-enter">
+              We can <strong>SEE</strong> light... but can we "see" sound?
+            </div>
+
+            <div class="hook-sense-cards stagger-children" style="margin-top: 36px; margin-bottom: 36px;">
+              <div class="sense-card sense-card-sound animate-on-enter">
+                <span class="sense-icon">&#128066;</span>
+                <span>Sound</span>
+              </div>
+              <div class="sense-card sense-card-light animate-on-enter">
+                <span class="sense-icon">&#128065;</span>
+                <span>Light</span>
+              </div>
+            </div>
+
+            <div class="discussion-prompt animate-on-enter" style="max-width: 700px; margin: 0 auto;">
+              <div class="discussion-icon">&#128172;</div>
+              <div class="discussion-question">What do sound and light have in common? How are they different?</div>
+              <div class="discussion-hint" style="font-size: 1.05rem; color: var(--text-secondary);">
+                Think about what you learned in the last four days. Both are waves... but are they the same kind of wave?
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 2: LIGHT IS A WAVE ==================== -->
+        <div class="slide slide-top" data-title="Light Is a Wave">
+          <h2>Light Is a Wave</h2>
+
+          <ul class="light-wave-points stagger-children">
+            <li class="animate-on-enter">
+              <span class="point-icon">&#9889;</span>
+              <span>Light is an <strong>ELECTROMAGNETIC</strong> wave &mdash; it is made of electric and magnetic fields vibrating together</span>
+            </li>
+            <li class="animate-on-enter">
+              <span class="point-icon">&#127756;</span>
+              <span>Unlike sound, light <strong>CAN travel through empty space</strong> &mdash; no medium needed! That is how sunlight reaches us across 93 million miles!</span>
+            </li>
+            <li class="animate-on-enter">
+              <span class="point-icon">&#12336;</span>
+              <span>Light is a <strong>TRANSVERSE</strong> wave &mdash; the vibrations are perpendicular to the direction the wave travels</span>
+            </li>
+          </ul>
+
+          <div class="key-term-box" style="max-width: 900px; margin: 16px auto 0;">
+            <div class="term">Electromagnetic wave</div>
+            <div class="definition">A wave made of electric and magnetic fields that can travel through empty space &mdash; no medium needed!</div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 3: SOUND VS LIGHT COMPARISON ==================== -->
+        <div class="slide slide-top" data-title="Sound vs Light">
+          <h2>Sound vs Light</h2>
+
+          <table class="compare-table" style="max-width: 950px; margin: 0 auto 20px;">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th style="color: #b388ff;">Sound</th>
+                <th style="color: #ffd740;">Light</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Type</td>
+                <td>Longitudinal (mechanical)</td>
+                <td>Transverse (electromagnetic)</td>
+              </tr>
+              <tr>
+                <td>Needs a medium?</td>
+                <td><strong style="-webkit-text-fill-color: #b388ff;">YES</strong> (air, water, solid)</td>
+                <td><strong style="-webkit-text-fill-color: #ffd740;">NO</strong> (travels through empty space!)</td>
+              </tr>
+              <tr>
+                <td>Speed</td>
+                <td><span class="speed-highlight speed-sound">~343 m/s</span> in air</td>
+                <td><span class="speed-highlight speed-light">~300,000,000 m/s</span></td>
+              </tr>
+              <tr>
+                <td>How we sense it</td>
+                <td>Hear with ears &#128066;</td>
+                <td>See with eyes &#128065;</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="discussion-prompt animate-on-enter" style="max-width: 800px; margin: 0 auto; padding: 20px 28px;">
+            <div class="discussion-icon">&#129300;</div>
+            <div class="discussion-question" style="font-size: 1.5rem;">Light is almost 1 MILLION times faster than sound!</div>
+            <div class="discussion-hint" style="font-size: 1.15rem; color: var(--text-secondary);">
+              That is why you see lightning before you hear thunder!
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 4: SPEED OF LIGHT ==================== -->
+        <div class="slide slide-centered" data-title="Speed of Light">
+          <h2 style="margin-bottom: 8px;">The Speed of Light</h2>
+
+          <div class="wow-stat animate-on-enter" style="margin-bottom: 16px;">
+            <div class="wow-number">300,000,000 m/s</div>
+            <div class="wow-label">meters per second &mdash; the fastest speed in the universe!</div>
+          </div>
+
+          <div class="speed-facts stagger-children">
+            <div class="speed-fact-card animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <div class="speed-fact-icon">&#127761;</div>
+              <div class="speed-fact-title">Earth to Moon</div>
+              <div class="speed-fact-detail">In just <strong>1 second</strong>, light travels from Earth to the Moon &mdash; that is 239,000 miles!</div>
+            </div>
+            <div class="speed-fact-card animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <div class="speed-fact-icon">&#9728;&#65039;</div>
+              <div class="speed-fact-title">Sun to Earth</div>
+              <div class="speed-fact-detail">Sunlight takes about <strong>8 minutes</strong> to travel 93 million miles from the Sun to your face!</div>
+            </div>
+            <div class="speed-fact-card animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <div class="speed-fact-icon">&#127758;</div>
+              <div class="speed-fact-title">Around the Earth</div>
+              <div class="speed-fact-detail">Light could circle the entire Earth <strong>7.5 times in just 1 second</strong>!</div>
+            </div>
+          </div>
+
+          <p class="animate-on-enter" style="font-size: 1.1rem; color: var(--text-secondary); margin-top: 20px; margin-bottom: 0; text-align: center;">Click each card to reveal the fun fact!</p>
+
+          <div class="inline-widget animate-on-enter">
+            <h4 class="widget-title">How Long Does Light Take?</h4>
+            <div class="widget-controls">
+              <label>Destination:</label>
+              <select id="light-dest" onchange="calculateLightTime()">
+                <option value="moon">Earth to Moon</option>
+                <option value="sun">Sun to Earth</option>
+                <option value="mars">Earth to Mars</option>
+                <option value="neptune">Sun to Neptune</option>
+              </select>
+            </div>
+            <div class="widget-display">
+              <div class="widget-result">Light takes: <span id="light-time">1.3 seconds</span></div>
+              <div class="widget-result-secondary">Sound would take: <span id="sound-comparison">14 days!</span></div>
+            </div>
+            <div class="widget-explanation">
+              Light is MUCH faster than sound! It can circle Earth 7.5 times in one second.
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 5: EM SPECTRUM OVERVIEW ==================== -->
+        <div class="slide slide-top" data-title="EM Spectrum">
+          <h2>The Electromagnetic Spectrum</h2>
+
+          <div class="spectrum-visual stagger-children">
+            <div class="spectrum-section spectrum-radio animate-on-enter">
+              <span class="section-name">Radio</span>
+              <span class="section-example">Wi-Fi, music</span>
+            </div>
+            <div class="spectrum-section spectrum-micro animate-on-enter">
+              <span class="section-name">Microwave</span>
+              <span class="section-example">Heating food</span>
+            </div>
+            <div class="spectrum-section spectrum-infrared animate-on-enter">
+              <span class="section-name">Infrared</span>
+              <span class="section-example">TV remotes</span>
+            </div>
+            <div class="spectrum-section spectrum-visible visible-section animate-on-enter">
+              <span class="section-name" style="font-size: 1rem;">VISIBLE LIGHT</span>
+              <span class="section-example" style="color: rgba(255,255,255,0.8);">The rainbow!</span>
+            </div>
+            <div class="spectrum-section spectrum-uv animate-on-enter">
+              <span class="section-name">UV</span>
+              <span class="section-example">Sunburns</span>
+            </div>
+            <div class="spectrum-section spectrum-xray animate-on-enter">
+              <span class="section-name">X-ray</span>
+              <span class="section-example">Seeing bones</span>
+            </div>
+            <div class="spectrum-section spectrum-gamma animate-on-enter">
+              <span class="section-name">Gamma</span>
+              <span class="section-example">Cancer treatment</span>
+            </div>
+          </div>
+
+          <div class="wavelength-arrow">
+            <span>&larr; Longer wavelength / Lower energy</span>
+            <span>Shorter wavelength / Higher energy &rarr;</span>
+          </div>
+
+          <div class="spectrum-insight animate-on-enter">
+            Visible light is just a tiny slice of all the electromagnetic waves around us!
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 6: VISIBLE LIGHT & COLOR ==================== -->
+        <div class="slide slide-top" data-title="Colors of Light">
+          <h2>Visible Light &amp; Color: ROY G BIV</h2>
+
+          <div class="roygbiv-strip stagger-children">
+            <div class="roygbiv-color roygbiv-red animate-on-enter">
+              <span>Red</span>
+              <span class="color-wl">~700 nm</span>
+            </div>
+            <div class="roygbiv-color roygbiv-orange animate-on-enter">
+              <span>Orange</span>
+              <span class="color-wl">~600 nm</span>
+            </div>
+            <div class="roygbiv-color roygbiv-yellow animate-on-enter">
+              <span>Yellow</span>
+              <span class="color-wl">~575 nm</span>
+            </div>
+            <div class="roygbiv-color roygbiv-green animate-on-enter">
+              <span>Green</span>
+              <span class="color-wl">~510 nm</span>
+            </div>
+            <div class="roygbiv-color roygbiv-blue animate-on-enter">
+              <span>Blue</span>
+              <span class="color-wl">~470 nm</span>
+            </div>
+            <div class="roygbiv-color roygbiv-indigo animate-on-enter">
+              <span>Indigo</span>
+              <span class="color-wl">~430 nm</span>
+            </div>
+            <div class="roygbiv-color roygbiv-violet animate-on-enter">
+              <span>Violet</span>
+              <span class="color-wl">~380 nm</span>
+            </div>
+          </div>
+
+          <div class="wavelength-note">
+            <span class="long-wl">&larr; Longest wavelength (Red)</span>
+            <span class="short-wl">Shortest wavelength (Violet) &rarr;</span>
+          </div>
+
+          <div style="display: flex; gap: 20px; max-width: 1000px; margin: 0 auto;">
+            <div class="key-term-box" style="flex: 1;">
+              <div class="term">Wavelength</div>
+              <div class="definition">The distance from one wave crest to the next. Measured in nanometers (nm) for light. Red = long, Violet = short.</div>
+            </div>
+            <div class="key-term-box" style="flex: 1;">
+              <div class="term">Electromagnetic wave</div>
+              <div class="definition">A wave of vibrating electric and magnetic fields. All the colors of visible light are electromagnetic waves &mdash; just at different wavelengths!</div>
+            </div>
+          </div>
+
+          <div class="wavelength-widget animate-on-enter">
+            <h4 class="widget-title">Wavelength Explorer</h4>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 16px;">Drag the marker to explore different wavelengths!</p>
+
+            <div class="wavelength-slider-container">
+              <div class="wavelength-slider" id="wavelength-slider">
+                <div class="wavelength-marker" id="wavelength-marker"></div>
+              </div>
+            </div>
+
+            <div class="wavelength-preview" id="wavelength-preview">Red</div>
+
+            <div class="wavelength-display">
+              <div class="wavelength-info-box" style="background: rgba(255, 215, 64, 0.08); border: 1px solid rgba(255, 215, 64, 0.2);">
+                <div class="wavelength-info-label">Wavelength</div>
+                <div class="wavelength-info-value" style="color: var(--accent-yellow);" id="wavelength-value">700 nm</div>
+              </div>
+              <div class="wavelength-info-box" style="background: rgba(0, 229, 255, 0.08); border: 1px solid rgba(0, 229, 255, 0.2);">
+                <div class="wavelength-info-label">Frequency</div>
+                <div class="wavelength-info-value" style="color: var(--accent-cyan);" id="frequency-value">428 THz</div>
+              </div>
+            </div>
+
+            <div style="text-align: center; font-size: 0.95rem; color: var(--text-secondary); font-style: italic;">
+              Shorter wavelength = Higher frequency = Higher energy
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 7: SPECTRUM EXPLORER SIMULATION ==================== -->
+        <div class="slide slide-top" data-title="Spectrum Explorer">
+          <h2>Spectrum Explorer</h2>
+          <p class="sim-instruction">Click and drag the marker across the spectrum to explore different types of electromagnetic waves!</p>
+
+          <div class="sim-container" style="flex: 1;">
+            <div class="sim-canvas-wrapper">
+              <canvas id="spectrum-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 8: BEYOND VISIBLE ==================== -->
+        <div class="slide slide-top" data-title="Beyond Visible">
+          <h2>Beyond Visible: Invisible Waves All Around Us!</h2>
+          <p style="font-size: 1.1rem; color: var(--text-secondary); text-align: center; margin-bottom: 16px;">We cannot see these waves, but we use them every day! Click each card to learn more.</p>
+
+          <div class="beyond-grid stagger-children">
+            <div class="beyond-card beyond-card-radio animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <div class="beyond-icon">&#128251;</div>
+              <div class="beyond-name">Radio Waves</div>
+              <div class="beyond-use">Music, TV, Wi-Fi</div>
+              <div class="beyond-fun">Radio waves can be longer than a football field! Your favorite songs travel through the air as invisible radio waves.</div>
+            </div>
+            <div class="beyond-card beyond-card-micro animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <div class="beyond-icon">&#127859;</div>
+              <div class="beyond-name">Microwaves</div>
+              <div class="beyond-use">Cooking food</div>
+              <div class="beyond-fun">Microwaves make water molecules spin super fast, which heats up your food from the inside out!</div>
+            </div>
+            <div class="beyond-card beyond-card-ir animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <div class="beyond-icon">&#128248;</div>
+              <div class="beyond-name">Infrared (IR)</div>
+              <div class="beyond-use">TV remotes, heat</div>
+              <div class="beyond-fun">Your body gives off infrared light as heat! Night-vision cameras can see you in the dark because of it.</div>
+            </div>
+            <div class="beyond-card beyond-card-uv animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <div class="beyond-icon">&#127774;</div>
+              <div class="beyond-name">Ultraviolet (UV)</div>
+              <div class="beyond-use">Sunburns, black lights</div>
+              <div class="beyond-fun">Bees and butterflies can see UV light! Some flowers have secret UV patterns invisible to human eyes.</div>
+            </div>
+            <div class="beyond-card beyond-card-xray animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <div class="beyond-icon">&#129492;</div>
+              <div class="beyond-name">X-rays</div>
+              <div class="beyond-use">Medical imaging</div>
+              <div class="beyond-fun">X-rays pass through skin and muscle but bounce off bones &mdash; that is how doctors can see inside you without surgery!</div>
+            </div>
+            <div class="beyond-card beyond-card-gamma animate-on-enter" onclick="this.classList.toggle('revealed')">
+              <div class="beyond-icon">&#9762;&#65039;</div>
+              <div class="beyond-name">Gamma Rays</div>
+              <div class="beyond-use">Cancer treatment</div>
+              <div class="beyond-fun">Gamma rays are the most energetic waves in the universe! They come from exploding stars and are used to destroy cancer cells.</div>
+            </div>
+          </div>
+
+          <div class="em-quiz-widget animate-on-enter">
+            <h4 class="widget-title">EM Spectrum Challenge: Which Wave Is This?</h4>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 16px;">Test your knowledge! Read each scenario and identify the type of electromagnetic wave.</p>
+
+            <div class="em-quiz-scenario" id="em-quiz-scenario">
+              <div class="em-quiz-question" id="em-quiz-question">Loading question...</div>
+              <div class="em-quiz-options" id="em-quiz-options"></div>
+              <div class="em-quiz-feedback" id="em-quiz-feedback"></div>
+            </div>
+
+            <div class="em-quiz-controls">
+              <button class="em-quiz-btn" id="em-quiz-next">Next Question</button>
+              <button class="em-quiz-btn" id="em-quiz-restart" style="display: none;">Restart Quiz</button>
+            </div>
+
+            <div class="em-quiz-score" id="em-quiz-score">Score: 0 / 0</div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 9: HANDS-ON ACTIVITY ==================== -->
+        <div class="slide slide-top" data-title="Hands-On">
+          <h2>Hands-On: Exploring Light</h2>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1100px; margin: 0 auto;">
+            <!-- Activity A: Prism Rainbow -->
+            <div class="activity-section">
+              <div class="activity-label activity-label-prism">Activity A: Prism Rainbow</div>
+              <h3 style="color: var(--accent-yellow);">Splitting White Light</h3>
+              <ol class="step-list">
+                <li>
+                  <span class="step-number">1</span>
+                  <span class="step-text">Shine a <span class="step-highlight">flashlight</span> through the glass prism</span>
+                </li>
+                <li>
+                  <span class="step-number">2</span>
+                  <span class="step-text">Angle the prism until you see a <span class="step-result">rainbow on the wall!</span></span>
+                </li>
+                <li>
+                  <span class="step-number">3</span>
+                  <span class="step-text">Count the colors: <span class="step-highlight">ROY G BIV</span> &mdash; all 7!</span>
+                </li>
+                <li>
+                  <span class="step-number">4</span>
+                  <span class="step-text">Notice: <span class="step-result">Red bends least, Violet bends most</span></span>
+                </li>
+              </ol>
+              <div style="background: rgba(255, 215, 64, 0.08); border: 1px solid rgba(255, 215, 64, 0.2); border-radius: 8px; padding: 10px 14px; margin-top: 10px; font-size: 1rem; color: var(--accent-yellow);">
+                White light is actually ALL colors mixed together!
+              </div>
+            </div>
+
+            <!-- Activity B: IR Remote Camera Trick -->
+            <div class="activity-section">
+              <div class="activity-label activity-label-ir">Activity B: See the Invisible!</div>
+              <h3 style="color: var(--accent-red);">Infrared Remote Camera Trick</h3>
+              <ol class="step-list">
+                <li>
+                  <span class="step-number">1</span>
+                  <span class="step-text">Open the <span class="step-highlight">camera app</span> on a phone or tablet</span>
+                </li>
+                <li>
+                  <span class="step-number">2</span>
+                  <span class="step-text">Point a <span class="step-highlight">TV remote</span> at the camera lens</span>
+                </li>
+                <li>
+                  <span class="step-number">3</span>
+                  <span class="step-text">Press any button on the remote and <span class="step-result">watch the screen!</span></span>
+                </li>
+                <li>
+                  <span class="step-number">4</span>
+                  <span class="step-text">You will see a <span class="step-result">purple/white flash</span> &mdash; that is infrared light!</span>
+                </li>
+              </ol>
+              <div style="background: rgba(255, 82, 82, 0.08); border: 1px solid rgba(255, 82, 82, 0.2); border-radius: 8px; padding: 10px 14px; margin-top: 10px; font-size: 1rem; color: var(--accent-red);">
+                Your eyes cannot see IR, but the camera sensor can!
+              </div>
+            </div>
+          </div>
+
+          <div class="discussion-prompt animate-on-enter" style="max-width: 900px; margin: 16px auto 0; padding: 16px 24px;">
+            <div class="discussion-icon">&#129300;</div>
+            <div class="discussion-question" style="font-size: 1.3rem;">Why can the camera "see" infrared light but your eyes cannot?</div>
+            <div class="discussion-hint" style="font-size: 1rem; color: var(--text-secondary);">
+              <span class="reveal-trigger" onclick="this.classList.toggle('open'); this.nextElementSibling.classList.toggle('open');">Click to reveal hint</span>
+              <div class="reveal-content">
+                <div style="padding: 8px 0; text-align: left; font-size: 1.05rem; color: var(--text-secondary);">Camera sensors are sensitive to a wider range of wavelengths than human eyes. Our eyes only detect 380-700 nm, but camera sensors can pick up some infrared wavelengths beyond 700 nm!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SLIDE 10: KNOWLEDGE CHECK ==================== -->
+        <div class="slide slide-top" data-title="Knowledge Check">
+          <h2>Knowledge Check</h2>
+
+          <div style="display: flex; flex-direction: column; gap: 16px; flex: 1;">
+            <div class="quiz-section">
+              <div class="quiz-section-number">Question 1</div>
+              <div id="quiz-1"></div>
+            </div>
+
+            <div class="quiz-section">
+              <div class="quiz-section-number">Question 2</div>
+              <div id="quiz-2"></div>
+            </div>
+
+            <div class="quiz-section">
+              <div class="quiz-section-number">Question 3</div>
+              <div id="quiz-3"></div>
+            </div>
+
+            <div class="quiz-section">
+              <div class="quiz-section-number">Discussion</div>
+              <div id="quiz-discussion"></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /slides-container -->
+    </div><!-- /main-content -->
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+      <div class="bottom-nav-section left">
+        <button class="btn btn-secondary btn-nav" id="prev-btn">&larr; Previous</button>
+      </div>
+      <div class="bottom-nav-section center">Day 5 of 10</div>
+      <div class="bottom-nav-section right">
+        <button class="btn btn-primary btn-nav" id="next-btn">Next &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Teacher Notes -->
+    <button class="teacher-notes-toggle">T</button>
+    <div class="teacher-notes-panel">
+      <h3>Teacher Notes</h3>
+
+      <div class="note-item">
+        <div class="note-timing">Timing Guide</div>
+        Hook: ~3 min | Light as Wave: ~5 min | Sound vs Light: ~5 min | Speed of Light: ~4 min | EM Spectrum: ~4 min | Colors: ~3 min | Simulation: ~8 min | Beyond Visible: ~5 min | Hands-On: ~8 min | Quiz: ~5 min
+      </div>
+
+      <div class="note-item">
+        <div class="note-materials" style="color: var(--accent-green);">Materials Needed</div>
+        Prism + flashlight, TV remote, phone/tablet with camera app
+      </div>
+
+      <div class="note-item">
+        <strong style="-webkit-text-fill-color: #ffd740;">Speed of Light Wow Factor:</strong>
+        Students love the speed comparison. 343 m/s vs. 300,000,000 m/s &mdash; ask "Why do you see lightning before you hear thunder?" Light is almost a million times faster than sound!
+      </div>
+
+      <div class="note-item">
+        <strong style="-webkit-text-fill-color: #ffd740;">IR Remote Demo:</strong>
+        This is a crowd-pleaser! Most phone cameras (especially front-facing) can see infrared. Point a remote at the camera, press a button, and watch the purple flash on screen. If one phone does not work, try another &mdash; some newer phones have IR filters.
+      </div>
+
+      <div class="note-item">
+        <strong style="-webkit-text-fill-color: #ffd740;">Prism Demo Tip:</strong>
+        For the best rainbow, use a strong flashlight in a slightly darkened room. Angle the prism slowly until the rainbow appears on a white wall or paper. A narrow beam works best.
+      </div>
+
+      <div class="note-item">
+        <strong style="-webkit-text-fill-color: #b388ff;">Standards Alignment:</strong>
+        MS-PS4-2 &mdash; Develop and use a model to describe that waves are reflected, absorbed, or transmitted through various materials.<br>
+        4-PS4-2 &mdash; Develop a model to describe that light reflecting from objects and entering the eye allows objects to be seen.
+      </div>
+    </div>
+
+  </div><!-- /app-container -->
+
+  <script src="../js/main.js"></script>
+  <script src="../js/simulations/spectrum.js"></script>
+  <script>
+    // Initialize everything after DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+
+      // ---- Spectrum Simulation (lazy init on slide entry) ----
+      let spectrumSim = null;
+
+      document.addEventListener('slidechanged', function(e) {
+        if (e.detail.title === 'Spectrum Explorer' && !spectrumSim) {
+          spectrumSim = new SpectrumSim('spectrum-canvas');
+        }
+      });
+
+      // ---- Knowledge Check Quizzes ----
+
+      // Quiz 1: True/False
+      QuizManager.createPoll(
+        'quiz-1',
+        'Light can travel through empty space but sound cannot. True or false?',
+        ['True', 'False'],
+        0,
+        'Light is an electromagnetic wave and doesn\'t need a medium. Sound needs particles to vibrate!'
+      );
+
+      // Quiz 2: Longest wavelength color
+      QuizManager.createPoll(
+        'quiz-2',
+        'Which color of visible light has the LONGEST wavelength?',
+        ['Violet', 'Green', 'Red', 'Blue'],
+        2,
+        'Red light has the longest wavelength in the visible spectrum (~700 nm). Violet has the shortest (~380 nm).'
+      );
+
+      // Quiz 3: Wave type
+      QuizManager.createPoll(
+        'quiz-3',
+        'Light is what type of wave?',
+        ['Longitudinal', 'Transverse', 'Compression', 'Mechanical'],
+        1,
+        'Light is a transverse electromagnetic wave. The electric and magnetic fields vibrate perpendicular to the direction the wave travels.'
+      );
+
+      // Discussion
+      QuizManager.createDiscussion(
+        'quiz-discussion',
+        'Why can we see the Sun but not hear it?',
+        'The Sun is in the vacuum of space. Light (electromagnetic waves) can travel through vacuum, but sound (mechanical waves) cannot! There is no air between us and the Sun for sound to travel through.'
+      );
+
+      // ---- Widget 1: Light Travel Time Calculator ----
+      window.calculateLightTime = function() {
+        const dest = document.getElementById('light-dest').value;
+        const lightSpeed = 299792458; // m/s
+        const soundSpeed = 343; // m/s in air
+
+        const destinations = {
+          moon: {
+            distance: 384400000, // meters
+            name: 'Earth to Moon',
+            lightTime: '1.3 seconds',
+            soundTime: '14 days'
+          },
+          sun: {
+            distance: 149600000000, // meters
+            name: 'Sun to Earth',
+            lightTime: '8 minutes 20 seconds',
+            soundTime: '14 years'
+          },
+          mars: {
+            distance: 225000000000, // meters (average)
+            name: 'Earth to Mars',
+            lightTime: '12.5 minutes',
+            soundTime: '21 years'
+          },
+          neptune: {
+            distance: 4500000000000, // meters
+            name: 'Sun to Neptune',
+            lightTime: '4 hours 10 minutes',
+            soundTime: '416 years'
+          }
+        };
+
+        const data = destinations[dest];
+        document.getElementById('light-time').textContent = data.lightTime;
+        document.getElementById('sound-comparison').textContent = data.soundTime;
+      };
+
+      // Initialize on load
+      calculateLightTime();
+
+      // ---- Widget 2: Wavelength Explorer ----
+      const slider = document.getElementById('wavelength-slider');
+      const marker = document.getElementById('wavelength-marker');
+      const preview = document.getElementById('wavelength-preview');
+      const wavelengthValue = document.getElementById('wavelength-value');
+      const frequencyValue = document.getElementById('frequency-value');
+
+      if (slider && marker) {
+        let isDragging = false;
+
+        function updateWavelength(position) {
+          const rect = slider.getBoundingClientRect();
+          const percent = Math.max(0, Math.min(1, position / rect.width));
+
+          // Map position to wavelength (380-700 nm, reversed)
+          const wavelength = 700 - (percent * 320);
+
+          // Calculate frequency (c = λf, so f = c/λ)
+          const frequency = (299792458 / (wavelength * 1e-9)) / 1e12; // in THz
+
+          // Update marker position
+          marker.style.left = (percent * 100) + '%';
+
+          // Determine color name and background
+          let colorName, colorBg, textColor = '#fff';
+          if (wavelength >= 620) {
+            colorName = 'Red';
+            colorBg = '#ff0000';
+          } else if (wavelength >= 590) {
+            colorName = 'Orange';
+            colorBg = '#ff7700';
+            textColor = '#000';
+          } else if (wavelength >= 560) {
+            colorName = 'Yellow';
+            colorBg = '#ffff00';
+            textColor = '#000';
+          } else if (wavelength >= 490) {
+            colorName = 'Green';
+            colorBg = '#00cc00';
+            textColor = '#000';
+          } else if (wavelength >= 450) {
+            colorName = 'Blue';
+            colorBg = '#0066ff';
+          } else if (wavelength >= 420) {
+            colorName = 'Indigo';
+            colorBg = '#4b0082';
+          } else {
+            colorName = 'Violet';
+            colorBg = '#8b00ff';
+          }
+
+          // Update display
+          preview.textContent = colorName;
+          preview.style.background = colorBg;
+          preview.style.color = textColor;
+          wavelengthValue.textContent = Math.round(wavelength) + ' nm';
+          frequencyValue.textContent = frequency.toFixed(0) + ' THz';
+        }
+
+        function handleMove(e) {
+          if (!isDragging) return;
+          const rect = slider.getBoundingClientRect();
+          const x = (e.clientX || e.touches[0].clientX) - rect.left;
+          updateWavelength(x);
+        }
+
+        marker.addEventListener('mousedown', () => isDragging = true);
+        marker.addEventListener('touchstart', () => isDragging = true);
+
+        document.addEventListener('mousemove', handleMove);
+        document.addEventListener('touchmove', handleMove);
+
+        document.addEventListener('mouseup', () => isDragging = false);
+        document.addEventListener('touchend', () => isDragging = false);
+
+        slider.addEventListener('click', (e) => {
+          const rect = slider.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          updateWavelength(x);
+        });
+
+        // Initialize at red
+        updateWavelength(0);
+      }
+
+      // ---- Widget 3: EM Spectrum Quiz ----
+      const emQuizQuestions = [
+        {
+          question: "You turn on your home Wi-Fi router to connect to the internet. What type of wave is carrying your data?",
+          options: ["Radio Waves", "Microwaves", "Infrared", "X-rays"],
+          correct: 0,
+          explanation: "Wi-Fi uses radio waves to transmit data wirelessly through the air!"
+        },
+        {
+          question: "A doctor needs to see if your arm bone is broken. What type of wave do they use?",
+          options: ["Ultraviolet", "X-rays", "Gamma Rays", "Infrared"],
+          correct: 1,
+          explanation: "X-rays can pass through soft tissue but are absorbed by bones, creating an image."
+        },
+        {
+          question: "You heat up leftover pizza in the kitchen appliance. What type of wave is heating your food?",
+          options: ["Radio Waves", "Microwaves", "Infrared", "Visible Light"],
+          correct: 1,
+          explanation: "Microwaves make water molecules vibrate rapidly, heating food from the inside!"
+        },
+        {
+          question: "You point the TV remote at your television and press a button. What invisible wave is it sending?",
+          options: ["Radio Waves", "Microwaves", "Infrared", "Ultraviolet"],
+          correct: 2,
+          explanation: "TV remotes use infrared light to send signals. You can see it with a phone camera!"
+        },
+        {
+          question: "You spend too much time at the beach and get a sunburn. What type of wave from the Sun caused this?",
+          options: ["Infrared", "Ultraviolet", "X-rays", "Visible Light"],
+          correct: 1,
+          explanation: "Ultraviolet (UV) rays from the Sun can damage your skin cells, causing sunburn."
+        },
+        {
+          question: "Astronomers detect the most energetic waves coming from a distant exploding star. What are these waves?",
+          options: ["X-rays", "Ultraviolet", "Gamma Rays", "Radio Waves"],
+          correct: 2,
+          explanation: "Gamma rays are the highest-energy electromagnetic waves in the universe!"
+        }
+      ];
+
+      let currentQuizIndex = 0;
+      let quizScore = 0;
+      let quizAnswered = false;
+
+      function loadEMQuestion() {
+        if (currentQuizIndex >= emQuizQuestions.length) {
+          // Quiz complete
+          document.getElementById('em-quiz-next').style.display = 'none';
+          document.getElementById('em-quiz-restart').style.display = 'block';
+          document.getElementById('em-quiz-question').textContent = 'Quiz Complete! Great job exploring the EM spectrum!';
+          document.getElementById('em-quiz-options').innerHTML = '';
+          document.getElementById('em-quiz-feedback').style.display = 'none';
+          return;
+        }
+
+        const q = emQuizQuestions[currentQuizIndex];
+        quizAnswered = false;
+
+        document.getElementById('em-quiz-question').textContent = q.question;
+        document.getElementById('em-quiz-feedback').style.display = 'none';
+        document.getElementById('em-quiz-feedback').classList.remove('correct', 'incorrect');
+
+        const optionsContainer = document.getElementById('em-quiz-options');
+        optionsContainer.innerHTML = '';
+
+        q.options.forEach((option, index) => {
+          const btn = document.createElement('div');
+          btn.className = 'em-quiz-option';
+          btn.textContent = option;
+          btn.onclick = () => checkEMAnswer(index);
+          optionsContainer.appendChild(btn);
+        });
+
+        document.getElementById('em-quiz-next').textContent =
+          currentQuizIndex === emQuizQuestions.length - 1 ? 'Finish' : 'Next Question';
+      }
+
+      function checkEMAnswer(selected) {
+        if (quizAnswered) return;
+
+        const q = emQuizQuestions[currentQuizIndex];
+        const options = document.querySelectorAll('.em-quiz-option');
+        const feedback = document.getElementById('em-quiz-feedback');
+
+        quizAnswered = true;
+
+        options.forEach((opt, idx) => {
+          if (idx === q.correct) {
+            opt.classList.add('correct');
+          } else if (idx === selected && selected !== q.correct) {
+            opt.classList.add('incorrect');
+          }
+          opt.style.cursor = 'default';
+        });
+
+        if (selected === q.correct) {
+          quizScore++;
+          feedback.textContent = '✓ Correct! ' + q.explanation;
+          feedback.classList.add('correct');
+        } else {
+          feedback.textContent = '✗ Not quite. ' + q.explanation;
+          feedback.classList.add('incorrect');
+        }
+
+        feedback.style.display = 'block';
+
+        // Update score
+        document.getElementById('em-quiz-score').textContent =
+          'Score: ' + quizScore + ' / ' + (currentQuizIndex + 1);
+      }
+
+      document.getElementById('em-quiz-next').addEventListener('click', () => {
+        if (!quizAnswered && currentQuizIndex > 0) {
+          alert('Please select an answer first!');
+          return;
+        }
+        currentQuizIndex++;
+        loadEMQuestion();
+      });
+
+      document.getElementById('em-quiz-restart').addEventListener('click', () => {
+        currentQuizIndex = 0;
+        quizScore = 0;
+        quizAnswered = false;
+        document.getElementById('em-quiz-restart').style.display = 'none';
+        document.getElementById('em-quiz-next').style.display = 'block';
+        document.getElementById('em-quiz-score').textContent = 'Score: 0 / 0';
+        loadEMQuestion();
+      });
+
+      // Initialize quiz
+      loadEMQuestion();
+
+    });
+  </script>
+</body>
+</html>
